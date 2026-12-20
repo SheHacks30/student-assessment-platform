@@ -31,29 +31,29 @@ import CommandPalette from '../CommandPalette'
 const navGroups = [
   {
     label: 'Overview',
-    items: [{ to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true }],
+    items: [{ to: '/assessment-admin', label: 'Dashboard', icon: LayoutDashboard, end: true }],
   },
   {
     label: 'People',
     items: [
-      { to: '/admin/students', label: 'Students', icon: Users },
-      { to: '/admin/levels', label: 'Levels', icon: GraduationCap },
-      { to: '/admin/level-requests', label: 'Level requests', icon: BadgeCheck },
+      { to: '/assessment-admin/students', label: 'Students', icon: Users },
+      { to: '/assessment-admin/levels', label: 'Levels', icon: GraduationCap },
+      { to: '/assessment-admin/level-requests', label: 'Level requests', icon: BadgeCheck },
     ],
   },
   {
     label: 'Assessments',
     items: [
-      { to: '/admin/tests', label: 'Tests', icon: ClipboardList },
-      { to: '/admin/questions', label: 'Question bank', icon: BookOpenCheck },
-      { to: '/admin/assignments', label: 'Assignments', icon: CalendarClock },
+      { to: '/assessment-admin/tests', label: 'Tests', icon: ClipboardList },
+      { to: '/assessment-admin/questions', label: 'Question bank', icon: BookOpenCheck },
+      { to: '/assessment-admin/assignments', label: 'Assignments', icon: CalendarClock },
     ],
   },
   {
     label: 'Reports',
     items: [
-      { to: '/admin/reports', label: 'Reports', icon: FileBarChart },
-      { to: '/admin/leaderboard', label: 'Leaderboard', icon: Trophy },
+      { to: '/assessment-admin/reports', label: 'Reports', icon: FileBarChart },
+      { to: '/assessment-admin/leaderboard', label: 'Leaderboard', icon: Trophy },
     ],
   },
 ]
@@ -121,7 +121,7 @@ export default function AdminLayout() {
 
   const handleLogout = async () => {
     await logout()
-    navigate('/login')
+    navigate('/exams')
     toast('Signed out securely', 'info', 'Your session has been invalidated.')
   }
 
@@ -131,7 +131,7 @@ export default function AdminLayout() {
 
       <aside className={`adm-sidebar ${mobileOpen ? 'is-open' : ''}`}>
         <div className="adm-sidebar__brand">
-          <NavLink to="/admin" aria-label="Sunrise IT Education admin dashboard">
+          <NavLink to="/assessment-admin" aria-label="Sunrise IT Education admin dashboard">
             <Logo variant={collapsed ? 'mark' : 'on-dark'} full={!collapsed} />
           </NavLink>
           <button type="button" className="adm-sidebar__close" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
@@ -167,7 +167,7 @@ export default function AdminLayout() {
                 >
                   <item.icon size={18} strokeWidth={1.9} />
                   <span>{item.label}</span>
-                  {item.to === '/admin/level-requests' && levelRequestCounts.pending > 0 && (
+                  {item.to === '/assessment-admin/level-requests' && levelRequestCounts.pending > 0 && (
                     <span className="adm-nav__count">{levelRequestCounts.pending}</span>
                   )}
                 </NavLink>
@@ -178,7 +178,7 @@ export default function AdminLayout() {
 
         <div className="adm-sidebar__foot">
           <NavLink
-            to="/admin/settings"
+            to="/assessment-admin/settings"
             className={({ isActive }) => `adm-nav__item ${isActive ? 'is-active' : ''}`}
             title="Settings"
           >
@@ -220,7 +220,7 @@ export default function AdminLayout() {
               <kbd><Command size={11} />K</kbd>
             </button>
 
-            <NavLink to="/admin/security" className="adm-icon-btn adm-security" aria-label="Security status: all systems operational">
+            <NavLink to="/assessment-admin/security" className="adm-icon-btn adm-security" aria-label="Security status: all systems operational">
               <ShieldCheck size={18} />
               <span className="adm-security__dot" />
             </NavLink>
@@ -260,7 +260,7 @@ export default function AdminLayout() {
                       </div>
                     ))}
                   </div>
-                  <NavLink to="/admin/security" className="adm-popover__foot" onClick={() => setNotifOpen(false)}>
+                  <NavLink to="/assessment-admin/security" className="adm-popover__foot" onClick={() => setNotifOpen(false)}>
                     Open security centre
                   </NavLink>
                 </div>
@@ -286,10 +286,10 @@ export default function AdminLayout() {
                     </div>
                   </div>
                   <div className="adm-popover__links">
-                    <NavLink to="/admin/settings" onClick={() => setUserOpen(false)}>
+                    <NavLink to="/assessment-admin/settings" onClick={() => setUserOpen(false)}>
                       <Settings size={15} /> Account settings
                     </NavLink>
-                    <NavLink to="/admin/security" onClick={() => setUserOpen(false)}>
+                    <NavLink to="/assessment-admin/security" onClick={() => setUserOpen(false)}>
                       <ShieldCheck size={15} /> Security centre
                     </NavLink>
                   </div>

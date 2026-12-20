@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunrise Institute</title>
+    <style>
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+        background: #f7faf8;
+        color: #0b3037;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+      a { color: #07515b; font-weight: 600; }
+    </style>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '');
+        var assessmentAdmin = path.match(/^(.*)\/assessment-admin(\/.*)?$/i);
+        if (assessmentAdmin) {
+          window.location.replace(assessmentAdmin[1] + '/#/assessment-admin' + (assessmentAdmin[2] || '') + window.location.search);
+        } else if (/\/admin$/i.test(path)) {
+          window.location.replace(path.replace(/\/admin$/i, '/') + '#/site-admin' + window.location.search);
+        } else if (/\/(exams|login|assessment)(\/.*)?$/i.test(path)) {
+          window.location.replace(path.replace(/\/(exams|login|assessment).*$/i, '/') + '#/exams' + window.location.search);
+        } else {
+          window.location.replace(path.replace(/\/[^/]*$/, '/') + '#/');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Opening Sunrise Institute… <a href="./#/">Continue to the website</a></p>
+  </body>
+</html>

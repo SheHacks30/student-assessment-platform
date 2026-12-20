@@ -87,7 +87,7 @@ export default function StudentLayout() {
 
   const handleLogout = async () => {
     await logout()
-    navigate('/login')
+    navigate('/exams')
     toast('Signed out securely', 'info', 'See you at the next assessment.')
   }
 

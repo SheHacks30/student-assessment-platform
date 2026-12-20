@@ -191,7 +191,7 @@ export default function LevelRequestsPanel({ compact = false, limit }) {
             <RefreshCw size={15} className={loading ? 'is-spinning' : ''} />
           </button>
           {compact && (
-            <Link to="/admin/level-requests" className="progression-view-all">
+            <Link to="/assessment-admin/level-requests" className="progression-view-all">
               View all <ArrowRight size={14} />
             </Link>
           )}
@@ -430,7 +430,7 @@ export default function LevelRequestsPanel({ compact = false, limit }) {
               </button>
             </div>
           ) : (
-            <Link className="btn btn--outline" to={`/admin/students?student=${encodeURIComponent(selected?.studentId || '')}`} onClick={() => setConfirm(null)}>
+            <Link className="btn btn--outline" to={`/assessment-admin/students?student=${encodeURIComponent(selected?.studentId || '')}`} onClick={() => setConfirm(null)}>
               <UserRound size={14} /> Open student directory
             </Link>
           )

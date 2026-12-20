@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/", "destination": "/index.html" },
+    { "source": "/assessment-admin", "destination": "/index.html" },
+    { "source": "/assessment-admin/:path*", "destination": "/index.html" },
+    { "source": "/exams", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/assessment", "destination": "/index.html" }
+  ]
+}

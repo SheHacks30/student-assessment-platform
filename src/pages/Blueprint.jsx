@@ -289,14 +289,14 @@ export default function Blueprint({ standalone = false }) {
     <div className={`blueprint-page ${standalone ? 'blueprint-page--standalone' : ''}`}>
       {standalone && (
         <header className="blueprint-topbar">
-          <Link to="/login" className="blueprint-brand" aria-label="Sunrise IT Education sign in">
+          <Link to="/exams" className="blueprint-brand" aria-label="Sunrise IT Education sign in">
             <Logo full />
           </Link>
           <div className="blueprint-topbar__actions">
             <button type="button" className="btn btn--ghost-light btn--sm" onClick={downloadSources}>
               <Download size={14} /> Sources
             </button>
-            <Link to={session ? (session.role === 'admin' ? '/admin' : '/student') : '/login'} className="btn btn--accent btn--sm">
+            <Link to={session ? (session.role === 'admin' ? '/assessment-admin' : '/student') : '/exams'} className="btn btn--accent btn--sm">
               {session ? 'Open workspace' : 'Sign in to demo'} <ArrowRight size={14} />
             </Link>
           </div>
@@ -306,7 +306,7 @@ export default function Blueprint({ standalone = false }) {
       <main className={standalone ? 'blueprint-main' : 'page blueprint-page__inner'}>
         {!standalone && (
           <div className="blueprint-back-row">
-            <Link to="/admin" className="link-arrow">
+            <Link to="/assessment-admin" className="link-arrow">
               <ArrowLeft size={14} /> Back to dashboard
             </Link>
             <span className="chip chip--lime">
@@ -539,7 +539,7 @@ export default function Blueprint({ standalone = false }) {
               <strong>Launch is a gate, not a date.</strong>
               <p>Go-live requires signed UAT, a clean critical/high security review and a tested backup + restore drill.</p>
             </div>
-            <Link to={session?.role === 'admin' ? '/admin/security' : '/login'} className="btn btn--outline btn--sm">
+            <Link to={session?.role === 'admin' ? '/assessment-admin/security' : '/exams'} className="btn btn--outline btn--sm">
               {session?.role === 'admin' ? 'Open security centre' : 'Sign in to explore'} <ArrowRight size={13} />
             </Link>
           </div>

@@ -69,7 +69,7 @@ const attentionItems = [
     title: '1 attempt needs a human',
     helper: 'Kabir Anand exceeded the tab-change limit.',
     action: 'Review',
-    to: '/admin/security',
+    to: '/assessment-admin/security',
   },
   {
     icon: Flag,
@@ -79,7 +79,7 @@ const attentionItems = [
     title: 'OWASP Top 10 results are ready',
     helper: 'Evaluation complete. Release is set to manual.',
     action: 'Release',
-    to: '/admin/reports',
+    to: '/assessment-admin/reports',
   },
   {
     icon: UserPlus,
@@ -89,7 +89,7 @@ const attentionItems = [
     title: '2 invitations are pending',
     helper: 'Two invitees have not activated yet.',
     action: 'Nudge',
-    to: '/admin/students',
+    to: '/assessment-admin/students',
   },
 ]
 
@@ -375,10 +375,10 @@ export default function AdminDashboard() {
           </div>
         </div>
         <div className="admd-hero__actions">
-          <Link to="/admin/reports" className="admd-btn admd-btn--outline">
+          <Link to="/assessment-admin/reports" className="admd-btn admd-btn--outline">
             <FileBarChart size={16} /> View reports
           </Link>
-          <Link to="/admin/tests/new" className="admd-btn admd-btn--primary">
+          <Link to="/assessment-admin/tests/new" className="admd-btn admd-btn--primary">
             <Plus size={17} /> Create test
           </Link>
         </div>
@@ -452,7 +452,7 @@ export default function AdminDashboard() {
           <div className="admd-live__latest">
             <div className="admd-live__latest-head">
               <span>Latest outcomes</span>
-              <Link to={liveTest ? `/admin/tests/${liveTest.id}` : '/admin/tests'}>
+              <Link to={liveTest ? `/assessment-admin/tests/${liveTest.id}` : '/assessment-admin/tests'}>
                 Open test <ChevronRight size={12} />
               </Link>
             </div>
@@ -474,7 +474,7 @@ export default function AdminDashboard() {
             )}
           </div>
           <div className="admd-live__foot">
-            <Link to={liveTest ? `/admin/tests/${liveTest.id}` : '/admin/tests'} className="admd-btn admd-btn--outline">
+            <Link to={liveTest ? `/assessment-admin/tests/${liveTest.id}` : '/assessment-admin/tests'} className="admd-btn admd-btn--outline">
               {isLive ? 'Go to live monitoring' : 'Open test'} <ArrowRight size={15} />
             </Link>
             <span><ShieldCheck size={14} /> Integrity signals are reviewed by a person</span>
@@ -511,7 +511,7 @@ export default function AdminDashboard() {
           </div>
           <div className="admd-queue__foot">
             <span><ShieldCheck size={13} /> Human review built in</span>
-            <Link to="/admin/security">Open queue <ArrowRight size={13} /></Link>
+            <Link to="/assessment-admin/security">Open queue <ArrowRight size={13} /></Link>
           </div>
         </section>
       </div>
@@ -644,7 +644,7 @@ export default function AdminDashboard() {
             <h2>Recent submissions</h2>
             <p>Latest evaluated results across active assessments</p>
           </div>
-          <Link to="/admin/reports" className="admd-text-link">View all <ChevronRight size={14} /></Link>
+          <Link to="/assessment-admin/reports" className="admd-text-link">View all <ChevronRight size={14} /></Link>
         </div>
         <div className="admd-results__tools">
           <label className="admd-search">
@@ -676,7 +676,7 @@ export default function AdminDashboard() {
                 <td data-label="Score"><span className="admd-score">{item.percent}% <small>{item.score}/{item.total}</small></span></td>
                 <td data-label="Submitted"><strong className="admd-cell-title">{item.submittedAt.split(',')[0]}</strong><small className="admd-cell-sub">{item.duration}</small></td>
                 <td data-label="Status"><Badge tone={item.status === 'Flagged' ? 'warning' : 'success'} dot>{item.status}</Badge></td>
-                <td className="mobile-stack-table__actions"><Link to="/admin/reports" className="admd-row-link" aria-label={`View ${item.student}'s result`}><ChevronRight size={15} /></Link></td>
+                <td className="mobile-stack-table__actions"><Link to="/assessment-admin/reports" className="admd-row-link" aria-label={`View ${item.student}'s result`}><ChevronRight size={15} /></Link></td>
               </tr>
             ))}
             {!recent.length && (

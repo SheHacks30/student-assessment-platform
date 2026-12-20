@@ -331,7 +331,7 @@ export default function Levels() {
             <button
               type="button"
               className="btn btn--outline btn--sm"
-              onClick={() => navigate(`/admin/students?level=${activeLevel.id}`)}
+              onClick={() => navigate(`/assessment-admin/students?level=${activeLevel.id}`)}
             >
               <Users size={14} /> Open student directory
             </button>

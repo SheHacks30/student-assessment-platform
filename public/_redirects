@@ -1,0 +1,7 @@
+/admin    /index.html    200
+/admin/*  /index.html    200
+/assessment-admin    /index.html    200
+/assessment-admin/*  /index.html    200
+/exams    /index.html    200
+/login    /index.html    200
+/assessment /index.html  200

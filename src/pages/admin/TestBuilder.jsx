@@ -637,7 +637,7 @@ export default function TestBuilder() {
       testId: existingTest.id,
     })
     toast('Test updated', 'success', `${details.title} has been updated. Attempts already in progress keep their original snapshot.`)
-    navigate(`/admin/tests/${existingTest.id}`)
+    navigate(`/assessment-admin/tests/${existingTest.id}`)
   }
 
   const saveDraft = () => {
@@ -652,7 +652,7 @@ export default function TestBuilder() {
     }
     const record = addTest(buildPayload('Draft'))
     toast('Draft saved', 'success', 'Only administrators can see this draft.')
-    navigate(`/admin/tests/${record.id}`)
+    navigate(`/assessment-admin/tests/${record.id}`)
   }
 
   const publish = () => {
@@ -688,7 +688,7 @@ export default function TestBuilder() {
       })
       setPublishing(false)
       toast('Test published & assigned', 'success', `${details.title} is scheduled for ${assignedCount} students.`)
-      navigate(`/admin/tests/${record.id}`)
+      navigate(`/assessment-admin/tests/${record.id}`)
     }, 550)
   }
 
@@ -723,7 +723,7 @@ export default function TestBuilder() {
           icon={FileText}
           title="Test not found"
           description="This test may have been archived or the edit link is out of date."
-          action={<button type="button" className="btn btn--primary btn--sm" onClick={() => navigate('/admin/tests')}>Back to tests</button>}
+          action={<button type="button" className="btn btn--primary btn--sm" onClick={() => navigate('/assessment-admin/tests')}>Back to tests</button>}
         />
       </div>
     )
@@ -1481,7 +1481,7 @@ export default function TestBuilder() {
 
             <div className="builder-card__footer">
               <div className="builder-footer-left">
-                <button type="button" className="btn btn--ghost" onClick={() => navigate('/admin/tests')}>
+                <button type="button" className="btn btn--ghost" onClick={() => navigate('/assessment-admin/tests')}>
                   <ArrowLeft size={14} /> Exit builder
                 </button>
                 {step > 1 && (

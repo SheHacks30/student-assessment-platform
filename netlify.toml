@@ -1,0 +1,38 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/assessment-admin"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/assessment-admin/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/exams"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/assessment"
+  to = "/index.html"
+  status = 200

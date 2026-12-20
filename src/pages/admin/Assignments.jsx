@@ -318,7 +318,7 @@ export default function Assignments() {
             <button type="button" className="btn btn--outline" onClick={exportSchedule}>
               <Download size={15} /> Export schedule
             </button>
-            <Link to="/admin/tests/new" className="btn btn--primary">
+            <Link to="/assessment-admin/tests/new" className="btn btn--primary">
               <Plus size={16} /> Schedule a test
             </Link>
           </>
@@ -379,7 +379,7 @@ export default function Assignments() {
                     <div className="assignment-row__top">
                       <div className="assignment-row__title">
                         <span className="assignment-row__eyebrow">{assignment.id} · {assignment.status === 'Active' ? 'Window open' : assignment.status}</span>
-                        <Link to={`/admin/tests/${assignment.testId}`}>{assignment.title}</Link>
+                        <Link to={`/assessment-admin/tests/${assignment.testId}`}>{assignment.title}</Link>
                         <p><Users size={11} /> {assignment.batch} · {assignment.students} students</p>
                       </div>
                       <div className="assignment-row__status">
@@ -413,7 +413,7 @@ export default function Assignments() {
                         <button type="button" className="btn btn--ghost btn--sm" onClick={() => openExtend(assignment)}>
                           <TimerReset size={14} /> Extend / extra attempt
                         </button>
-                        <button type="button" className="btn btn--outline btn--sm" onClick={() => navigate(`/admin/tests/${assignment.testId}`)}>
+                        <button type="button" className="btn btn--outline btn--sm" onClick={() => navigate(`/assessment-admin/tests/${assignment.testId}`)}>
                           Open test <ExternalLink size={13} />
                         </button>
                       </div>

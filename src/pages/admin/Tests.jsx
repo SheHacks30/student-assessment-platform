@@ -135,7 +135,7 @@ export default function Tests() {
       updated: 'Just now',
     })
     toast('Test duplicated as draft', 'success', `${test.title} · copy created. Review questions before publishing.`)
-    navigate(`/admin/tests/${copy.id}/edit`)
+    navigate(`/assessment-admin/tests/${copy.id}/edit`)
   }
 
   const unpublishTest = (test) => {
@@ -201,10 +201,10 @@ export default function Tests() {
         subtitle="Build a test in five guided steps, preview it as a student, then assign and publish with confidence."
         actions={
           <>
-            <button type="button" className="btn btn--outline" onClick={() => navigate('/admin/questions')}>
+            <button type="button" className="btn btn--outline" onClick={() => navigate('/assessment-admin/questions')}>
               <FileQuestion size={15} /> Question bank
             </button>
-            <Link to="/admin/tests/new" className="btn btn--primary">
+            <Link to="/assessment-admin/tests/new" className="btn btn--primary">
               <Plus size={16} /> Create test
             </Link>
           </>
@@ -300,7 +300,7 @@ export default function Tests() {
                         <div className="test-title-cell">
                           <span className="test-title-cell__bar" style={{ background: test.accent }} />
                           <div>
-                            <Link to={`/admin/tests/${test.id}`} className="cell-title">{test.title}</Link>
+                            <Link to={`/assessment-admin/tests/${test.id}`} className="cell-title">{test.title}</Link>
                             <span className="cell-sub">{test.id} · {test.duration} min</span>
                           </div>
                         </div>
@@ -332,7 +332,7 @@ export default function Tests() {
             icon={SearchX}
             title="No tests found"
             description="Adjust the filters or start a new test with the guided builder."
-            action={<Link to="/admin/tests/new" className="btn btn--primary btn--sm"><Plus size={14} /> Create test</Link>}
+            action={<Link to="/assessment-admin/tests/new" className="btn btn--primary btn--sm"><Plus size={14} /> Create test</Link>}
           />
         ) : view === 'board' ? (
           <div className="kanban-board">
@@ -346,7 +346,7 @@ export default function Tests() {
                       <strong>{column.label}</strong>
                       <span className="kanban-count">{columnTests.length}</span>
                     </div>
-                    <button type="button" className="icon-btn" onClick={() => navigate('/admin/tests/new')} aria-label={`Create test in ${column.label}`}>
+                    <button type="button" className="icon-btn" onClick={() => navigate('/assessment-admin/tests/new')} aria-label={`Create test in ${column.label}`}>
                       <Plus size={14} />
                     </button>
                   </div>
@@ -357,14 +357,14 @@ export default function Tests() {
                         className={`kanban-card ${menuId === test.id ? 'is-menu-open' : ''}`}
                         role="button"
                         tabIndex={0}
-                        onClick={() => navigate(`/admin/tests/${test.id}`)}
-                        onKeyDown={(event) => event.key === 'Enter' && navigate(`/admin/tests/${test.id}`)}
+                        onClick={() => navigate(`/assessment-admin/tests/${test.id}`)}
+                        onKeyDown={(event) => event.key === 'Enter' && navigate(`/assessment-admin/tests/${test.id}`)}
                       >
                         <div className="kanban-card__topline" style={{ background: test.accent }} />
                         <div className="kanban-card__head">
                           <span className="kanban-card__id">{test.id}</span>
                           <div className="kanban-card__tools">
-                            <button type="button" className="icon-btn" onClick={(event) => { event.stopPropagation(); navigate(`/admin/tests/${test.id}/edit`) }} aria-label="Edit test">
+                            <button type="button" className="icon-btn" onClick={(event) => { event.stopPropagation(); navigate(`/assessment-admin/tests/${test.id}/edit`) }} aria-label="Edit test">
                               <PenLine size={13} />
                             </button>
                             <div className="test-actions" onClick={(event) => event.stopPropagation()}>
@@ -435,7 +435,7 @@ export default function Tests() {
                     {columnTests.length === 0 && (
                       <div className="kanban-empty">
                         <span>No tests</span>
-                        <button type="button" onClick={() => navigate('/admin/tests/new')}>Create one <ChevronRight size={11} /></button>
+                        <button type="button" onClick={() => navigate('/assessment-admin/tests/new')}>Create one <ChevronRight size={11} /></button>
                       </div>
                     )}
                   </div>
@@ -465,7 +465,7 @@ export default function Tests() {
                       <div className="test-title-cell">
                         <span className="test-title-cell__bar" style={{ background: test.accent }} />
                         <div>
-                          <Link to={`/admin/tests/${test.id}`} className="cell-title">{test.title}</Link>
+                          <Link to={`/assessment-admin/tests/${test.id}`} className="cell-title">{test.title}</Link>
                           <span className="cell-sub">{test.id} · {test.duration} min</span>
                         </div>
                       </div>
@@ -483,8 +483,8 @@ export default function Tests() {
                     <td data-label="Status"><StatusBadge status={test.status} /></td>
                     <td className="mobile-stack-table__actions">
                       <div className="row-actions">
-                        <button type="button" className="icon-btn" onClick={() => navigate(`/admin/tests/${test.id}`)} aria-label="Open test"><Eye size={15} /></button>
-                        <button type="button" className="icon-btn" onClick={() => navigate(`/admin/tests/${test.id}/edit`)} aria-label="Edit test"><PenLine size={15} /></button>
+                        <button type="button" className="icon-btn" onClick={() => navigate(`/assessment-admin/tests/${test.id}`)} aria-label="Open test"><Eye size={15} /></button>
+                        <button type="button" className="icon-btn" onClick={() => navigate(`/assessment-admin/tests/${test.id}/edit`)} aria-label="Edit test"><PenLine size={15} /></button>
                         <button type="button" className="icon-btn" onClick={() => duplicateTest(test)} aria-label="Duplicate test"><Copy size={15} /></button>
                         {test.status !== 'Draft' && (
                           <button type="button" className="icon-btn" onClick={() => unpublishTest(test)} aria-label="Unpublish to draft"><RotateCcw size={15} /></button>

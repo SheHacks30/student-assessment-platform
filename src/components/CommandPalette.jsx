@@ -54,18 +54,18 @@ export default function CommandPalette({ open, onClose }) {
 
   const commands = useMemo(
     () => [
-      { label: 'Dashboard', hint: 'Overview & activity', icon: LayoutDashboard, to: '/admin', group: 'Go to' },
-      { label: 'Students', hint: 'Accounts & profiles', icon: Users, to: '/admin/students', group: 'Go to' },
-      { label: 'Levels', hint: 'Numbers, names & mentors', icon: GraduationCap, to: '/admin/levels', group: 'Go to' },
-      { label: 'Question bank', hint: 'Level-wise questions', icon: BookOpenCheck, to: '/admin/questions', group: 'Go to' },
-      { label: 'Tests', hint: 'Build & publish', icon: ClipboardList, to: '/admin/tests', group: 'Go to' },
-      { label: 'Assignments & schedule', hint: 'Windows & attempts', icon: CalendarClock, to: '/admin/assignments', group: 'Go to' },
-      { label: 'Reports & analytics', hint: 'Performance & exports', icon: FileBarChart, to: '/admin/reports', group: 'Go to' },
-      { label: 'Leaderboard', hint: 'Rankings & tie-breakers', icon: Trophy, to: '/admin/leaderboard', group: 'Go to' },
-      { label: 'Security & audit', hint: 'Policies & event trail', icon: ShieldCheck, to: '/admin/security', group: 'Go to' },
-      { label: 'Settings', hint: 'Institute & defaults', icon: Settings, to: '/admin/settings', group: 'Go to' },
-      { label: 'Project blueprint', hint: 'Flows & build roadmap', icon: Sparkles, to: '/admin/blueprint', group: 'Go to' },
-      { label: 'Create a test', hint: 'Open the guided builder', icon: Plus, to: '/admin/tests/new', group: 'Actions' },
+      { label: 'Dashboard', hint: 'Overview & activity', icon: LayoutDashboard, to: '/assessment-admin', group: 'Go to' },
+      { label: 'Students', hint: 'Accounts & profiles', icon: Users, to: '/assessment-admin/students', group: 'Go to' },
+      { label: 'Levels', hint: 'Numbers, names & mentors', icon: GraduationCap, to: '/assessment-admin/levels', group: 'Go to' },
+      { label: 'Question bank', hint: 'Level-wise questions', icon: BookOpenCheck, to: '/assessment-admin/questions', group: 'Go to' },
+      { label: 'Tests', hint: 'Build & publish', icon: ClipboardList, to: '/assessment-admin/tests', group: 'Go to' },
+      { label: 'Assignments & schedule', hint: 'Windows & attempts', icon: CalendarClock, to: '/assessment-admin/assignments', group: 'Go to' },
+      { label: 'Reports & analytics', hint: 'Performance & exports', icon: FileBarChart, to: '/assessment-admin/reports', group: 'Go to' },
+      { label: 'Leaderboard', hint: 'Rankings & tie-breakers', icon: Trophy, to: '/assessment-admin/leaderboard', group: 'Go to' },
+      { label: 'Security & audit', hint: 'Policies & event trail', icon: ShieldCheck, to: '/assessment-admin/security', group: 'Go to' },
+      { label: 'Settings', hint: 'Institute & defaults', icon: Settings, to: '/assessment-admin/settings', group: 'Go to' },
+      { label: 'Project blueprint', hint: 'Flows & build roadmap', icon: Sparkles, to: '/assessment-admin/blueprint', group: 'Go to' },
+      { label: 'Create a test', hint: 'Open the guided builder', icon: Plus, to: '/assessment-admin/tests/new', group: 'Actions' },
     ],
     [],
   )
@@ -86,8 +86,8 @@ export default function CommandPalette({ open, onClose }) {
 
   const rows = [
     ...filteredCommands.map((command) => ({ kind: 'command', ...command })),
-    ...filteredStudents.map((student) => ({ kind: 'student', ...student, label: student.name, hint: `${student.id} · ${student.course}`, icon: UserRound, to: '/admin/students' })),
-    ...filteredTests.map((test) => ({ kind: 'test', ...test, label: test.title, hint: `${test.id} · ${test.status}`, icon: ClipboardList, to: '/admin/tests' })),
+    ...filteredStudents.map((student) => ({ kind: 'student', ...student, label: student.name, hint: `${student.id} · ${student.course}`, icon: UserRound, to: '/assessment-admin/students' })),
+    ...filteredTests.map((test) => ({ kind: 'test', ...test, label: test.title, hint: `${test.id} · ${test.status}`, icon: ClipboardList, to: '/assessment-admin/tests' })),
   ]
 
   const go = (row) => {

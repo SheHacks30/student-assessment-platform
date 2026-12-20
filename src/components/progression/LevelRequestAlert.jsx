@@ -22,7 +22,7 @@ export default function LevelRequestAlert() {
           {latest.percentage}% in {latest.assessment?.name || 'the level assessment'} · review the result before granting the next level.
         </p>
       </div>
-      <Link to="/admin/level-requests" className="level-request-alert__action">
+      <Link to="/assessment-admin/level-requests" className="level-request-alert__action">
         Review request <ArrowRight size={14} />
       </Link>
     </section>

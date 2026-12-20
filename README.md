@@ -61,6 +61,19 @@ npm run build
 - Do not deploy `index.html`, `src/` or the repository root directly; doing so leaves the page without compiled CSS,
   JavaScript and fonts.
 
+### Public website and website admin
+
+The app now opens on the redesigned Sunrise Institute public website (`/`) instead of redirecting straight to the login page.
+
+| URL | Screen |
+| --- | --- |
+| `/` | Public website — light ivory / mint / teal theme with hero, programmes, curriculum, mentors, gallery, FAQs, contact form and a **Student Portal** button |
+| `/admin` | Website CMS (`/#/site-admin`) with **Hero page update**, **Service change** and **Gallery section update** |
+| `/login` or `/#/login` | Student Assessment Portal sign-in, themed to match the public website |
+| `/#/admin` | Assessment admin workspace (after signing in as an administrator) |
+
+Legacy links from the old single-page site (for example `/#home`, `/#about`, `/#courses` or `/#gallery`) still work: they open the new home page and scroll to the matching section. Website CMS edits are stored in the browser's local storage and appear on the public home page immediately after saving. Use **Export content JSON** / **Import content JSON** in the admin overview to move content between browsers, or **Reset to default content** to restore the original copy. The paths `/admin`, `/login` and `/assessment` have static redirect entries (`public/admin`, `public/login`, `public/assessment`, `404.html`) plus `vercel.json` and `netlify.toml` rules so they work on common hosts.
+
 ## Demo accounts
 
 Open `/#/login` and choose **Administrator** or **Student**. Passwords are prefilled for the demo.

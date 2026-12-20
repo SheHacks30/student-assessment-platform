@@ -5,12 +5,12 @@ import { useApp } from '../context/AppContext'
 
 export default function NotFound() {
   const { session } = useApp()
-  const home = session ? (session.role === 'admin' ? '/admin' : '/student') : '/login'
+  const home = session ? (session.role === 'admin' ? '/assessment-admin' : '/student') : '/exams'
   const isAdmin = session?.role === 'admin'
   const secondary = !session
     ? null
     : isAdmin
-      ? { to: '/admin/blueprint', label: 'Project blueprint', icon: Map }
+      ? { to: '/assessment-admin/blueprint', label: 'Project blueprint', icon: Map }
       : { to: '/student/account', label: 'My account', icon: UserRound }
 
   return (

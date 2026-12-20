@@ -1,6 +1,10 @@
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import { AppProvider, useApp } from './context/AppContext'
+import { WebsiteProvider } from './context/WebsiteContext'
+import SiteHome from './pages/site/SiteHome'
+import SiteAdmin from './pages/site/SiteAdmin'
+import { scrollToSiteSection } from './lib/siteAssets'
 import AdminLayout from './components/layout/AdminLayout'
 import StudentLayout from './components/layout/StudentLayout'
 import { ToastHost } from './components/ui'
@@ -31,7 +35,62 @@ function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0 })
+    let title = 'Sunrise Institute — Cyber Security Courses in Thane, Mumbai'
+    if (pathname === '/site-admin') title = 'Website admin — Sunrise Institute'
+    else if (pathname === '/exams' || pathname === '/login') title = 'Student Assessment Portal - Sunrise Institute'
+    else if (pathname === '/blueprint') title = 'Project blueprint — Sunrise Assessment'
+    else if (pathname.startsWith('/assessment-admin') || pathname === '/admin' || pathname === '/admin/') title = 'Admin workspace — Sunrise Assessment'
+    else if (pathname.startsWith('/student')) title = 'Student portal — Sunrise Assessment'
+    document.title = title
   }, [pathname])
+  return null
+}
+
+const LEGACY_ANCHORS = {
+  home: '',
+  about: 'about',
+  courses: 'services',
+  services: 'services',
+  curriculum: 'curriculum',
+  journey: 'journey',
+  placements: 'journey',
+  team: 'team',
+  testimonials: 'testimonials',
+  blog: 'blog',
+  events: 'events',
+  gallery: 'gallery',
+  faq: 'faq',
+  contact: 'contact',
+}
+
+function LegacyHashBridge() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  useEffect(() => {
+    const raw = window.location.hash
+    if (!raw || raw.startsWith('#/')) return
+    const key = raw.slice(1).split(/[?&]/)[0].toLowerCase()
+    if (!(key in LEGACY_ANCHORS)) return
+    const target = LEGACY_ANCHORS[key]
+    const alreadyOnHome = Boolean(document.querySelector('.srx-site'))
+    if (alreadyOnHome && target) {
+      try {
+        window.sessionStorage.removeItem('sunrise-home-anchor')
+      } catch {
+        /* storage can be unavailable in private browsing */
+      }
+      navigate('/', { replace: true })
+      window.setTimeout(() => scrollToSiteSection(`#${target}`), 80)
+      return
+    }
+    try {
+      if (target) window.sessionStorage.setItem('sunrise-home-anchor', target)
+      else window.sessionStorage.removeItem('sunrise-home-anchor')
+    } catch {
+      /* storage can be unavailable in private browsing */
+    }
+    navigate('/', { replace: true })
+  }, [location, navigate])
   return null
 }
 
@@ -47,8 +106,8 @@ function Protected({ role, children }) {
       </div>
     )
   }
-  if (!session) return <Navigate to="/login" replace />
-  if (session.role !== role) return <Navigate to={session.role === 'admin' ? '/admin' : '/student'} replace />
+  if (!session) return <Navigate to="/exams" replace />
+  if (session.role !== role) return <Navigate to={session.role === 'admin' ? '/assessment-admin' : '/student'} replace />
   return children
 }
 
@@ -58,12 +117,20 @@ function AppRoutes() {
     <>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<SiteHome />} />
+        <Route path="/site-admin" element={<SiteAdmin />} />
+        <Route path="/admin" element={<Navigate to="/site-admin" replace />} />
+        <Route path="/admin/*" element={<Navigate to="/site-admin" replace />} />
+        <Route path="/exams" element={<Login />} />
+        <Route path="/exams/*" element={<Navigate to="/exams" replace />} />
+        <Route path="/login" element={<Navigate to="/exams" replace />} />
+        <Route path="/login/*" element={<Navigate to="/exams" replace />} />
+        <Route path="/assessment" element={<Navigate to="/exams" replace />} />
+        <Route path="/assessment/*" element={<Navigate to="/exams" replace />} />
         <Route path="/blueprint" element={<Blueprint standalone />} />
 
         <Route
-          path="/admin"
+          path="/assessment-admin"
           element={
             <Protected role="admin">
               <AdminLayout />
@@ -125,10 +192,13 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <AppProvider>
-      <HashRouter>
-        <AppRoutes />
-      </HashRouter>
-    </AppProvider>
+    <WebsiteProvider>
+      <AppProvider>
+        <HashRouter>
+          <LegacyHashBridge />
+          <AppRoutes />
+        </HashRouter>
+      </AppProvider>
+    </WebsiteProvider>
   )
 }

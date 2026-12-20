@@ -104,7 +104,7 @@ export default function Login() {
     setMfaStage(null)
     setMfaData(null)
     setMfaCode('')
-    navigate(user.role === 'admin' ? '/admin' : '/student')
+    navigate(user.role === 'admin' ? '/assessment-admin' : '/student')
     // Local demo sessions fall back silently. The "API unavailable" toast read
     // like an error on every sign-in, so only a real server session confirms.
     if (!meta.offline) {
@@ -181,7 +181,7 @@ export default function Login() {
       const data = await requestPasswordReset(email)
       if (data?.devResetUrl) {
         const token = data.devResetToken || new URL(data.devResetUrl).searchParams.get('resetToken')
-        const resetUrl = `${window.location.origin}${window.location.pathname}#/login?resetToken=${encodeURIComponent(token)}`
+        const resetUrl = `${window.location.origin}${window.location.pathname}#/exams?resetToken=${encodeURIComponent(token)}`
         try {
           await navigator.clipboard.writeText(resetUrl)
         } catch {
@@ -238,11 +238,15 @@ export default function Login() {
     <div className="lg-page">
       <header className="lg-header">
         <div className="lg-header__inner">
-          <Link to="/login" className="lg-brand" aria-label="Sunrise IT Education assessment portal">
+          <Link to="/" className="lg-brand" aria-label="Sunrise Institute website">
             <Logo full />
           </Link>
 
           <div className="lg-header__actions">
+            <Link to="/" className="lg-site-link">
+              <span>Institute website</span>
+              <ArrowRight size={15} strokeWidth={1.8} />
+            </Link>
             <a className="lg-help" href={contactDetails.emailHref}>
               <CircleHelp size={20} strokeWidth={1.7} />
               <span>Need help?</span>
@@ -434,7 +438,7 @@ export default function Login() {
               {session && !mfaStage && !resetMode && (
                 <div className="lg-session">
                   <span>Signed in as <strong>{session.name}</strong></span>
-                  <Link to={session.role === 'admin' ? '/admin' : '/student'}>
+                  <Link to={session.role === 'admin' ? '/assessment-admin' : '/student'}>
                     Continue <ArrowRight size={12} />
                   </Link>
                 </div>

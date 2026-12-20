@@ -9,26 +9,67 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <meta
       name="description"
-      content="Sunrise CyberSec Assessment is the secure assessment workspace for Sunrise Institute — cyber security programmes, protected online tests and clear student results."
+      content="Sunrise Institute is an EC-Council and OffSec-aligned cyber security training institute in Thane, Mumbai. Explore CEH v13, penetration testing, network VAPT, AI security, cyber forensics and the Student Assessment Portal."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sunrise CyberSec" />
-    <meta property="og:title" content="Sunrise CyberSec — Learn. Hack. Defend." />
+    <meta property="og:site_name" content="Sunrise Institute" />
+    <meta property="og:title" content="Sunrise Institute — Cyber Security Courses in Thane, Mumbai" />
     <meta
       property="og:description"
-      content="Sunrise Institute's secure assessment portal for cyber security programmes, practical labs and industry-recognised certifications."
+      content="Hands-on cyber security training since 2016. Explore programmes, curriculum, mentors, placements and the Student Assessment Portal."
     />
     <meta property="og:image" content="brand/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sunrise CyberSec Assessment" />
+    <meta name="twitter:title" content="Sunrise Institute — Cyber Security Courses in Thane" />
     <meta
       name="twitter:description"
-      content="A secure, modern assessment workspace for cyber security students and faculty."
+      content="Hands-on cyber security training, career support and a secure Student Assessment Portal from Sunrise Institute."
     />
     <meta name="twitter:image" content="brand/og-image.png" />
-    <title>Sunrise CyberSec — Secure cyber security assessments</title>
+    <title>Sunrise Institute — Cyber Security Courses in Thane, Mumbai</title>
+    <script>
+      // Friendly path entry points. The hash router owns every screen after this.
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '');
+        if (/\/admin$/i.test(path)) {
+          window.__srxPathRedirect = true;
+          window.location.replace(path.replace(/\/admin$/i, '/') + '#/site-admin' + window.location.search);
+          return;
+        }
+        if (/\/assessment-admin(\/.*)?$/i.test(path)) {
+          var rest = path.replace(/^.*\/assessment-admin/i, '');
+          window.__srxPathRedirect = true;
+          window.location.replace(path.replace(/\/assessment-admin.*$/i, '/') + '#/assessment-admin' + rest + window.location.search);
+          return;
+        }
+        if (/\/(exams|login|assessment)(\/.*)?$/i.test(path)) {
+          window.__srxPathRedirect = true;
+          window.location.replace(path.replace(/\/(exams|login|assessment).*$/i, '/') + '#/exams' + window.location.search);
+          return;
+        }
+        if (window.location.hash) return;
+      })();
+      // Keep old sunrisecybersec.in anchors (#home, #about, #gallery, ...) working.
+      (function () {
+        if (window.__srxPathRedirect) return;
+        var hash = window.location.hash;
+        if (!hash || hash.indexOf('#/') === 0) return;
+        var key = hash.slice(1).split(/[?&]/)[0].toLowerCase();
+        var anchors = {
+          home: '', about: 'about', courses: 'services', services: 'services',
+          curriculum: 'curriculum', journey: 'journey', placements: 'journey',
+          team: 'team', testimonials: 'testimonials', blog: 'blog', events: 'events',
+          gallery: 'gallery', faq: 'faq', contact: 'contact'
+        };
+        if (!(key in anchors)) return;
+        try {
+          if (anchors[key]) window.sessionStorage.setItem('sunrise-home-anchor', anchors[key]);
+        } catch (error) { /* private browsing */ }
+        window.location.replace(window.location.pathname + window.location.search + '#/');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

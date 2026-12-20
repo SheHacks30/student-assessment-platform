@@ -113,7 +113,7 @@ export default function TestDetail() {
           icon={FileText}
           title="Test not found"
           description="This test may have been archived or the link is out of date."
-          action={<Link to="/admin/tests" className="btn btn--primary btn--sm">Back to tests</Link>}
+          action={<Link to="/assessment-admin/tests" className="btn btn--primary btn--sm">Back to tests</Link>}
         />
       </div>
     )
@@ -146,7 +146,7 @@ export default function TestDetail() {
       updated: 'Just now',
     })
     toast('Test duplicated', 'success', 'A new draft was created with the same question set. Edit and publish when ready.')
-    navigate(`/admin/tests/${copy.id}/edit`)
+    navigate(`/assessment-admin/tests/${copy.id}/edit`)
   }
 
   const unpublishRecord = () => {
@@ -210,7 +210,7 @@ export default function TestDetail() {
     }
     setArchiveOpen(false)
     toast('Test archived', 'success', `${test.title} is now in Archived. Restore it any time from the Archived tab.`)
-    navigate('/admin/tests')
+    navigate('/assessment-admin/tests')
   }
 
   const restoreRecord = () => {
@@ -234,7 +234,7 @@ export default function TestDetail() {
     deleteTest(test.id)
     setDeleteOpen(false)
     toast('Test deleted', 'success', `${test.title} was permanently deleted.`)
-    navigate('/admin/tests')
+    navigate('/assessment-admin/tests')
   }
 
   const exportResults = () => {
@@ -260,7 +260,7 @@ export default function TestDetail() {
   return (
     <div className="page test-detail-page">
       <div className="record-back">
-        <Link to="/admin/tests"><ArrowLeft size={14} /> Tests</Link>
+        <Link to="/assessment-admin/tests"><ArrowLeft size={14} /> Tests</Link>
         <span>/</span>
         <span>{test.id}</span>
       </div>
@@ -271,7 +271,7 @@ export default function TestDetail() {
         subtitle={test.course}
         actions={
           <>
-            <Link to={`/admin/tests/${test.id}/edit`} className="btn btn--outline">
+            <Link to={`/assessment-admin/tests/${test.id}/edit`} className="btn btn--outline">
               <PenLine size={15} /> Edit test
             </Link>
             <button type="button" className="btn btn--outline" onClick={() => setPreviewOpen(true)}>
@@ -289,7 +289,7 @@ export default function TestDetail() {
                 <Send size={15} /> Release results
               </button>
             ) : test.status === 'Draft' ? (
-              <button type="button" className="btn btn--primary" onClick={() => navigate('/admin/tests/new')}>
+              <button type="button" className="btn btn--primary" onClick={() => navigate('/assessment-admin/tests/new')}>
                 <Play size={15} /> Continue building
               </button>
             ) : (
@@ -405,7 +405,7 @@ export default function TestDetail() {
               <div className="record-panel">
                 <div className="record-panel__head">
                   <div><h3>Question set</h3><p>Answer keys are visible to administrators only. Attempts keep a fixed snapshot.</p></div>
-                  <button type="button" className="btn btn--outline btn--sm" onClick={() => navigate(`/admin/tests/${test.id}/edit`)}>
+                  <button type="button" className="btn btn--outline btn--sm" onClick={() => navigate(`/assessment-admin/tests/${test.id}/edit`)}>
                     <Layers3 size={14} /> Edit question set
                   </button>
                 </div>
@@ -442,7 +442,7 @@ export default function TestDetail() {
               <div className="record-panel">
                 <div className="record-panel__head">
                   <div><h3>Integrity policy &amp; events</h3><p>Browser signals are logged with timestamps and reviewed by authorised staff.</p></div>
-                  <Link to="/admin/security" className="btn btn--outline btn--sm"><ShieldCheck size={14} /> Security centre</Link>
+                  <Link to="/assessment-admin/security" className="btn btn--outline btn--sm"><ShieldCheck size={14} /> Security centre</Link>
                 </div>
                 <div className="policy-strip">
                   <div><span>Fullscreen exits</span><strong>{test.fullscreenLimit} allowed</strong></div>
@@ -476,7 +476,7 @@ export default function TestDetail() {
                   <div><h3>Attempts &amp; results</h3><p>{testResults.length || 'No'} attempts · {liveSubmissions.length} submitted live from a student account.</p></div>
                   <div className="toolbar">
                     <button type="button" className="btn btn--outline btn--sm" onClick={exportResults}><Download size={14} /> Export CSV</button>
-                    <button type="button" className="btn btn--primary btn--sm" onClick={() => navigate('/admin/reports')}><FileBarChart size={14} /> Full reports</button>
+                    <button type="button" className="btn btn--primary btn--sm" onClick={() => navigate('/assessment-admin/reports')}><FileBarChart size={14} /> Full reports</button>
                   </div>
                 </div>
                 {testResults.length ? (
@@ -544,7 +544,7 @@ export default function TestDetail() {
               <div><span>Pass rate</span><strong>{test.passRate || '—'}{test.passRate ? '%' : ''}</strong></div>
               <div><span>Flagged</span><strong>{testResults.filter((result) => result.status === 'Flagged').length || 0}</strong></div>
             </div>
-            <button type="button" className="btn btn--primary btn--block" onClick={() => navigate('/admin/security')}>
+            <button type="button" className="btn btn--primary btn--block" onClick={() => navigate('/assessment-admin/security')}>
               <ShieldCheck size={15} /> Open integrity review
             </button>
           </section>
@@ -563,7 +563,7 @@ export default function TestDetail() {
           <section className="card">
             <div className="card__header"><div><h2>Quick actions</h2><p>Administrator controls</p></div></div>
             <div className="record-actions-list">
-              <button type="button" onClick={() => navigate(`/admin/tests/${test.id}/edit`)}><PenLine size={15} /> Edit test <span>Admin</span></button>
+              <button type="button" onClick={() => navigate(`/assessment-admin/tests/${test.id}/edit`)}><PenLine size={15} /> Edit test <span>Admin</span></button>
               <button type="button" onClick={exportResults}><Download size={15} /> Export results <span>CSV</span></button>
               <button type="button" onClick={() => setPreviewOpen(true)}><Eye size={15} /> Preview as student <span>Read-only</span></button>
               <button type="button" onClick={releaseResults}><Send size={15} /> Release results <span>Audited</span></button>
