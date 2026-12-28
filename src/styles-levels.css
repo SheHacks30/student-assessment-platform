@@ -8,10 +8,10 @@
 
 .levels-panel {
   overflow: hidden;
-  border: 1px solid #e2eae7;
+  border: 1px solid #eadfcc;
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(12, 48, 55, 0.035);
+  box-shadow: 0 1px 2px rgba(43, 27, 20, 0.035);
 }
 
 .levels-toolbar {
@@ -20,15 +20,15 @@
   justify-content: space-between;
   gap: 16px;
   padding: 15px 18px;
-  border-bottom: 1px solid #edf3f0;
+  border-bottom: 1px solid #f2f0ee;
   background:
-    radial-gradient(340px 130px at 100% 0%, rgba(201, 162, 39, 0.05), transparent 70%),
+    radial-gradient(340px 130px at 100% 0%, rgba(217, 149, 43, 0.05), transparent 70%),
     #ffffff;
 }
 
 .levels-toolbar__label {
   display: block;
-  color: #0c3037;
+  color: #2b1b14;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 650;
@@ -37,7 +37,7 @@
 
 .levels-toolbar p {
   margin-top: 2px;
-  color: #8fa3a1;
+  color: #a8968a;
   font-size: 8.5px;
 }
 
@@ -48,16 +48,16 @@
   width: 240px;
   height: 33px;
   padding: 0 10px;
-  border: 1px solid #e2eae7;
+  border: 1px solid #eadfcc;
   border-radius: 8px;
-  background: #f8fbfa;
-  color: #7b908f;
+  background: #fcf7f0;
+  color: #9a887b;
 }
 
 .levels-search:focus-within {
-  border-color: #bcd4cc;
+  border-color: #d5c2aa;
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(1, 63, 72, 0.07);
+  box-shadow: 0 0 0 3px rgba(198, 60, 40, 0.07);
 }
 
 .levels-search input {
@@ -68,12 +68,12 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #17393e;
+  color: #472a20;
   font-size: 9.5px;
 }
 
 .levels-search input::placeholder {
-  color: #9cafac;
+  color: #b3a196;
 }
 
 .levels-list {
@@ -88,23 +88,23 @@
   gap: 16px;
   min-width: 0;
   padding: 14px 18px;
-  border-top: 1px solid #edf3f0;
+  border-top: 1px solid #f2f0ee;
   transition: background 0.14s ease;
 }
 
 .levels-row:not(.levels-row--head):hover {
-  background: #fbfdfc;
+  background: #fffcf6;
 }
 
 .levels-row--head {
   padding-top: 10px;
   padding-bottom: 10px;
   border-top: 0;
-  background: #f8fbfa;
+  background: #fcf7f0;
 }
 
 .levels-row--head > span {
-  color: #8fa3a1;
+  color: #a8968a;
   font-size: 7.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -127,10 +127,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid #dce8e3;
+  border: 1px solid #e4dfd9;
   border-radius: 10px;
-  background: #f1f7f4;
-  color: #013f48;
+  background: #f6f4f2;
+  color: #c63c28;
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 600;
@@ -138,7 +138,7 @@
 }
 
 .level-index span {
-  color: #8fa3a1;
+  color: #a8968a;
   font-size: 7px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -159,13 +159,13 @@
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: #faf5e6;
-  color: #a98419;
+  background: #fbf2de;
+  color: #b3741c;
 }
 
 .level-identity strong {
   overflow: hidden;
-  color: #0c3037;
+  color: #2b1b14;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
@@ -179,7 +179,7 @@
   overflow: hidden;
   min-width: 0;
   margin: 0;
-  color: #52696b;
+  color: #77655a;
   font-size: 9.5px;
   font-weight: 450;
   line-height: 1.5;
@@ -200,10 +200,10 @@
   gap: 5px;
   height: 30px;
   padding: 0 9px;
-  border: 1px solid #e2eae7;
+  border: 1px solid #eadfcc;
   border-radius: 7px;
   background: #ffffff;
-  color: #52696b;
+  color: #77655a;
   font-size: 8.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -212,25 +212,25 @@
 }
 
 .level-action:hover {
-  border-color: #cfe0d9;
-  background: #f6f9f8;
-  color: #0c3037;
+  border-color: #dcd5cd;
+  background: #faf4e9;
+  color: #2b1b14;
 }
 
 .level-action--primary {
-  border-color: #dce8e3;
-  background: #f7fbf9;
-  color: #0d4a52;
+  border-color: #e4dfd9;
+  background: #fbf6ee;
+  color: #a53122;
 }
 
 .level-action--primary:hover {
-  border-color: #bcd7cb;
-  background: #eef7f2;
-  color: #002f36;
+  border-color: #d8c5ae;
+  background: #f5f3f0;
+  color: #a62f1e;
 }
 
 .levels-panel > .empty-state {
-  border-top: 1px solid #edf3f0;
+  border-top: 1px solid #f2f0ee;
 }
 
 /* Level drawer */
@@ -240,11 +240,11 @@
   align-items: flex-start;
   gap: 13px;
   padding: 16px;
-  border: 1px solid #e2eae7;
+  border: 1px solid #eadfcc;
   border-radius: 12px;
   background:
-    radial-gradient(260px 120px at 100% 0%, rgba(201, 162, 39, 0.07), transparent 70%),
-    #f8fbfa;
+    radial-gradient(260px 120px at 100% 0%, rgba(217, 149, 43, 0.07), transparent 70%),
+    #fcf7f0;
 }
 
 .level-detail-head__number {
@@ -253,10 +253,10 @@
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
-  border: 1px solid #dce8e3;
+  border: 1px solid #e4dfd9;
   border-radius: 12px;
   background: #ffffff;
-  color: #013f48;
+  color: #c63c28;
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 600;
@@ -268,7 +268,7 @@
 }
 
 .level-detail-head__label {
-  color: #8fa3a1;
+  color: #a8968a;
   font-size: 7px;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -277,7 +277,7 @@
 
 .level-detail-head h3 {
   margin-top: 2px;
-  color: #0c3037;
+  color: #2b1b14;
   font-family: var(--font-display);
   font-size: 19px;
   font-weight: 650;
@@ -290,7 +290,7 @@
   align-items: center;
   gap: 5px;
   margin-top: 5px;
-  color: #52696b;
+  color: #77655a;
   font-size: 9.5px;
 }
 
@@ -307,11 +307,11 @@
   gap: 12px;
   margin: 18px 0 9px;
   padding-bottom: 9px;
-  border-bottom: 1px solid #edf3f0;
+  border-bottom: 1px solid #f2f0ee;
 }
 
 .level-roster-head h4 {
-  color: #0c3037;
+  color: #2b1b14;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
@@ -320,7 +320,7 @@
 
 .level-roster-head p {
   margin-top: 2px;
-  color: #8fa3a1;
+  color: #a8968a;
   font-size: 8.5px;
 }
 
@@ -331,10 +331,10 @@
   width: 180px;
   height: 30px;
   padding: 0 9px;
-  border: 1px solid #e2eae7;
+  border: 1px solid #eadfcc;
   border-radius: 7px;
   background: #ffffff;
-  color: #8fa3a1;
+  color: #a8968a;
 }
 
 .level-roster-search input {
@@ -345,7 +345,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #17393e;
+  color: #472a20;
   font-size: 9px;
 }
 

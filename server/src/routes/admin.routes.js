@@ -3,6 +3,7 @@ import multer from 'multer'
 import { z } from 'zod'
 import { asyncHandler } from '../lib/asyncHandler.js'
 import { ApiError } from '../lib/ApiError.js'
+import { formatTimeTaken } from '../lib/attemptTiming.js'
 import { toCsv, sendCsv } from '../lib/csv.js'
 import { createPdf } from '../lib/pdf.js'
 import { validateBody } from '../lib/validate.js'
@@ -756,7 +757,7 @@ adminRouter.get('/reports/export', asyncHandler(async (req, res) => {
   const testTitle = data.results[0]?.test?.title || 'All tests'
   if (format === 'csv') {
     const csv = toCsv(
-      ['Attempt', 'Student', 'Student ID', 'Test', 'Batch', 'Score', 'Total', 'Percent', 'Status', 'Submitted', 'Submission type', 'Tab changes', 'Fullscreen exits'],
+      ['Attempt', 'Student', 'Student ID', 'Test', 'Batch', 'Score', 'Total', 'Percent', 'Status', 'Submitted', 'Time taken', 'Time taken (seconds)', 'Submission type', 'Tab changes', 'Fullscreen exits'],
       data.results.map((result) => [
         result.id,
         result.student?.name || '',
@@ -768,6 +769,8 @@ adminRouter.get('/reports/export', asyncHandler(async (req, res) => {
         result.percentage,
         result.status,
         result.submittedAt,
+        formatTimeTaken(result.timeTakenSeconds),
+        result.timeTakenSeconds ?? '',
         result.attemptNumber,
         result.integrity?.counts?.tab || 0,
         result.integrity?.counts?.fullscreen || 0,

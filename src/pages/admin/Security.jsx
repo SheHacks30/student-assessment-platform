@@ -32,6 +32,7 @@ import {
   Tabs,
 } from '../../components/ui'
 import { useApp } from '../../context/AppContext'
+import AttemptReviewDrawer from '../../components/admin/AttemptReviewDrawer'
 import { EXAM_SECURITY_COPY, EXAM_SECURITY_FEATURES } from '../../lib/examSecurity'
 import { auditLog, integrityEvents, results } from '../../data/mockData'
 import { downloadCSV } from '../../lib/utils'
@@ -46,13 +47,14 @@ const eventIcon = (event) => {
 }
 
 export default function Security() {
-  const { toast, examSecurity, updateExamSecurity, activity, logActivity } = useApp()
+  const { toast, examSecurity, updateExamSecurity, activity, logActivity, submissions } = useApp()
   const [tab, setTab] = useState('events')
   const [severity, setSeverity] = useState('all')
   const [query, setQuery] = useState('')
   const [auditQuery, setAuditQuery] = useState('')
   const [reviewOpen, setReviewOpen] = useState(false)
   const [activeEvent, setActiveEvent] = useState(null)
+  const [reviewAttempt, setReviewAttempt] = useState(null)
   const [reviewNote, setReviewNote] = useState('')
   const [policySaved, setPolicySaved] = useState(false)
   const [policy, setPolicy] = useState({
@@ -136,7 +138,7 @@ export default function Security() {
       id: 'ATT-906',
       student: 'Kabir Anand',
       initials: 'KA',
-      color: '#4D6A70',
+      color: '#96735f',
       test: 'CEH v13 · Recon & Scanning Diagnostic',
       events: 4,
       summary: '3 tab changes · 2 fullscreen exits · 1 paste attempt',
@@ -147,7 +149,7 @@ export default function Security() {
       id: 'ATT-903',
       student: 'Aarav Mehta',
       initials: 'AM',
-      color: '#2C6971',
+      color: '#c0734a',
       test: 'CEH v13 · Recon & Scanning Diagnostic',
       events: 1,
       summary: '1 tab change · resumed within 4 seconds',
@@ -160,6 +162,49 @@ export default function Security() {
     setActiveEvent(event)
     setReviewNote('')
     setReviewOpen(true)
+  }
+
+  const resolveAttemptForEvent = (event) => {
+    if (!event) return null
+    const liveHit = submissions.find((item) => item.id === event.attempt)
+    if (liveHit) return liveHit
+    const activityEntry = activity.find((entry) => entry.id === event.attempt || entry.id === event.id)
+    if (activityEntry) {
+      const liveBySignal = submissions.find(
+        (item) =>
+          item.testId === activityEntry.testId &&
+          (item.studentId === activityEntry.studentId ||
+            item.student === activityEntry.actor ||
+            item.student === event.student),
+      )
+      if (liveBySignal) return liveBySignal
+    }
+    const liveByName = submissions.find(
+      (item) => item.student === event.student && (item.testId === event.testId || item.test === event.test),
+    )
+    if (liveByName) return liveByName
+    return (
+      results.find((item) => item.id === event.attempt) ||
+      results.find(
+        (item) =>
+          item.student === event.student && (item.testId === event.testId || item.test === event.test),
+      ) ||
+      null
+    )
+  }
+
+  const openFullReview = () => {
+    const attempt = resolveAttemptForEvent(activeEvent)
+    if (!attempt) {
+      toast(
+        'Full review unavailable',
+        'warning',
+        'No stored attempt paper matches this event yet. It unlocks as soon as the student submission is captured.',
+      )
+      return
+    }
+    setReviewOpen(false)
+    setReviewAttempt(attempt)
   }
 
   const saveReview = (decision) => {
@@ -603,6 +648,19 @@ export default function Security() {
                 </div>
               ))}
             </div>
+            <div className="sec-review-cta">
+              <span className="sec-review-cta__icon"><FileText size={15} /></span>
+              <div className="sec-review-cta__copy">
+                <strong>Review the complete attempt</strong>
+                <p>
+                  Open the full paper with student answers, correct answers, marks and the integrity timeline
+                  {activeEvent.attempt ? ` · ${activeEvent.attempt}` : ''}.
+                </p>
+              </div>
+              <button type="button" className="btn btn--primary btn--sm" onClick={openFullReview}>
+                <FileText size={14} /> Full test review
+              </button>
+            </div>
             <Field label="Review note" htmlFor="review-note" hint="Stored in the audit log with your identity and timestamp.">
               <textarea id="review-note" className="textarea" rows="3" value={reviewNote} onChange={(event) => setReviewNote(event.target.value)} placeholder="Record what you reviewed and why you reached this decision…" />
             </Field>
@@ -613,6 +671,20 @@ export default function Security() {
           </>
         )}
       </Drawer>
+
+      <AttemptReviewDrawer
+        attempt={reviewAttempt}
+        onClose={() => setReviewAttempt(null)}
+        onBack={
+          reviewAttempt
+            ? () => {
+                setReviewAttempt(null)
+                setReviewOpen(true)
+              }
+            : undefined
+        }
+        backLabel="Event review"
+      />
     </div>
   )
 }

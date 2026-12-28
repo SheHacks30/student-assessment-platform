@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
+  Eye,
   FileBarChart,
   Flag,
   Play,
@@ -16,6 +17,7 @@ import {
   Send,
   ShieldAlert,
   ShieldCheck,
+  Timer,
   Trophy,
   UserPlus,
   Users,
@@ -30,10 +32,14 @@ import {
   YAxis,
 } from 'recharts'
 import { useApp } from '../../context/AppContext'
+import { useLiveClock } from '../../hooks/useLiveClock'
 import { formatLiveWindow, getTestPhase, parseScheduleDate } from '../../lib/testSchedule'
+import { liveAttemptTiming, liveWindowClock } from '../../lib/liveTime'
+import { attemptDurationLabel } from '../../lib/attemptTiming'
 import { results, scoreTrend } from '../../data/mockData'
 import { timeAgo } from '../../lib/utils'
 import { Avatar, Badge, Table } from '../../components/ui'
+import AttemptReviewDrawer from '../../components/admin/AttemptReviewDrawer'
 import LevelRequestsPanel from '../../components/progression/LevelRequestsPanel'
 import LevelRequestAlert from '../../components/progression/LevelRequestAlert'
 
@@ -132,11 +138,11 @@ function HeroSecurityArt() {
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
         <pattern id="admd-hero-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.3" fill="#0b4a51" />
+          <circle cx="3" cy="3" r="1.3" fill="#b9543a" />
         </pattern>
       </defs>
       <circle cx="382" cy="112" r="188" fill="url(#admd-hero-glow)" />
-      <g fill="none" stroke="#0b4a51" opacity="0.1">
+      <g fill="none" stroke="#b9543a" opacity="0.1">
         <circle cx="385" cy="115" r="164" />
         <circle cx="385" cy="115" r="125" strokeDasharray="1 7" />
         <circle cx="385" cy="115" r="194" strokeDasharray="1 9" />
@@ -144,14 +150,14 @@ function HeroSecurityArt() {
         <path d="M219 168h44l22 22h92" />
       </g>
       <circle cx="385" cy="115" r="116" fill="url(#admd-hero-dots)" opacity="0.1" />
-      <g transform="translate(355 48) scale(0.72)" fill="none" stroke="#0b4a51" strokeWidth="2" opacity="0.14">
+      <g transform="translate(355 48) scale(0.72)" fill="none" stroke="#b9543a" strokeWidth="2" opacity="0.14">
         <path d="M68 2 126 26v48c0 38-24 66-58 82-34-16-58-44-58-82V26Z" />
         <rect x="51" y="70" width="34" height="28" rx="6" />
         <path d="M58 70V58a10 10 0 0 1 20 0v12" />
-        <circle cx="68" cy="83" r="3" fill="#0b4a51" />
+        <circle cx="68" cy="83" r="3" fill="#b9543a" />
         <path d="M68 86v6" />
       </g>
-      <g stroke="#7c5d0e" fill="none" opacity="0.16">
+      <g stroke="#8a5a12" fill="none" opacity="0.16">
         <path d="M278 72c28-21 57-27 80-18" />
         <path d="M280 151c25 14 50 17 75 8" />
       </g>
@@ -165,7 +171,9 @@ export default function AdminDashboard() {
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [activityScope, setActivityScope] = useState('all')
-  const now = new Date()
+  const [reviewAttempt, setReviewAttempt] = useState(null)
+  const nowMs = useLiveClock(1000)
+  const now = useMemo(() => new Date(nowMs), [nowMs])
 
   const liveTest = useMemo(() => {
     const available = tests.filter((test) => !test.archived)
@@ -210,6 +218,15 @@ export default function AdminDashboard() {
     () => (liveTest ? liveAttempts.filter((attempt) => attempt.testId === liveTest.id) : liveAttempts),
     [liveAttempts, liveTest],
   )
+  const liveClock = liveTest ? liveWindowClock(liveTest, nowMs) : { state: 'open', seconds: null, label: '' }
+  const liveWriterTimings = liveWriters.slice(0, 3).map((attempt) => ({
+    attempt,
+    timing: liveAttemptTiming(
+      attempt,
+      tests.find((item) => item.id === attempt.testId) || liveTest,
+      nowMs,
+    ),
+  }))
   const liveSubmissions = useMemo(
     () => (liveTest ? submissions.filter((result) => result.testId === liveTest.id) : submissions),
     [submissions, liveTest],
@@ -403,7 +420,7 @@ export default function AdminDashboard() {
                     {kpi.delta}
                   </span>
                 </div>
-                <Sparkline values={kpi.spark} color={kpi.tone === 'teal' ? '#013F48' : kpi.tone === 'gold' ? '#B7861F' : kpi.tone === 'green' ? '#12805C' : '#C0392B'} />
+                <Sparkline values={kpi.spark} color={kpi.tone === 'teal' ? '#c63c28' : kpi.tone === 'gold' ? '#c27f20' : kpi.tone === 'green' ? '#12805c' : '#c0392b'} />
               </div>
               <span className="admd-kpi__bar"><i style={{ width: kpi.bar }} /></span>
             </article>
@@ -415,7 +432,14 @@ export default function AdminDashboard() {
         <section className="admd-live">
           <div className="admd-live__head">
             <span className={`admd-live__signal ${isLive ? 'is-live' : ''}`}><i /> {liveSignalLabel}</span>
-            <span className="admd-live__time"><CalendarClock size={14} /> {liveWindowLabel}</span>
+            <span className="admd-live__head-meta">
+              <span className="admd-live__time"><CalendarClock size={14} /> {liveWindowLabel}</span>
+              {liveClock.label && (
+                <span className={`admd-live__countdown is-${liveClock.state}`}>
+                  <Timer size={13} /> {liveClock.label}
+                </span>
+              )}
+            </span>
           </div>
           <div className="admd-live__body">
             <div className="admd-live__copy">
@@ -430,6 +454,22 @@ export default function AdminDashboard() {
                 <div className="admd-live__bar"><span style={{ width: `${livePercent}%` }} /></div>
                 <small>{livePercent}% complete · {liveWriters.length ? `${liveWriters.length} student${liveWriters.length === 1 ? '' : 's'} writing now` : 'No live attempts right now'}</small>
               </div>
+              {liveWriterTimings.length > 0 && (
+                <div className="admd-live__writers" aria-label="Live attempt timers">
+                  {liveWriterTimings.map(({ attempt, timing }) => (
+                    <div className="admd-live-writer" key={attempt.id}>
+                      <Avatar name={attempt.student} initials={attempt.initials} color="#c63c28" size="xs" />
+                      <div className="admd-live-writer__copy">
+                        <strong>{attempt.student}</strong>
+                        <small>Q{attempt.currentQuestion} of {attempt.totalQuestions} · {attempt.answeredCount} answered</small>
+                      </div>
+                      <span className={`admd-live-writer__timer is-${timing.tone}`}>
+                        <Timer size={12} /> {timing.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <aside className="admd-live__stats">
               <div>
@@ -460,7 +500,7 @@ export default function AdminDashboard() {
               <div className="admd-live__outcomes">
                 {latestOutcomes.map((item) => (
                   <div className="admd-outcome" key={`${item.id}-${item.student}`}>
-                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#013F48' : '#7B908F'} size="xs" />
+                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#c63c28' : '#9a887b'} size="xs" />
                     <div>
                       <strong>{item.student}</strong>
                       <small>{item.batch || 'Live cohort'}</small>
@@ -556,7 +596,7 @@ export default function AdminDashboard() {
           <div className="admd-integrity__body">
             <div
               className="admd-donut"
-              style={{ background: `conic-gradient(#013F48 0 ${clearRate}%, #C9A227 ${clearRate}% ${clearRate + flaggedRate}%, #C0392B ${clearRate + flaggedRate}% 100%)` }}
+              style={{ background: `conic-gradient(#c63c28 0 ${clearRate}%, #d9952b ${clearRate}% ${clearRate + flaggedRate}%, #c0392b ${clearRate + flaggedRate}% 100%)` }}
               role="img"
               aria-label={`${clearRate}% clear, ${flaggedRate}% flagged, ${criticalRate}% critical`}
             >
@@ -594,15 +634,15 @@ export default function AdminDashboard() {
                 <AreaChart data={scoreTrend} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
                   <defs>
                     <linearGradient id="admdArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#013F48" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#013F48" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#c63c28" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#c63c28" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="#E2EAE7" strokeDasharray="3 5" vertical={false} />
-                  <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} dy={6} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} domain={[40, 100]} tickFormatter={(value) => `${value}%`} />
-                  <Tooltip content={<ChartTooltip />} cursor={{ stroke: '#D5E0DC', strokeDasharray: '3 3' }} />
-                  <Area type="monotone" dataKey={dataKey} name={chartMode === 'average' ? 'Average score' : 'Pass rate'} stroke="#013F48" strokeWidth={2.4} fill="url(#admdArea)" activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
+                  <CartesianGrid stroke="#eadfcc" strokeDasharray="3 5" vertical={false} />
+                  <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} dy={6} />
+                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} domain={[40, 100]} tickFormatter={(value) => `${value}%`} />
+                  <Tooltip content={<ChartTooltip />} cursor={{ stroke: '#ddccb6', strokeDasharray: '3 3' }} />
+                  <Area type="monotone" dataKey={dataKey} name={chartMode === 'average' ? 'Average score' : 'Pass rate'} stroke="#c63c28" strokeWidth={2.4} fill="url(#admdArea)" activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -668,15 +708,25 @@ export default function AdminDashboard() {
               <tr key={item.id}>
                 <td className="mobile-stack-table__primary">
                   <div className="admd-person">
-                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#013F48' : '#7B908F'} size="sm" />
+                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#c63c28' : '#9a887b'} size="sm" />
                     <div><strong>{item.student}</strong><small>{item.batch}</small></div>
                   </div>
                 </td>
                 <td data-label="Test"><strong className="admd-cell-title">{item.test}</strong><small className="admd-cell-sub">Attempt {item.attempt} · {item.submissionType}</small></td>
                 <td data-label="Score"><span className="admd-score">{item.percent}% <small>{item.score}/{item.total}</small></span></td>
-                <td data-label="Submitted"><strong className="admd-cell-title">{item.submittedAt.split(',')[0]}</strong><small className="admd-cell-sub">{item.duration}</small></td>
+                <td data-label="Submitted"><strong className="admd-cell-title">{item.submittedAt.split(',')[0]}</strong><small className="admd-cell-sub">Time taken {attemptDurationLabel(item)}</small></td>
                 <td data-label="Status"><Badge tone={item.status === 'Flagged' ? 'warning' : 'success'} dot>{item.status}</Badge></td>
-                <td className="mobile-stack-table__actions"><Link to="/assessment-admin/reports" className="admd-row-link" aria-label={`View ${item.student}'s result`}><ChevronRight size={15} /></Link></td>
+                <td className="mobile-stack-table__actions">
+                  <button
+                    type="button"
+                    className="admd-row-link"
+                    onClick={() => setReviewAttempt(item)}
+                    aria-label={`Open full test review for ${item.student}`}
+                    title="Full test review"
+                  >
+                    <Eye size={15} />
+                  </button>
+                </td>
               </tr>
             ))}
             {!recent.length && (
@@ -685,6 +735,8 @@ export default function AdminDashboard() {
           </tbody>
         </Table>
       </section>
+
+      <AttemptReviewDrawer attempt={reviewAttempt} onClose={() => setReviewAttempt(null)} />
     </div>
   )
 }

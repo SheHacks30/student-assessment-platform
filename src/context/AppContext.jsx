@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import {
   adminUser,
   questions as seedQuestions,
+  results as seedResults,
   students as seedStudents,
   tests as seedTests,
   notifications as seedNotifications,
@@ -12,6 +13,10 @@ import { api } from '../lib/api'
 import { normaliseExamSecurity } from '../lib/examSecurity'
 import { normalizeLevelCourse, normalizeLevelName, levelOrder } from '../lib/levels'
 import { findAssignmentOverride } from '../lib/assignmentOverrides'
+import {
+  consumeAttemptReattempt,
+  nextAttemptNumberFor,
+} from '../lib/attemptDecisions'
 import { refreshDemoLiveTest } from '../lib/testSchedule'
 
 const AppContext = createContext(null)
@@ -573,7 +578,7 @@ export function AppProvider({ children }) {
         avgScore: 0,
         attempts: 0,
         joined: '01 Dec 2026',
-        color: student.color || '#013F48',
+        color: student.color || '#c63c28',
         ...student,
       }
       setStudents((current) => [record, ...current])
@@ -688,7 +693,7 @@ export function AppProvider({ children }) {
         avgScore: 0,
         passRate: 0,
         updated: 'Just now',
-        accent: '#013F48',
+        accent: '#c63c28',
         ...test,
         mode: test.mode || 'mcq',
       }
@@ -737,7 +742,7 @@ export function AppProvider({ children }) {
         schedule: 'Mon · Wed · Fri · 9:00 AM',
         room: 'Cyber Lab 1, Thane',
         status: 'Active',
-        color: '#013F48',
+        color: '#c63c28',
         icon: 'shield',
         description: '',
         ...batch,
@@ -788,7 +793,7 @@ export function AppProvider({ children }) {
         answeredCount: 0,
         violations: 0,
         currentQuestion: 1,
-        startedAt: now,
+        startedAt: existing?.startedAt || now,
         ...attempt,
         id,
         lastActive: now,
@@ -837,7 +842,36 @@ export function AppProvider({ children }) {
         return next
       })
       if (adminResult) {
-        const submission = { ...adminResult, studentView, result, live: true }
+        const studentId = adminResult.studentId || session?.id || ''
+        const testId = adminResult.testId || ''
+        const attemptNumber = nextAttemptNumberFor(studentId, testId, {
+          submissions,
+          results: seedResults,
+          excludeAttemptId: adminResult.id,
+        })
+        const consumedGrant = consumeAttemptReattempt(studentId, testId, {
+          attemptId: adminResult.id,
+          consumedBy: adminResult.student || studentId,
+        })
+        const completedAdminResult = {
+          ...adminResult,
+          studentId,
+          attempt: attemptNumber,
+          ...(consumedGrant ? { reattemptGrantId: consumedGrant.id } : {}),
+        }
+        const completedStudentView = studentView
+          ? {
+              ...studentView,
+              attempt: attemptNumber,
+              ...(consumedGrant ? { reattemptGrantId: consumedGrant.id } : {}),
+            }
+          : studentView
+        const submission = {
+          ...completedAdminResult,
+          studentView: completedStudentView,
+          result,
+          live: true,
+        }
         setSubmissions((current) => {
           const next = [submission, ...current.filter((item) => item.id !== submission.id)].slice(0, 100)
           writeSharedStore(SHARED_KEYS.submissions, next)
@@ -853,10 +887,11 @@ export function AppProvider({ children }) {
           testId: submission.testId,
           studentId: submission.studentId,
         })
+        return completedAdminResult
       }
       return adminResult
     },
-    [logActivity],
+    [logActivity, session?.id, submissions],
   )
 
   const markNotificationsRead = useCallback(() => {
@@ -994,7 +1029,7 @@ export function AppProvider({ children }) {
                 ? 'Completed'
                 : 'Not started',
           urgent: test.status === 'Live',
-          accent: test.accent || '#013F48',
+          accent: test.accent || '#c63c28',
           icon: iconFor(test.subject),
         }
       })

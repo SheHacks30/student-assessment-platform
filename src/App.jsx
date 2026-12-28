@@ -21,6 +21,7 @@ import TestBuilder from './pages/admin/TestBuilder'
 import TestDetail from './pages/admin/TestDetail'
 import Assignments from './pages/admin/Assignments'
 import Reports from './pages/admin/Reports'
+import AttemptReviews from './pages/admin/AttemptReviews'
 import Leaderboard from './pages/admin/Leaderboard'
 import Security from './pages/admin/Security'
 import Settings from './pages/admin/Settings'
@@ -148,6 +149,7 @@ function AppRoutes() {
           <Route path="tests/:testId" element={<TestDetail />} />
           <Route path="assignments" element={<Assignments />} />
           <Route path="reports" element={<Reports />} />
+          <Route path="reviews" element={<AttemptReviews />} />
           <Route path="leaderboard" element={<Leaderboard />} />
           <Route path="security" element={<Security />} />
           <Route path="settings" element={<Settings />} />

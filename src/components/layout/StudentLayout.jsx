@@ -187,7 +187,7 @@ export default function StudentLayout() {
                   setNotifOpen(false)
                 }}
               >
-                <Avatar name={session?.name} initials={session?.initials} color="#013F48" size="sm" src={session?.avatar} />
+                <Avatar name={session?.name} initials={session?.initials} color="#c63c28" size="sm" src={session?.avatar} />
                 <span>
                   <strong>{session?.name || 'Aarav Mehta'}</strong>
                   <small>{session?.id || 'STU-2026-041'}</small>
@@ -197,7 +197,7 @@ export default function StudentLayout() {
               {menuOpen && (
                 <div className="stu-popover stu-profile-menu">
                   <div className="stu-profile-menu__identity">
-                    <Avatar name={session?.name} initials={session?.initials} color="#013F48" size="md" src={session?.avatar} />
+                    <Avatar name={session?.name} initials={session?.initials} color="#c63c28" size="md" src={session?.avatar} />
                     <div>
                       <strong>{session?.name || 'Aarav Mehta'}</strong>
                       <span>{levelSubject}</span>

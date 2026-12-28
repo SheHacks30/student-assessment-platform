@@ -1,6 +1,12 @@
 import { useMemo } from 'react'
 import { useApp } from '../context/AppContext'
+import { results as seedResults } from '../data/mockData'
+import {
+  getPendingReattempt,
+  nextAttemptNumberFor,
+} from '../lib/attemptDecisions'
 import { levelOrder } from '../lib/levels'
+import { useAttemptDecisions } from './useAttemptDecisions'
 import { useStudentProgression } from './useStudentProgression'
 
 /**
@@ -15,6 +21,7 @@ import { useStudentProgression } from './useStudentProgression'
  */
 export function useLevelAssignments() {
   const { studentAssignments, session, submissions } = useApp()
+  const decisions = useAttemptDecisions()
   const progression = useStudentProgression()
   const currentOrder = Number(
     progression.currentLevel?.order ||
@@ -23,14 +30,16 @@ export function useLevelAssignments() {
   )
 
   const assignments = useMemo(() => {
+    const studentId = session?.id || ''
     const statusRank = (assignment) => {
       if (assignment.status === 'Completed') return 2
       return levelOrder(assignment.level) === currentOrder ? 0 : 1
     }
     // A submitted paper is done even while the test window is still open.
+    // Seeded demo attempts count as submitted for the signed-in student too.
     const submittedTests = new Set(
-      (submissions || [])
-        .filter((item) => !session?.id || item.studentId === session.id)
+      [...(submissions || []), ...(seedResults || [])]
+        .filter((item) => !studentId || item.studentId === studentId)
         .map((item) => item.testId),
     )
     return studentAssignments
@@ -44,8 +53,22 @@ export function useLevelAssignments() {
       .map((assignment) => {
         const order = levelOrder(assignment.level)
         const submitted = submittedTests.has(assignment.testId)
+        const pendingReattempt = getPendingReattempt(studentId, assignment.testId, decisions)
+        const nextAttemptNumber = nextAttemptNumberFor(studentId, assignment.testId, {
+          submissions,
+          results: seedResults,
+        })
+        const reattemptMeta = {
+          nextAttemptNumber,
+          reattempt: Boolean(pendingReattempt),
+          reattemptAvailable: Boolean(pendingReattempt),
+          reattemptGrant: pendingReattempt || null,
+          reattemptNote: pendingReattempt?.note || '',
+        }
+
+        let mapped
         if (!order) {
-          return submitted
+          mapped = submitted
             ? {
                 ...assignment,
                 status: 'Completed',
@@ -54,10 +77,9 @@ export function useLevelAssignments() {
                 starts: 'Submitted for review',
               }
             : assignment
-        }
-        // Anything below the authorised level is a completed level.
-        if (currentOrder && order < currentOrder) {
-          return {
+        } else if (currentOrder && order < currentOrder) {
+          // Anything below the authorised level is a completed level.
+          mapped = {
             ...assignment,
             status: 'Completed',
             completed: true,
@@ -65,9 +87,8 @@ export function useLevelAssignments() {
             urgent: false,
             starts: 'Level completed',
           }
-        }
-        if (submitted) {
-          return {
+        } else if (submitted) {
+          mapped = {
             ...assignment,
             status: 'Completed',
             completed: false,
@@ -75,15 +96,32 @@ export function useLevelAssignments() {
             urgent: false,
             starts: 'Submitted for review',
           }
+        } else {
+          mapped = assignment
         }
-        return assignment
+
+        const withMeta = { ...mapped, ...reattemptMeta }
+
+        // A pending reattempt unlocks the paper again, even after submission
+        // or after the level was previously marked complete.
+        if (pendingReattempt) {
+          return {
+            ...withMeta,
+            status: mapped.status === 'Completed' ? 'In progress' : mapped.status,
+            completed: false,
+            submitted: false,
+            urgent: false,
+            starts: 'Reattempt granted',
+          }
+        }
+        return withMeta
       })
       .sort(
         (left, right) =>
           statusRank(left) - statusRank(right) ||
           (levelOrder(left.level) || 99) - (levelOrder(right.level) || 99),
       )
-  }, [currentOrder, session?.id, studentAssignments, submissions])
+  }, [currentOrder, decisions, session?.id, studentAssignments, submissions])
 
   return {
     ...progression,

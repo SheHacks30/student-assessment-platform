@@ -11,6 +11,7 @@ import {
   ListChecks,
   LockKeyhole,
   Play,
+  RotateCcw,
   ShieldCheck,
   Target,
   Timer,
@@ -24,6 +25,7 @@ import { useFacultyNotifications } from '../../hooks/useFacultyNotifications'
 import { useLevelAssignments } from '../../hooks/useLevelAssignments'
 import { timeAgo } from '../../lib/utils'
 import { formatLevelSubject, levelOrder } from '../../lib/levels'
+import { attemptDurationLabel } from '../../lib/attemptTiming'
 
 function useCountdown() {
   const [now, setNow] = useState(() => new Date())
@@ -68,6 +70,8 @@ const notificationMeta = {
   assignment: { icon: CalendarClock, tone: 'assignment' },
   extension: { icon: TimerReset, tone: 'extension' },
   attempt: { icon: ListChecks, tone: 'attempt' },
+  result: { icon: CheckCircle2, tone: 'extension' },
+  feedback: { icon: Bell, tone: 'info' },
   level: { icon: GraduationCap, tone: 'level' },
   warning: { icon: ShieldCheck, tone: 'warning' },
   info: { icon: Bell, tone: 'info' },
@@ -89,7 +93,9 @@ export default function StudentDashboard() {
   const activeAssignments = assignments.filter((assignment) => assignment.status !== 'Completed')
   const submittedAssignment =
     assignments.find((assignment) => assignment.submitted && !assignment.completed) || null
+  const reattemptAssignment = activeAssignments.find((assignment) => assignment.reattempt) || null
   const focus =
+    reattemptAssignment ||
     activeAssignments.find((assignment) => assignment.status === 'In progress') ||
     activeAssignments.find((assignment) => levelOrder(assignment.level) === Number(currentLevel?.order || 0)) ||
     activeAssignments[0] ||
@@ -111,15 +117,33 @@ export default function StudentDashboard() {
           attempt.testId === focus.testId,
       )
     : null
-  const focusSubmitted = focus
-    ? submissions.some(
-        (item) =>
-          item.testId === focus.testId &&
-          item.studentId === (session?.id || 'STU-2026-041') &&
-          item.studentView,
-      )
-    : false
-  const focusState = liveAttempt ? 'live' : focusSubmitted ? 'submitted' : 'next'
+  const focusReattempt = Boolean(focus?.reattempt)
+  const focusSubmitted =
+    focus && !focusReattempt
+      ? submissions.some(
+          (item) =>
+            item.testId === focus.testId &&
+            item.studentId === (session?.id || 'STU-2026-041') &&
+            item.studentView,
+        )
+      : false
+  const focusSubmission =
+    focus && focusSubmitted
+      ? submissions.find(
+          (item) =>
+            item.testId === focus.testId &&
+            item.studentId === (session?.id || 'STU-2026-041') &&
+            item.studentView,
+        ) || null
+      : null
+  const focusState = liveAttempt
+    ? 'live'
+    : focusReattempt
+      ? 'reattempt'
+      : focusSubmitted
+        ? 'submitted'
+        : 'next'
+  const focusAttemptNumber = Number(focus?.nextAttemptNumber) || 2
   const attemptProgress = liveAttempt
     ? Math.round((liveAttempt.answeredCount / Math.max(1, liveAttempt.totalQuestions)) * 100)
     : focusSubmitted
@@ -127,9 +151,13 @@ export default function StudentDashboard() {
       : 0
   const attemptAnswered = liveAttempt
     ? `${liveAttempt.answeredCount} of ${liveAttempt.totalQuestions} answered`
-    : focusSubmitted
-      ? 'Submitted for faculty review'
-      : 'Not started yet'
+    : focusReattempt
+      ? `Reattempt ready · attempt #${focusAttemptNumber}`
+      : focusSubmitted
+        ? focusSubmission
+          ? `Submitted for faculty review · Time taken ${attemptDurationLabel(focusSubmission)}`
+          : 'Submitted for faculty review'
+        : 'Not started yet'
   if (loading && !progression) {
     return (
       <div className="sdash">
@@ -166,12 +194,22 @@ export default function StudentDashboard() {
         <section className="sdash-next">
           <div className="sdash-next__copy">
             <span className="sdash-next__kicker">
-              {focusState === 'live' ? <Play size={12} /> : focusState === 'submitted' ? <CheckCircle2 size={12} /> : <Zap size={12} />}
+              {focusState === 'live' ? (
+                <Play size={12} />
+              ) : focusState === 'reattempt' ? (
+                <RotateCcw size={12} />
+              ) : focusState === 'submitted' ? (
+                <CheckCircle2 size={12} />
+              ) : (
+                <Zap size={12} />
+              )}
               {focusState === 'live'
                 ? 'In progress · resume assessment'
-                : focusState === 'submitted'
-                  ? 'Submitted · awaiting faculty review'
-                  : 'Next test · start when ready'}
+                : focusState === 'reattempt'
+                  ? 'Reattempt granted · start when ready'
+                  : focusState === 'submitted'
+                    ? 'Submitted · awaiting faculty review'
+                    : 'Next test · start when ready'}
             </span>
             <h2>{focus.title}</h2>
             <p>{focus.level} · {focus.subject}</p>
@@ -187,7 +225,7 @@ export default function StudentDashboard() {
                 <span>Your attempt</span>
                 <strong>{attemptAnswered}</strong>
               </div>
-              <ProgressBar value={attemptProgress} color="#013F48" height={6} />
+              <ProgressBar value={attemptProgress} color="#c63c28" height={6} />
             </div>
 
             <div className="sdash-next__actions">
@@ -197,7 +235,12 @@ export default function StudentDashboard() {
                 </Link>
               ) : (
                 <Link to={`/student/instructions/${focus.testId}`} className="btn btn--accent btn--lg">
-                  <Play size={15} /> {focusState === 'live' ? 'Resume assessment' : 'Start assessment'}
+                  {focusState === 'reattempt' ? <RotateCcw size={15} /> : <Play size={15} />}{' '}
+                  {focusState === 'live'
+                    ? 'Resume assessment'
+                    : focusState === 'reattempt'
+                      ? 'Start reattempt'
+                      : 'Start assessment'}
                 </Link>
               )}
               <Link to="/student/tests" className="sdash-next__secondary">
@@ -217,7 +260,9 @@ export default function StudentDashboard() {
               <span>
                 {focusState === 'submitted'
                   ? 'Your attempt is submitted. Faculty review decides when the next level opens.'
-                  : 'Your answers save automatically. You can resume from any device.'}
+                  : focusState === 'reattempt'
+                    ? `Your reattempt is ready. Start attempt #${focusAttemptNumber} when you are ready; the timer begins when you start.`
+                    : 'Your answers save automatically. You can resume from any device.'}
               </span>
             </div>
           </div>
@@ -298,7 +343,7 @@ export default function StudentDashboard() {
                   <div className="sdash-upcoming__top">
                     <span>{assignment.level} · {assignment.subject}</span>
                     <Badge tone={assignment.status === 'In progress' ? 'warning' : 'neutral'} dot>
-                      {assignment.status}
+                      {assignment.reattempt ? 'Reattempt ready' : assignment.status}
                     </Badge>
                   </div>
                   <h3>{assignment.title}</h3>

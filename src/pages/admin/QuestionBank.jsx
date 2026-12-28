@@ -61,9 +61,9 @@ const emptyQuestion = {
 }
 
 const defaultLevels = [
-  { name: 'Level 1', label: 'Foundation', description: 'Definitions, tool basics and recall', count: 46, color: '#2C6971' },
-  { name: 'Level 2', label: 'Intermediate', description: 'Applied scanning, enumeration and exploitation', count: 63, color: '#013F48' },
-  { name: 'Level 3', label: 'Advanced', description: 'Chained attacks, reporting and edge cases', count: 33, color: '#7B908F' },
+  { name: 'Level 1', label: 'Foundation', description: 'Definitions, tool basics and recall', count: 46, color: '#c0734a' },
+  { name: 'Level 2', label: 'Intermediate', description: 'Applied scanning, enumeration and exploitation', count: 63, color: '#c63c28' },
+  { name: 'Level 3', label: 'Advanced', description: 'Chained attacks, reporting and edge cases', count: 33, color: '#9a887b' },
 ]
 
 const difficultyFor = (question) => {
@@ -542,7 +542,7 @@ export default function QuestionBank() {
         label: newLevel.label || 'Custom',
         description: newLevel.description || 'Custom difficulty band',
         count: 0,
-        color: '#002F36',
+        color: '#a62f1e',
       },
     ])
     setNewLevel({ name: '', label: '', description: '' })
@@ -651,7 +651,7 @@ export default function QuestionBank() {
               >
                 <Archive size={13} /> Archive
               </button>
-              <button type="button" className="icon-btn" style={{ color: '#C7D7D2' }} onClick={() => setSelected([])} aria-label="Clear selection"><X size={15} /></button>
+              <button type="button" className="icon-btn" style={{ color: '#e1d0bc' }} onClick={() => setSelected([])} aria-label="Clear selection"><X size={15} /></button>
             </div>
           </div>
         )}
@@ -725,10 +725,10 @@ export default function QuestionBank() {
                             style={{
                               background:
                                 difficultyFor(question) === 'Hard'
-                                  ? '#7B908F'
+                                  ? '#9a887b'
                                   : difficultyFor(question) === 'Medium'
-                                    ? '#013F48'
-                                    : '#2C6971',
+                                    ? '#c63c28'
+                                    : '#c0734a',
                             }}
                           />
                           {difficultyFor(question)}

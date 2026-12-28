@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   BookOpenCheck,
+  ClipboardCheck,
   ClipboardList,
   FileBarChart,
   GraduationCap,
@@ -60,6 +61,7 @@ export default function CommandPalette({ open, onClose }) {
       { label: 'Question bank', hint: 'Level-wise questions', icon: BookOpenCheck, to: '/assessment-admin/questions', group: 'Go to' },
       { label: 'Tests', hint: 'Build & publish', icon: ClipboardList, to: '/assessment-admin/tests', group: 'Go to' },
       { label: 'Assignments & schedule', hint: 'Windows & attempts', icon: CalendarClock, to: '/assessment-admin/assignments', group: 'Go to' },
+      { label: 'Attempt reviews', hint: 'Release marks, reattempts & comments', icon: ClipboardCheck, to: '/assessment-admin/reviews', group: 'Go to' },
       { label: 'Reports & analytics', hint: 'Performance & exports', icon: FileBarChart, to: '/assessment-admin/reports', group: 'Go to' },
       { label: 'Leaderboard', hint: 'Rankings & tie-breakers', icon: Trophy, to: '/assessment-admin/leaderboard', group: 'Go to' },
       { label: 'Security & audit', hint: 'Policies & event trail', icon: ShieldCheck, to: '/assessment-admin/security', group: 'Go to' },

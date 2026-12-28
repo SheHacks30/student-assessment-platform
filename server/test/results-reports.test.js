@@ -67,6 +67,7 @@ describe('results, report export and leaderboard APIs', () => {
     const csv = await admin(request(app).get('/api/v1/admin/reports/export?format=csv')).expect(200)
     assert.match(csv.headers['content-type'], /text\/csv/)
     assert.ok(csv.text.includes('Attempt'))
+    assert.ok(csv.text.includes('Time taken'))
 
     const pdf = await admin(request(app).get('/api/v1/admin/reports/export?format=pdf')).expect(200)
     assert.match(pdf.headers['content-type'], /application\/pdf/)

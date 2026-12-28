@@ -68,6 +68,7 @@ const attemptSchema = new mongoose.Schema(
     startedAt: { type: Date, required: true },
     expiresAt: { type: Date, required: true, index: true },
     submittedAt: { type: Date, default: null },
+    timeTakenSeconds: { type: Number, default: null, min: 0 },
     submitReason: { type: String, trim: true, maxlength: 120, default: '' },
     durationSeconds: { type: Number, required: true, min: 1 },
     lastSavedAt: { type: Date, default: null },

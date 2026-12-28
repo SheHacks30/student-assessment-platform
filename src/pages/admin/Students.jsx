@@ -35,9 +35,11 @@ import {
   StatusBadge,
   Tabs,
 } from '../../components/ui'
+import AttemptReviewDrawer from '../../components/admin/AttemptReviewDrawer'
 import { useApp } from '../../context/AppContext'
 import { results } from '../../data/mockData'
 import { formatLevelSubject } from '../../lib/levels'
+import { attemptDurationLabel } from '../../lib/attemptTiming'
 import { downloadCSV } from '../../lib/utils'
 
 const emptyForm = {
@@ -50,10 +52,10 @@ const emptyForm = {
   sendInvite: true,
 }
 
-const avatarPalette = ['#2C6971', '#57747A', '#0F6872', '#002F36', '#4D6A70', '#12805C', '#002F36']
+const avatarPalette = ['#c0734a', '#9a6e5a', '#a95720', '#a62f1e', '#96735f', '#12805c', '#a62f1e']
 
 export default function Students() {
-  const { students, batches, addStudent, updateStudent, toast } = useApp()
+  const { students, batches, addStudent, updateStudent, toast, submissions } = useApp()
   const [searchParams] = useSearchParams()
   const availableBatches = useMemo(() => batches.filter((batch) => batch.status !== 'Archived'), [batches])
   const batchLabel = (id) => {
@@ -78,12 +80,23 @@ export default function Students() {
   const [importPreview, setImportPreview] = useState(null)
   const [profileId, setProfileId] = useState(() => searchParams.get('student') || null)
   const [profileTab, setProfileTab] = useState('overview')
+  const [reviewAttempt, setReviewAttempt] = useState(null)
   const [menuOpen, setMenuOpen] = useState(null)
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
 
   const activeStudent = students.find((student) => student.id === profileId) || null
-  const activeAttempts = activeStudent ? results.filter((result) => result.student === activeStudent.name) : []
+  const activeAttempts = useMemo(() => {
+    if (!activeStudent) return []
+    const live = submissions.filter(
+      (result) => result.studentId === activeStudent.id || result.student === activeStudent.name,
+    )
+    const seeded = results.filter(
+      (result) =>
+        result.student === activeStudent.name && !live.some((item) => item.id === result.id),
+    )
+    return [...live, ...seeded]
+  }, [activeStudent, submissions])
 
   const filtered = useMemo(
     () =>
@@ -500,7 +513,7 @@ export default function Students() {
               >
                 <UserX size={13} /> Deactivate
               </button>
-              <button type="button" className="icon-btn" style={{ color: '#C7D7D2' }} onClick={() => setSelected([])} aria-label="Clear selection">
+              <button type="button" className="icon-btn" style={{ color: '#e1d0bc' }} onClick={() => setSelected([])} aria-label="Clear selection">
                 <X size={15} />
               </button>
             </div>
@@ -562,7 +575,7 @@ export default function Students() {
                       {student.attempts ? (
                         <div className="score-cell">
                           <span className="cell-score">{student.avgScore}%</span>
-                          <ProgressBar value={student.avgScore} color={student.avgScore >= 80 ? '#013F48' : '#C9A227'} height={4} label={`${student.name} average`} />
+                          <ProgressBar value={student.avgScore} color={student.avgScore >= 80 ? '#c63c28' : '#d9952b'} height={4} label={`${student.name} average`} />
                         </div>
                       ) : (
                         <span className="text-muted">—</span>
@@ -796,8 +809,15 @@ import-step"><i>3</i> Invite students</span>
               <button type="button" className="btn btn--outline btn--sm" onClick={() => resetPassword(activeStudent)}>
                 <KeyRound size={14} /> Reset password
               </button>
-              <button type="button" className="btn btn--primary btn--sm" onClick={() => toast('Report opened', 'info', 'Student-wise report preview is available in the reports workspace.')}>
-                <FileText size={14} /> View report
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                onClick={() => {
+                  if (activeAttempts[0]) setReviewAttempt(activeAttempts[0])
+                  else toast('No attempts yet', 'info', 'A full test review unlocks after this student submits an attempt.')
+                }}
+              >
+                <FileText size={14} /> Review latest attempt
               </button>
             </>
           )
@@ -853,7 +873,7 @@ import-step"><i>3</i> Invite students</span>
                     <span>Average performance</span>
                     <strong>{activeStudent.attempts ? `${activeStudent.avgScore}%` : 'No attempts'}</strong>
                   </div>
-                  <ProgressBar value={activeStudent.avgScore} color="#013F48" height={6} />
+                  <ProgressBar value={activeStudent.avgScore} color="#c63c28" height={6} />
                   <div className="mini-performance__stats">
                     <div><strong>{activeStudent.attempts}</strong><span>Tests taken</span></div>
                     <div><strong>{activeStudent.attempts ? `#${Math.max(1, 12 - Math.round(activeStudent.avgScore / 10))}` : '—'}</strong><span>Level rank</span></div>
@@ -869,7 +889,7 @@ import-step"><i>3</i> Invite students</span>
                     activeAttempts.slice(0, 2).map((attempt) => (
                       <div className="profile-result-row" key={attempt.id}>
                         <span className="profile-result-row__dot" style={{ background: attempt.color }} />
-                        <div><strong>{attempt.test}</strong><small>{attempt.submittedAt} · {attempt.duration}</small></div>
+                        <div><strong>{attempt.test}</strong><small>{attempt.submittedAt} · Time taken {attemptDurationLabel(attempt)}</small></div>
                         <span className="profile-result-row__score">{attempt.percent}%</span>
                         <StatusBadge status={attempt.status} />
                       </div>
@@ -901,8 +921,18 @@ import-step"><i>3</i> Invite students</span>
                         <div className="attempt-item__stats">
                           <div><span>Score</span><strong>{attempt.score}/{attempt.total}</strong></div>
                           <div><span>Percentage</span><strong>{attempt.percent}%</strong></div>
-                          <div><span>Duration</span><strong>{attempt.duration}</strong></div>
+                          <div><span>Time taken</span><strong>{attemptDurationLabel(attempt)}</strong></div>
                           <div><span>Submission</span><strong>{attempt.submissionType}</strong></div>
+                        </div>
+                        <div className="attempt-item__foot">
+                          <span>{attempt.id}</span>
+                          <button
+                            type="button"
+                            className="btn btn--outline btn--sm"
+                            onClick={() => setReviewAttempt(attempt)}
+                          >
+                            <Eye size={13} /> Full test review
+                          </button>
                         </div>
                       </div>
                     ))}
@@ -942,6 +972,8 @@ import-step"><i>3</i> Invite students</span>
           </>
         )}
       </Drawer>
+
+      <AttemptReviewDrawer attempt={reviewAttempt} onClose={() => setReviewAttempt(null)} />
     </div>
   )
 }

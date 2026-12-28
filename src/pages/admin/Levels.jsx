@@ -135,7 +135,7 @@ export default function Levels() {
       activeTests: existing?.activeTests || 0,
       avgScore: existing?.avgScore || 0,
       attendance: existing?.attendance || 0,
-      color: existing?.color || '#013F48',
+      color: existing?.color || '#c63c28',
       icon: existing?.icon || 'shield',
     }
 

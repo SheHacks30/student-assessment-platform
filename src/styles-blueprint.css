@@ -5,7 +5,7 @@
 .blueprint-page {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 8% 0%, rgba(201, 162, 39, 0.06), transparent 22%),
+    radial-gradient(circle at 8% 0%, rgba(217, 149, 43, 0.06), transparent 22%),
     var(--canvas);
 }
 
@@ -48,7 +48,7 @@
   gap: 20px;
   min-height: 62px;
   padding: 0 30px;
-  background: rgba(9, 18, 31, 0.96);
+  background: rgba(32, 23, 19, 0.96);
   border-bottom: 1px solid rgba(255, 255, 255, 0.075);
   backdrop-filter: blur(14px);
 }
@@ -83,9 +83,9 @@
   gap: 20px;
   flex-wrap: wrap;
   padding: 18px 30px;
-  background: #08111e;
+  background: #201713;
   border-top: 1px solid rgba(255, 255, 255, 0.065);
-  color: #7f90a4;
+  color: #87919c;
   font-size: 8px;
 }
 
@@ -112,14 +112,14 @@
   align-items: center;
   min-height: 340px;
   padding: 36px 38px;
-  border: 1px solid #1c3047;
+  border: 1px solid #472a20;
   border-radius: var(--radius-2xl);
   background:
-    radial-gradient(circle at 78% 15%, rgba(201, 162, 39, 0.17), transparent 36%),
-    linear-gradient(120deg, #0c1727 0%, #112137 58%, #0d1a2b 100%);
+    radial-gradient(circle at 78% 15%, rgba(217, 149, 43, 0.17), transparent 36%),
+    linear-gradient(120deg, #2b1b14 0%, #30201a 58%, #30201a 100%);
   color: #fff;
   overflow: hidden;
-  box-shadow: 0 20px 48px rgba(8, 17, 30, 0.16);
+  box-shadow: 0 20px 48px rgba(32, 23, 19, 0.16);
 }
 
 .blueprint-hero::before {
@@ -151,7 +151,7 @@
   font-weight: 780;
   letter-spacing: -0.055em;
   line-height: 1.02;
-  color: #ECF2EF;
+  color: #f3e9d8;
 }
 
 .blueprint-hero h1 span {
@@ -164,7 +164,7 @@
   margin-top: 14px;
   font-size: 11.5px;
   line-height: 1.65;
-  color: #9fadbf;
+  color: #a6aeb8;
 }
 
 .blueprint-hero__actions {
@@ -180,7 +180,7 @@
   gap: 4px;
   margin-top: 14px;
   font-size: 8px;
-  color: #8899ac;
+  color: #9099a4;
 }
 
 .blueprint-hero__note svg {
@@ -198,7 +198,7 @@
 
 .blueprint-orbit {
   position: absolute;
-  border: 1px solid rgba(201, 162, 39, 0.12);
+  border: 1px solid rgba(217, 149, 43, 0.12);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -206,7 +206,7 @@
 .blueprint-orbit--one {
   width: 310px;
   height: 310px;
-  box-shadow: 0 0 0 35px rgba(201, 162, 39, 0.022);
+  box-shadow: 0 0 0 35px rgba(217, 149, 43, 0.022);
 }
 
 .blueprint-orbit--two {
@@ -252,20 +252,20 @@
 .blueprint-map__node strong {
   font-size: 9.5px;
   font-weight: 600;
-  color: #eef3f8;
+  color: #f5f3f1;
 }
 
 .blueprint-map__node--api {
-  border-color: rgba(201, 162, 39, 0.24);
-  background: rgba(201, 162, 39, 0.1);
+  border-color: rgba(217, 149, 43, 0.24);
+  background: rgba(217, 149, 43, 0.1);
 }
 
 .blueprint-map__node--student {
-  border-color: rgba(109, 141, 217, 0.25);
+  border-color: rgba(133, 151, 193, 0.25);
 }
 
 .blueprint-map__node--student > span {
-  color: #a9c0ee;
+  color: #96a9cf;
 }
 
 .blueprint-map__spine {
@@ -280,7 +280,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(201, 162, 39, 0.45);
+  background: rgba(217, 149, 43, 0.45);
 }
 
 .blueprint-chip {
@@ -293,7 +293,7 @@
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.07);
-  color: #c8d4df;
+  color: #d9d1c8;
   font-size: 7.5px;
   backdrop-filter: blur(6px);
 }
@@ -386,7 +386,7 @@
   height: 31px;
   margin-bottom: 7px;
   border-radius: 8px;
-  background: #eef2f8;
+  background: #f6efe5;
   color: var(--navy-700);
 }
 
@@ -428,7 +428,7 @@
 .blueprint-index__head {
   padding: 13px 14px 11px;
   border-bottom: 1px solid var(--line-soft);
-  background: #F6F9F8;
+  background: #faf4e9;
 }
 
 .blueprint-index__head .eyebrow {
@@ -460,7 +460,7 @@
 }
 
 .blueprint-index__link:hover {
-  background: #ECF2EF;
+  background: #f3e9d8;
 }
 
 .blueprint-index__link > span {
@@ -471,7 +471,7 @@
   height: 21px;
   flex: 0 0 auto;
   border-radius: 5px;
-  background: #f2f5ec;
+  background: #f5ecdd;
   color: var(--lime-dark);
   font-family: var(--font-mono);
   font-size: 7.5px;
@@ -554,7 +554,7 @@
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #ECF2EF;
+  background: #f3e9d8;
 }
 
 .blueprint-filter button {
@@ -577,7 +577,7 @@
   background: #fff;
   color: var(--ink);
   font-weight: 650;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+  box-shadow: 0 1px 2px rgba(37, 28, 25, 0.08);
 }
 
 /* --------------------------------------------------------------------------
@@ -615,7 +615,7 @@
   width: 31px;
   height: 31px;
   flex: 0 0 auto;
-  border: 1px solid #dfe9cb;
+  border: 1px solid #e6e0ce;
   border-radius: 8px;
   background: var(--lime-soft);
   color: var(--lime-dark);
@@ -668,7 +668,7 @@
 }
 
 .diagram-card__actions .btn--ghost.is-active {
-  background: #ECF2EF;
+  background: #f3e9d8;
   color: var(--ink);
 }
 
@@ -687,8 +687,8 @@
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-sm);
   background:
-    linear-gradient(rgba(201, 162, 39, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 162, 39, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(217, 149, 43, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 149, 43, 0.03) 1px, transparent 1px),
     #fff;
   background-size: 24px 24px;
   overflow: auto;
@@ -844,9 +844,9 @@
 
 .diagram-source {
   margin: 0 18px 12px;
-  border: 1px solid #24384f;
+  border: 1px solid #493831;
   border-radius: var(--radius-sm);
-  background: #0c1727;
+  background: #2b1b14;
   overflow: hidden;
 }
 
@@ -859,7 +859,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-mono);
   font-size: 7.5px;
-  color: #8495a8;
+  color: #8c95a1;
 }
 
 .diagram-source__block + .diagram-source__block {
@@ -871,7 +871,7 @@
   align-items: center;
   gap: 3px;
   font-size: 7.5px;
-  color: #c6e36e;
+  color: #d7bd7a;
 }
 
 .diagram-source pre {
@@ -882,7 +882,7 @@
   font-family: var(--font-mono);
   font-size: 8.5px;
   line-height: 1.65;
-  color: #c7d4e1;
+  color: #d9d2c8;
   tab-size: 2;
 }
 
@@ -907,7 +907,7 @@
   gap: 9px;
   min-height: 120px;
   padding: 15px;
-  border: 1px solid #D4E3DD;
+  border: 1px solid #e1d0ba;
   border-radius: 7px;
   background: var(--danger-soft);
   color: var(--danger);
@@ -997,21 +997,21 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border: 1px solid #dfe9cb;
+  border: 1px solid #e6e0ce;
   border-radius: 50%;
   background: var(--paper);
   color: var(--lime-dark);
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 700;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  box-shadow: 0 1px 3px rgba(37, 28, 25, 0.06);
 }
 
 .roadmap-gate__line {
   flex: 1;
   width: 1px;
   margin-top: 4px;
-  background: linear-gradient(180deg, #dfe6d8, transparent);
+  background: linear-gradient(180deg, #e5e2d9, transparent);
 }
 
 .roadmap-gate__body {
@@ -1024,7 +1024,7 @@
   display: inline-flex;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #f2f5ec;
+  background: #f5ecdd;
   color: var(--muted);
   font-size: 7px;
   font-weight: 650;
@@ -1059,11 +1059,11 @@
   gap: 11px;
   margin-top: 12px;
   padding: 13px 15px;
-  border: 1px solid #1d3148;
+  border: 1px solid #43332c;
   border-radius: var(--radius-md);
   background:
-    radial-gradient(circle at 100% 0%, rgba(201, 162, 39, 0.1), transparent 50%),
-    linear-gradient(120deg, #0c1727, #122439);
+    radial-gradient(circle at 100% 0%, rgba(217, 149, 43, 0.1), transparent 50%),
+    linear-gradient(120deg, #2b1b14, #332520);
   color: #fff;
 }
 
@@ -1075,7 +1075,7 @@
   height: 34px;
   flex: 0 0 auto;
   border-radius: 8px;
-  background: rgba(201, 162, 39, 0.12);
+  background: rgba(217, 149, 43, 0.12);
   color: var(--lime);
 }
 
@@ -1088,21 +1088,21 @@
   display: block;
   font-size: 10px;
   font-weight: 650;
-  color: #eef3f8;
+  color: #f5f3f1;
 }
 
 .roadmap-callout p {
   margin-top: 1px;
   font-size: 8px;
   line-height: 1.5;
-  color: #93a3b5;
+  color: #9ba3ad;
 }
 
 .roadmap-callout .btn--outline {
   flex: 0 0 auto;
   border-color: rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
-  color: #d5dfe8;
+  color: #e8dccd;
 }
 
 .roadmap-callout .btn--outline:hover {

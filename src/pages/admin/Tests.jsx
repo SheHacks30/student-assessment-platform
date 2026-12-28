@@ -409,7 +409,7 @@ export default function Tests() {
                         {test.status === 'Live' ? (
                           <div className="kanban-card__progress">
                             <div className="row-between"><span>Attempted</span><span>{test.attempted}/{test.assigned}</span></div>
-                            <ProgressBar value={(test.attempted / Math.max(1, test.assigned)) * 100} color="#013F48" height={4} />
+                            <ProgressBar value={(test.attempted / Math.max(1, test.assigned)) * 100} color="#c63c28" height={4} />
                           </div>
                         ) : test.status === 'Scheduled' ? (
                           <div className="kanban-card__schedule">

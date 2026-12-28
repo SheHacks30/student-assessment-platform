@@ -165,7 +165,7 @@ export default function Assignments() {
           status: testStatus(test, now),
           completion,
           avgScore: Number(test.avgScore) || 0,
-          accent: test.accent || levelColor || '#013F48',
+          accent: test.accent || levelColor || '#c63c28',
           extendedMinutes,
           extraAttempts,
           overrideReason: override?.reason || '',

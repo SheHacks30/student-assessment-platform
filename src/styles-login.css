@@ -5,14 +5,14 @@
    ========================================================================== */
 
 .lg-page {
-  --lg-teal: #013f48;
-  --lg-teal-deep: #00333b;
-  --lg-teal-ink: #062b33;
-  --lg-gold: #d0a344;
-  --lg-gold-deep: #8a6914;
-  --lg-bg: #f5f8f7;
-  --lg-muted: #526a6d;
-  --lg-line: #e2e9e6;
+  --lg-teal: #c63c28;
+  --lg-teal-deep: #8f2a1c;
+  --lg-teal-ink: #3a1c15;
+  --lg-gold: #e59a3a;
+  --lg-gold-deep: #8a5a12;
+  --lg-bg: #faf4e9;
+  --lg-muted: #77655a;
+  --lg-line: #eadfcc;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -39,8 +39,8 @@
 }
 
 .lg-page ::selection {
-  background: rgba(201, 162, 39, 0.26);
-  color: #042a31;
+  background: rgba(217, 149, 43, 0.26);
+  color: #3a1c15;
 }
 
 /* --------------------------------------------------------------------------
@@ -51,10 +51,10 @@
   position: relative;
   z-index: 40;
   flex: 0 0 auto;
-  border-bottom: 1px solid #e2eee8;
+  border-bottom: 1px solid #f0e6d7;
   background:
     radial-gradient(640px 120px at 86% 45%, rgba(18, 128, 92, 0.09), transparent 72%),
-    linear-gradient(100deg, #ffffff 0%, #f4faf7 58%, #e6f3ed 100%);
+    linear-gradient(100deg, #ffffff 0%, #f6f2e8 58%, #f0ede9 100%);
 }
 
 .lg-header__inner {
@@ -88,7 +88,7 @@
 }
 
 .lg-brand .brand-name {
-  color: #042a31;
+  color: #3a1c15;
   font-family: var(--font-display);
   font-size: 29.5px;
   font-weight: 700;
@@ -102,7 +102,7 @@
 
 .lg-brand .brand-subtitle {
   margin-top: 5px;
-  color: #496066;
+  color: #7b6658;
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
@@ -122,7 +122,7 @@
   gap: 9px;
   padding: 8px 2px;
   border-radius: 6px;
-  color: #586d70;
+  color: #8b7669;
   font-size: 18px;
   font-weight: 450;
   letter-spacing: -0.01em;
@@ -130,7 +130,7 @@
 }
 
 .lg-help svg {
-  color: #63797b;
+  color: #8a786d;
 }
 
 .lg-help:hover {
@@ -144,7 +144,7 @@
 .lg-header__divider {
   width: 1px;
   height: 30px;
-  background: #e3e9e6;
+  background: #ede1cf;
 }
 
 .lg-header__signin {
@@ -162,13 +162,13 @@
   font-size: 18px;
   font-weight: 550;
   letter-spacing: -0.01em;
-  box-shadow: 0 1px 2px rgba(1, 63, 72, 0.16);
+  box-shadow: 0 1px 2px rgba(198, 60, 40, 0.16);
   transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .lg-header__signin:hover {
   background: var(--lg-teal-deep);
-  box-shadow: 0 6px 16px rgba(1, 63, 72, 0.16);
+  box-shadow: 0 6px 16px rgba(198, 60, 40, 0.16);
 }
 
 .lg-header__signin:active {
@@ -189,7 +189,7 @@
   background:
     radial-gradient(920px 560px at 22% 42%, rgba(255, 255, 255, 0.72), transparent 68%),
     radial-gradient(760px 520px at 74% 54%, rgba(255, 255, 255, 0.46), transparent 70%),
-    linear-gradient(180deg, #fafcfb 0%, #f6f9f8 52%, #f2f7f5 100%);
+    linear-gradient(180deg, #fffcf6 0%, #faf4e9 52%, #f9f3e8 100%);
 }
 
 .lg-art {
@@ -236,11 +236,11 @@
 
 .lg-art__globe {
   opacity: 0.96;
-  filter: drop-shadow(0 2px 4px rgba(26, 84, 87, 0.2));
+  filter: drop-shadow(0 2px 4px rgba(76, 50, 36, 0.2));
 }
 
 .lg-art__shield {
-  filter: drop-shadow(0 12px 20px rgba(24, 78, 82, 0.18));
+  filter: drop-shadow(0 12px 20px rgba(76, 49, 36, 0.18));
 }
 
 .lg-art__sparkles circle {
@@ -303,15 +303,15 @@
   gap: 10px;
   height: 43px;
   padding: 0 20px;
-  border: 1px solid #dce6e3;
+  border: 1px solid #e6d8c4;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
-  color: #33565b;
+  color: #5b3a2b;
   font-family: var(--font-display);
   font-size: 17px;
   font-weight: 500;
   letter-spacing: 0.002em;
-  box-shadow: 0 1px 2px rgba(21, 65, 69, 0.03);
+  box-shadow: 0 1px 2px rgba(76, 50, 37, 0.03);
 }
 
 .lg-eyebrow i {
@@ -319,22 +319,22 @@
   height: 9px;
   border-radius: 50%;
   background: var(--lg-gold);
-  box-shadow: 0 0 0 4px rgba(208, 163, 68, 0.1);
+  box-shadow: 0 0 0 4px rgba(229, 154, 58, 0.1);
 }
 
 .lg-eyebrow strong {
-  color: #0a333a;
+  color: #5a281c;
   font-weight: 600;
 }
 
 .lg-eyebrow > span[aria-hidden] {
-  color: #8fa2a1;
+  color: #a8968a;
   font-weight: 400;
 }
 
 .lg-title {
   margin-top: 20px;
-  color: #062b33 !important;
+  color: #3a1c15 !important;
   font-family: var(--font-display);
   font-size: clamp(42px, 3.8vw, 58px);
   font-weight: 600;
@@ -343,7 +343,7 @@
 }
 
 .lg-title em {
-  color: #d0a344;
+  color: #e59a3a;
   font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   font-style: italic;
   font-weight: 400;
@@ -356,7 +356,7 @@
 .lg-lead {
   max-width: 660px;
   margin-top: 22px;
-  color: #526a6d;
+  color: #77655a;
   font-size: 18.5px !important;
   font-weight: 400;
   letter-spacing: -0.012em;
@@ -396,7 +396,7 @@
   background: var(--lg-teal);
   border-color: var(--lg-teal);
   color: #ffffff;
-  box-shadow: 0 8px 18px rgba(1, 63, 72, 0.13);
+  box-shadow: 0 8px 18px rgba(198, 60, 40, 0.13);
 }
 
 .lg-actions .lg-button--primary {
@@ -406,25 +406,25 @@
 .lg-button--primary:hover {
   background: var(--lg-teal-deep);
   border-color: var(--lg-teal-deep);
-  box-shadow: 0 12px 24px rgba(1, 63, 72, 0.18);
+  box-shadow: 0 12px 24px rgba(198, 60, 40, 0.18);
 }
 
 .lg-button--secondary {
   min-width: 220px;
   background: #ffffff;
-  border-color: #dbe4e1;
-  color: #0b333a;
-  box-shadow: 0 1px 2px rgba(21, 65, 69, 0.03);
+  border-color: #e6d9c6;
+  color: #5a281c;
+  box-shadow: 0 1px 2px rgba(76, 50, 37, 0.03);
 }
 
 .lg-button--secondary:hover {
-  border-color: #c8d6d2;
-  background: #fcfdfd;
-  box-shadow: 0 7px 18px rgba(21, 65, 69, 0.07);
+  border-color: #d8c5ae;
+  background: #fffdf9;
+  box-shadow: 0 7px 18px rgba(76, 50, 37, 0.07);
 }
 
 .lg-button__play {
-  color: #c69a3a;
+  color: #d98632;
 }
 
 .lg-button--block {
@@ -473,7 +473,7 @@
 }
 
 .lg-trust li + li {
-  border-left: 1px solid #dfe7e4;
+  border-left: 1px solid #e9ddcb;
 }
 
 .lg-trust__icon {
@@ -483,7 +483,7 @@
   flex: 0 0 auto;
   width: 31px;
   height: 34px;
-  color: #0e444b;
+  color: #7a381f;
 }
 
 .lg-trust__icon--shield > svg:last-child {
@@ -501,7 +501,7 @@
 }
 
 .lg-trust strong {
-  color: #0a2e34;
+  color: #47241a;
   font-family: var(--font-display);
   font-size: 15.5px;
   font-weight: 600;
@@ -511,7 +511,7 @@
 }
 
 .lg-trust small {
-  color: #536a6d;
+  color: #77655a;
   font-size: 14.5px;
   font-weight: 400;
   line-height: 1.3;
@@ -526,12 +526,12 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid #edf1ef;
+  border: 1px solid #f3e9db;
   border-radius: 18px;
   background: #ffffff;
   box-shadow:
-    0 30px 74px rgba(5, 50, 57, 0.115),
-    0 4px 14px rgba(5, 50, 57, 0.035);
+    0 30px 74px rgba(54, 34, 23, 0.115),
+    0 4px 14px rgba(54, 34, 23, 0.035);
   transform: translateY(-16px);
 }
 
@@ -543,7 +543,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #0b4048;
+  color: #8a3c22;
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.115em;
@@ -552,12 +552,12 @@
 }
 
 .lg-card__kicker svg {
-  color: #0b4048;
+  color: #8a3c22;
 }
 
 .lg-card h2 {
   margin-top: 19px;
-  color: #042e35 !important;
+  color: #3d1d16 !important;
   font-family: var(--font-display);
   font-size: 30px;
   font-weight: 600;
@@ -567,7 +567,7 @@
 
 .lg-card__lead {
   margin-top: 8px;
-  color: #566c6e;
+  color: #954839;
   font-size: 17px !important;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -581,15 +581,15 @@
   gap: 16px;
   margin-top: 18px;
   padding: 11px 14px;
-  border: 1px solid #e0eae6;
+  border: 1px solid #e9ddcb;
   border-radius: 7px;
-  background: #f7faf9;
-  color: #476164;
+  background: #fbf5eb;
+  color: #7b6658;
   font-size: 13.5px;
 }
 
 .lg-session strong {
-  color: #0b333a;
+  color: #5a281c;
   font-weight: 600;
 }
 
@@ -621,18 +621,18 @@
   gap: 12px;
   min-height: 86px;
   padding: 0 21px;
-  border: 1px solid #e0e8e5;
+  border: 1px solid #e6e1db;
   border-radius: 9px;
   background: #ffffff;
-  color: #0c3339;
+  color: #5a281c;
   text-align: left;
   transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease,
     box-shadow 0.18s ease;
 }
 
 .lg-role:hover {
-  border-color: #c6d7d2;
-  background: #fbfcfc;
+  border-color: #d8c5ae;
+  background: #fffcf6;
 }
 
 .lg-role__icon {
@@ -643,7 +643,7 @@
   height: 38px;
   border: 1px solid transparent;
   border-radius: 50%;
-  color: #0b3d45;
+  color: #7a3420;
 }
 
 .lg-role__text {
@@ -662,7 +662,7 @@
 }
 
 .lg-role__text small {
-  color: #6b8081;
+  color: #8a786d;
   font-size: 14.5px;
   font-weight: 400;
   letter-spacing: -0.005em;
@@ -673,7 +673,7 @@
   border-color: var(--lg-teal);
   background: var(--lg-teal);
   color: #ffffff;
-  box-shadow: 0 12px 26px rgba(1, 63, 72, 0.18);
+  box-shadow: 0 12px 26px rgba(198, 60, 40, 0.18);
 }
 
 .lg-role.is-active:hover {
@@ -706,7 +706,7 @@
 .lg-form .field__label {
   display: block;
   margin: 0 0 8px;
-  color: #596f71 !important;
+  color: #9a4a3a !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: 0.095em;
@@ -729,7 +729,7 @@
 
 .lg-form .field__hint {
   margin: 7px 0 0;
-  color: #6b8081;
+  color: #8a786d;
   font-size: 12.5px;
   line-height: 1.4;
 }
@@ -740,26 +740,26 @@
   gap: 13px;
   height: 58px;
   padding: 0 16px;
-  border: 1px solid #dde5e2;
+  border: 1px solid #e7dac7;
   border-radius: 8px;
   background: #ffffff;
-  color: #64797b;
+  color: #8a786d;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
 .lg-input:hover {
-  border-color: #cddad6;
+  border-color: #dcc9b3;
 }
 
 .lg-input:focus-within {
-  border-color: #0c5059;
+  border-color: #a95720;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(1, 63, 72, 0.08);
+  box-shadow: 0 0 0 4px rgba(198, 60, 40, 0.08);
 }
 
 .lg-input svg {
   flex: 0 0 auto;
-  color: #6a7f81;
+  color: #8a786d;
 }
 
 .lg-input input {
@@ -770,7 +770,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #15363b;
+  color: #4a2c21;
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 400;
@@ -787,14 +787,14 @@
 }
 
 .lg-input input::placeholder {
-  color: #93a3a4;
+  color: #b67f68;
   opacity: 1;
 }
 
 .lg-input input:-webkit-autofill,
 .lg-input input:-webkit-autofill:hover,
 .lg-input input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #15363b;
+  -webkit-text-fill-color: #4a2c21;
   -webkit-box-shadow: 0 0 0 40px #ffffff inset;
   transition: background-color 9999s ease-out;
 }
@@ -817,14 +817,14 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #728688;
+  color: #8e7c71;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease;
 }
 
 .lg-input__suffix:hover {
-  background: #f1f5f3;
-  color: #0b3e45;
+  background: #f4ebdd;
+  color: #7a3420;
 }
 
 .lg-form__row {
@@ -840,7 +840,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #29484b;
+  color: #4a2c21;
   font-size: 15.5px;
   font-weight: 400;
   letter-spacing: -0.012em;
@@ -864,7 +864,7 @@
   flex: 0 0 auto;
   width: 20px;
   height: 20px;
-  border: 1px solid #c9d6d2;
+  border: 1px solid #d9c6b0;
   border-radius: 3px;
   background: #ffffff;
   color: transparent;
@@ -878,7 +878,7 @@
 }
 
 .lg-checkbox input:focus-visible + .lg-checkbox__box {
-  outline: 2px solid rgba(1, 63, 72, 0.35);
+  outline: 2px solid rgba(198, 60, 40, 0.35);
   outline-offset: 2px;
 }
 
@@ -895,7 +895,7 @@
 }
 
 .lg-forgot:hover {
-  color: #6f5210;
+  color: #705013;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -910,11 +910,11 @@
   padding: 4px 6px;
   border: 0;
   background: transparent;
-  color: #50696c;
+  color: #77655a;
   font-size: 14px;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #c9d6d2;
+  text-decoration-color: #d9c6b0;
   text-underline-offset: 4px;
 }
 
@@ -928,19 +928,19 @@
   flex-direction: column;
   gap: 3px;
   padding: 13px 15px;
-  border-left: 3px solid #d0a344;
+  border-left: 3px solid #e59a3a;
   border-radius: 0 7px 7px 0;
   background: #faf8f1;
 }
 
 .lg-form__note strong {
-  color: #17393e;
+  color: #472a20;
   font-size: 14px;
   font-weight: 600;
 }
 
 .lg-form__note span {
-  color: #64797b;
+  color: #8a786d;
   font-size: 13px;
 }
 
@@ -956,35 +956,35 @@
   gap: 16px;
   align-items: center;
   padding: 14px;
-  border: 1px solid #e1e9e6;
+  border: 1px solid #e7e2dc;
   border-radius: 9px;
-  background: #f8faf9;
+  background: #fbf5ec;
 }
 
 .lg-mfa-setup img {
   width: 116px;
   height: 116px;
-  border: 1px solid #e3eae7;
+  border: 1px solid #ede1cf;
   border-radius: 7px;
   background: #ffffff;
 }
 
 .lg-mfa-setup strong {
   display: block;
-  color: #0b333a;
+  color: #5a281c;
   font-size: 14px;
 }
 
 .lg-mfa-setup p {
   margin: 5px 0 9px;
-  color: #63797a;
+  color: #8a786d;
   font-size: 12.5px !important;
   line-height: 1.45;
 }
 
 .lg-mfa-setup span {
   display: block;
-  color: #7d9090;
+  color: #9c8a7e;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -994,7 +994,7 @@
 .lg-mfa-setup code {
   display: block;
   margin-top: 3px;
-  color: #0b3e45;
+  color: #7a3420;
   font-family: var(--font-mono);
   font-size: 12px;
   word-break: break-all;
@@ -1008,8 +1008,8 @@
   justify-content: space-between;
   gap: 14px;
   padding: 24px 34px 25px;
-  border-top: 1px solid #e7ecea;
-  color: #1c4045;
+  border-top: 1px solid #f0e5d5;
+  color: #4a2c21;
 }
 
 .lg-card__trust span {
@@ -1023,7 +1023,7 @@
 }
 
 .lg-card__trust svg {
-  color: #0e464e;
+  color: #7e3a1f;
 }
 
 /* --------------------------------------------------------------------------
@@ -1035,8 +1035,8 @@
   z-index: 3;
   flex: 0 0 auto;
   background:
-    radial-gradient(560px 150px at 82% 0%, rgba(66, 221, 160, 0.1), transparent 72%),
-    linear-gradient(100deg, #013f48 0%, #084c4d 58%, #0e5a4d 100%);
+    radial-gradient(560px 150px at 82% 0%, rgba(205, 103, 59, 0.1), transparent 72%),
+    linear-gradient(100deg, #c63c28 0%, #8f4a1e 58%, #b83625 100%);
   color: #ffffff;
 }
 
@@ -1069,7 +1069,7 @@
 }
 
 .lg-footer p span {
-  color: #d5ac5f;
+  color: #eaa94a;
   font-weight: 500;
 }
 
@@ -1077,7 +1077,7 @@
   display: flex;
   align-items: center;
   gap: 30px;
-  color: rgba(230, 242, 240, 0.74);
+  color: rgba(239, 236, 233, 0.74);
   font-size: 16px;
   letter-spacing: -0.008em;
 }
@@ -1100,7 +1100,7 @@
 }
 
 .lg-footer__meta button:hover {
-  color: #d5ac5f;
+  color: #eaa94a;
 }
 
 /* --------------------------------------------------------------------------
@@ -1114,7 +1114,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(2, 35, 40, 0.52);
+  background: rgba(37, 23, 16, 0.52);
   backdrop-filter: blur(5px);
   animation: lg-fade-in 0.18s ease;
 }
@@ -1133,7 +1133,7 @@
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 36px 90px rgba(1, 34, 39, 0.32);
+  box-shadow: 0 36px 90px rgba(35, 22, 15, 0.32);
   animation: lg-modal-in 0.22s ease;
 }
 
@@ -1151,22 +1151,22 @@
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid #e1e9e6;
+  border: 1px solid #e7e2dc;
   border-radius: 999px;
   background: #ffffff;
-  color: #5a7072;
+  color: #8b7669;
   transition: background 0.16s ease, color 0.16s ease;
 }
 
 .lg-modal__close:hover {
-  background: #f2f7f5;
-  color: #0b3e45;
+  background: #f9f3e8;
+  color: #7a3420;
 }
 
 .lg-modal h2 {
   max-width: 440px;
   margin-top: 15px;
-  color: #042e35 !important;
+  color: #3d1d16 !important;
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 600;
@@ -1176,7 +1176,7 @@
 
 .lg-modal__lead {
   margin-top: 8px;
-  color: #566c6e;
+  color: #954839;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -1194,12 +1194,12 @@
   gap: 12px;
   align-items: start;
   padding: 17px 0;
-  border-top: 1px solid #e8eeeb;
+  border-top: 1px solid #edebe9;
 }
 
 .lg-step__number {
   padding-top: 5px;
-  color: #a0b0af;
+  color: #b8a69a;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -1210,23 +1210,23 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid #dfe8e4;
+  border: 1px solid #e6e1db;
   border-radius: 8px;
-  background: #f7faf9;
-  color: #0d4650;
+  background: #fbf5eb;
+  color: #8f4a1e;
 }
 
 .lg-step strong {
   display: block;
   padding-top: 1px;
-  color: #0b333a;
+  color: #5a281c;
   font-size: 15px;
   font-weight: 600;
 }
 
 .lg-step p {
   margin-top: 5px;
-  color: #5d7375;
+  color: #8e7a6c;
   font-size: 13.5px !important;
   line-height: 1.55;
 }
@@ -1238,14 +1238,14 @@
   gap: 18px;
   margin-top: 22px;
   padding-top: 22px;
-  border-top: 1px solid #e8eeeb;
+  border-top: 1px solid #edebe9;
 }
 
 .lg-modal__help {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #5a7173;
+  color: #8b7669;
   font-size: 13px;
   font-weight: 450;
   overflow-wrap: anywhere;
@@ -1508,7 +1508,7 @@
   .lg-eyebrow i {
     width: 7px;
     height: 7px;
-    box-shadow: 0 0 0 3px rgba(208, 163, 68, 0.1);
+    box-shadow: 0 0 0 3px rgba(229, 154, 58, 0.1);
   }
 
   .lg-title {
@@ -1542,7 +1542,7 @@
     gap: 0;
     margin-top: 30px;
     padding: 2px 0;
-    border-top: 1px solid #dfe7e4;
+    border-top: 1px solid #e9ddcb;
   }
 
   .lg-trust li {
@@ -1551,7 +1551,7 @@
   }
 
   .lg-trust li + li {
-    border-top: 1px solid #e4ebe8;
+    border-top: 1px solid #eee2d1;
     border-left: 0;
   }
 
@@ -1917,7 +1917,7 @@
   .lg-lead {
     max-width: 680px;
     margin-top: clamp(10px, 2.3vh, 26px);
-    color: #4d6669;
+    color: #826b5e;
     font-size: clamp(14px, min(1.32vw, 2.3vh), 20px) !important;
     line-height: 1.65;
   }

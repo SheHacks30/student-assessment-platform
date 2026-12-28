@@ -73,6 +73,7 @@ export default function Leaderboard() {
   const [tieBreaker, setTieBreaker] = useState(initialConfig.tieBreaker)
   const [showBatch, setShowBatch] = useState(initialConfig.showBatch)
   const [released, setReleased] = useState(initialConfig.released)
+  const [releaseTiming, setReleaseTiming] = useState(initialConfig.releaseTiming || 'After test window closes')
   const [configOpen, setConfigOpen] = useState(false)
   const [configDraft, setConfigDraft] = useState(initialConfig)
 
@@ -119,7 +120,7 @@ export default function Leaderboard() {
   }, [board, scope, activeLevel])
 
   const openConfig = () => {
-    setConfigDraft({ privacy, tieBreaker, showBatch, released, releaseTiming: 'After test window closes' })
+    setConfigDraft({ privacy, tieBreaker, showBatch, released, releaseTiming })
     setConfigOpen(true)
   }
 
@@ -128,6 +129,7 @@ export default function Leaderboard() {
     setTieBreaker(configDraft.tieBreaker)
     setShowBatch(configDraft.showBatch)
     setReleased(configDraft.released)
+    setReleaseTiming(configDraft.releaseTiming)
     writeLeaderboardConfig(configDraft)
     setConfigOpen(false)
     toast('Leaderboard settings saved', 'success', 'Visibility and tie-break rules now apply to the student leaderboard.')
@@ -294,7 +296,7 @@ export default function Leaderboard() {
                   <td className="mobile-stack-table__primary" data-label="Score">
                     <div className="leaderboard-score">
                       <strong>{row.score}%</strong>
-                      <ProgressBar value={row.score} color={row.rank === 1 ? '#C9A227' : row.rank === 2 ? '#7B908F' : '#013F48'} height={4} />
+                      <ProgressBar value={row.score} color={row.rank === 1 ? '#d9952b' : row.rank === 2 ? '#9a887b' : '#c63c28'} height={4} />
                     </div>
                   </td>
                   <td data-label={scope === 'students' ? 'Completion time' : 'Students'}>{scope === 'students' ? row.time : `${row.students} students`}</td>

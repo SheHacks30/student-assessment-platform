@@ -124,7 +124,7 @@ export default function StudentLeaderboard() {
             <span>Best score</span>
             <b>90%</b>
           </div>
-          <ProgressBar value={studentStats.average} color="#013F48" height={5} />
+          <ProgressBar value={studentStats.average} color="#c63c28" height={5} />
           <span className="student-rank-card__note">Next: 87% to overtake #2</span>
         </div>
       </section>
@@ -198,7 +198,7 @@ export default function StudentLeaderboard() {
                     <td>
                       <div className="student-table-score">
                         <strong>{entry.score}%</strong>
-                        <ProgressBar value={entry.score} color={entry.you ? '#013F48' : '#7B908F'} height={4} />
+                        <ProgressBar value={entry.score} color={entry.you ? '#c63c28' : '#9a887b'} height={4} />
                       </div>
                     </td>
                     <td>
@@ -225,7 +225,7 @@ export default function StudentLeaderboard() {
               <BadgeCheck size={18} className="student-panel__muted-icon" />
             </div>
             <div className="student-you-card">
-              <Avatar name={name} initials="AM" color="#013F48" size="lg" />
+              <Avatar name={name} initials="AM" color="#c63c28" size="lg" />
               <div>
                 <strong>{name}</strong>
                 <span>CEH v13 · STU-2026-041</span>

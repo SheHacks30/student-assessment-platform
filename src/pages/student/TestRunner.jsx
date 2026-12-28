@@ -27,6 +27,7 @@ import { Modal, ProgressBar } from '../../components/ui'
 import { useApp } from '../../context/AppContext'
 import { attemptQuestions, practicalTasks } from '../../data/mockData'
 import { EXAM_SECURITY_DEFAULTS, examModeFor } from '../../lib/examSecurity'
+import { formatTimeTaken } from '../../lib/attemptTiming'
 import { recordDemoLevelCompletion } from '../../lib/levelProgressionDemo'
 import { useLevelAssignments } from '../../hooks/useLevelAssignments'
 
@@ -64,13 +65,6 @@ function formatClock(seconds) {
   const minutes = Math.floor(safe / 60)
   const rest = safe % 60
   return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`
-}
-
-function formatDurationLabel(seconds) {
-  const safe = Math.max(0, seconds)
-  const minutes = Math.floor(safe / 60)
-  const rest = safe % 60
-  return `${minutes}m ${String(rest).padStart(2, '0')}s`
 }
 
 function readDraft(key) {
@@ -182,6 +176,7 @@ function TestRunnerContent({ assignment }) {
 
   const draft = useRef(readDraft(storageKey)).current
   const startedAtRef = useRef(draft?.startedAt || null)
+  const [startedAt, setStartedAt] = useState(() => draft?.startedAt || null)
   const submittedRef = useRef(false)
   const firstSave = useRef(true)
   const liveStarted = useRef(false)
@@ -231,11 +226,7 @@ function TestRunnerContent({ assignment }) {
     const saved = Number(draft?.index)
     return Number.isInteger(saved) && saved >= 0 && saved < questions.length ? saved : 0
   })
-  const [remaining, setRemaining] = useState(() => {
-    if (!draft?.startedAt) return durationSeconds
-    const elapsed = Math.floor((Date.now() - draft.startedAt) / 1000)
-    return Math.max(0, durationSeconds - elapsed)
-  })
+  const [clockNow, setClockNow] = useState(() => Date.now())
   const [violations, setViolations] = useState(draft?.violations || 0)
   const violationsRef = useRef(draft?.violations || 0)
   const [events, setEvents] = useState(draft?.events || [])
@@ -245,6 +236,14 @@ function TestRunnerContent({ assignment }) {
   const [submitOpen, setSubmitOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  // The countdown is derived from the wall clock on every tick so it can never
+  // drift or freeze after a re-render, and it catches up after background tabs.
+  const remaining = useMemo(() => {
+    if (!startedAt) return durationSeconds
+    const elapsed = Math.floor((Math.max(clockNow, startedAt) - startedAt) / 1000)
+    return Math.min(durationSeconds, Math.max(0, durationSeconds - elapsed))
+  }, [clockNow, durationSeconds, startedAt])
 
   function seededShuffle(items, seed) {
     let state = 0
@@ -313,13 +312,33 @@ function TestRunnerContent({ assignment }) {
   )
 
   useEffect(() => {
-    if (!examStarted || !startedAtRef.current) return undefined
-    const interval = window.setInterval(() => {
-      const elapsed = Math.floor((Date.now() - startedAtRef.current) / 1000)
-      setRemaining(Math.max(0, durationSeconds - elapsed))
-    }, 1000)
-    return () => window.clearInterval(interval)
-  }, [durationSeconds, examStarted])
+    if (!examStarted) return undefined
+    let timeout
+    let cancelled = false
+    const schedule = () => {
+      if (cancelled) return
+      const now = Date.now()
+      setClockNow(now)
+      // Re-align every tick to the next whole elapsed second so the display
+      // flips exactly when the second rolls over, even after a busy frame.
+      const base = startedAt || now
+      const elapsedMs = Math.max(0, now - base)
+      timeout = window.setTimeout(schedule, 1000 - (elapsedMs % 1000) + 15)
+    }
+    schedule()
+    const refresh = () => {
+      if (document.visibilityState === 'hidden') return
+      setClockNow(Date.now())
+    }
+    document.addEventListener('visibilitychange', refresh)
+    window.addEventListener('focus', refresh)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timeout)
+      document.removeEventListener('visibilitychange', refresh)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [examStarted, startedAt])
 
   useEffect(() => {
     if (firstSave.current) {
@@ -334,12 +353,15 @@ function TestRunnerContent({ assignment }) {
         currentQuestion: index + 1,
         totalQuestions: questions.length,
         violations,
+        startedAt: startedAtRef.current,
+        durationSeconds,
+        durationMinutes: assignment.duration,
       })
       setSaving(false)
       setLastSaved(Date.now())
     }, 520)
     return () => window.clearTimeout(timeout)
-  }, [answers, flagged, practicalNotes, commandLog, completedTasks, index, violations, events, persist, updateLiveAttempt, liveAttemptId, answeredCount, questions.length])
+  }, [answers, flagged, practicalNotes, commandLog, completedTasks, index, violations, events, persist, updateLiveAttempt, liveAttemptId, answeredCount, questions.length, durationSeconds, assignment.duration])
 
   useEffect(() => {
     try {
@@ -393,9 +415,11 @@ function TestRunnerContent({ assignment }) {
 
   useEffect(() => {
     if (!examStarted || startedAtRef.current) return
-    startedAtRef.current = Date.now()
-    setLastSaved(startedAtRef.current)
-    persist({ startedAt: startedAtRef.current })
+    const now = Date.now()
+    startedAtRef.current = now
+    setStartedAt(now)
+    setLastSaved(now)
+    persist({ startedAt: now })
     // Practical attempts start immediately; MCQ starts only after full-screen is confirmed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [examStarted])
@@ -416,6 +440,9 @@ function TestRunnerContent({ assignment }) {
       answeredCount,
       currentQuestion: index + 1,
       violations,
+      startedAt: startedAtRef.current || Date.now(),
+      durationSeconds,
+      durationMinutes: assignment.duration,
     })
     // Start once per mounted attempt. Progress updates are published by the autosave effect.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -585,6 +612,30 @@ function TestRunnerContent({ assignment }) {
 
   const buildResult = useCallback(
     (auto, reason) => {
+      const submittedMs = Date.now()
+      const startedMs = Number(startedAtRef.current) || null
+      const elapsedSeconds = startedMs
+        ? Math.max(0, Math.round((submittedMs - startedMs) / 1000))
+        : Math.max(0, durationSeconds - remaining)
+      const durationUsed = Math.max(0, Math.min(durationSeconds, elapsedSeconds))
+      const startedAtIso = new Date(startedMs || submittedMs).toISOString()
+      const submittedAtIso = new Date(submittedMs).toISOString()
+      const submittedAtLabel = new Date(submittedMs).toLocaleString([], {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+      const timing = {
+        duration: formatTimeTaken(durationUsed),
+        durationUsed,
+        timeTakenSeconds: durationUsed,
+        timeTaken: Math.max(1, Math.round(durationUsed / 60)),
+        startedAt: startedAtIso,
+        submittedAt: submittedAtLabel,
+        submittedAtIso,
+      }
       if (practical) {
         return {
           testId: assignment.testId,
@@ -600,14 +651,7 @@ function TestRunnerContent({ assignment }) {
           answered: completedTasks.size,
           correct: 0,
           totalQuestions: practicalBrief.tasks.length,
-          durationUsed: Math.max(0, durationSeconds - remaining),
-          submittedAt: new Date().toLocaleString([], {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          }),
+          ...timing,
           violations,
           integrity: violations === 0 ? 'Clean' : 'Review advisory',
           breakdown: [],
@@ -688,14 +732,7 @@ function TestRunnerContent({ assignment }) {
         answered: answeredCount,
         correct: correctCount,
         totalQuestions: questions.length,
-        durationUsed: Math.max(0, durationSeconds - remaining),
-        submittedAt: new Date().toLocaleString([], {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
+        ...timing,
         violations,
         integrity: policyFlagRef.current ? 'Flagged' : violations === 0 ? 'Clean' : violations < 3 ? 'Review advisory' : 'Flagged',
         breakdown,
@@ -732,6 +769,8 @@ function TestRunnerContent({ assignment }) {
       if (submittedRef.current) return
       submittedRef.current = true
       setSubmitting(true)
+      setSubmitOpen(false)
+      setWarning(null)
       const result = buildResult(auto, reason)
       const eventList = result.events || []
       const integrity = {
@@ -740,7 +779,9 @@ function TestRunnerContent({ assignment }) {
         pasteAttempts: eventList.filter((event) => event.type === 'clipboard').length,
         warnings: result.violations,
       }
-      const submittedAt = new Date().toISOString()
+      const submittedAt = result.submittedAtIso || new Date().toISOString()
+      const startedAt = result.startedAt || submittedAt
+      const durationLabel = formatTimeTaken(result.durationUsed)
       const adminResult = {
         id: `ATT-LIVE-${Date.now()}`,
         studentId: session?.id || 'STU-2026-041',
@@ -749,7 +790,7 @@ function TestRunnerContent({ assignment }) {
         test: assignment.title,
         testId: assignment.testId,
         batch: session?.title || assignment.level || 'Level 01',
-        attempt: 1,
+        attempt: assignment.nextAttemptNumber || 1,
         score: result.score,
         total: result.total,
         percent: result.percent,
@@ -761,13 +802,16 @@ function TestRunnerContent({ assignment }) {
         status: practical ? 'Awaiting evaluation' : result.integrity === 'Flagged' || result.violations >= 3 ? 'Flagged' : 'Evaluated',
         releaseResults: result.releaseResults,
         submittedAt: result.submittedAt,
-        duration: formatDurationLabel(result.durationUsed),
+        duration: durationLabel,
+        durationUsed: result.durationUsed,
+        timeTakenSeconds: result.durationUsed,
         submissionType: practical ? 'Practical submission' : auto ? 'Auto-submitted' : 'Manual',
         timeTaken: Math.max(1, Math.round(result.durationUsed / 60)),
         integrity,
         mode: examMode,
         practical: result.practical,
-        color: practical ? '#7B908F' : '#013F48',
+        color: practical ? '#9a887b' : '#c63c28',
+        startedAt,
         submittedAtIso: submittedAt,
       }
       const studentView = {
@@ -784,6 +828,11 @@ function TestRunnerContent({ assignment }) {
         releaseResults: result.releaseResults,
         integrity: result.integrity,
         submittedAt: result.submittedAt,
+        startedAt,
+        submittedAtIso: submittedAt,
+        duration: durationLabel,
+        durationUsed: result.durationUsed,
+        timeTakenSeconds: result.durationUsed,
         mode: examMode,
       }
       completeLiveAttempt(liveAttemptId, { adminResult, studentView, result })
@@ -843,10 +892,10 @@ function TestRunnerContent({ assignment }) {
   autoSubmitRef.current = submitAttempt
 
   useEffect(() => {
-    if (remaining === 0 && !submittedRef.current) {
+    if (examStarted && remaining === 0 && !submittedRef.current) {
       submitAttempt(true, 'Time expired')
     }
-  }, [remaining, submitAttempt])
+  }, [examStarted, remaining, submitAttempt])
 
   useEffect(() => {
     const item = questions[index]
@@ -1144,7 +1193,7 @@ function TestRunnerContent({ assignment }) {
                 <div><span className="eyebrow">Attempt progress</span><h2>{progress}% complete</h2></div>
                 <span className="practical-timer"><Timer size={13} /> {formatClock(remaining)}</span>
               </div>
-              <ProgressBar value={progress} color="#7B908F" height={6} />
+              <ProgressBar value={progress} color="#9a887b" height={6} />
               <div className="practical-progress-stats">
                 <div><strong>{completedTasks.size}</strong><span>Tasks done</span></div>
                 <div><strong>{unanswered}</strong><span>Remaining</span></div>
@@ -1294,7 +1343,7 @@ function TestRunnerContent({ assignment }) {
               <span><strong>Question {index + 1}</strong> of {questions.length}</span>
               <span>{answeredCount} answered · {flaggedCount} marked</span>
             </div>
-            <ProgressBar value={progress} color="#013F48" height={5} />
+            <ProgressBar value={progress} color="#c63c28" height={5} />
           </div>
 
           <article className="attempt-question" key={question.id}>

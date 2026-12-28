@@ -173,6 +173,7 @@ describe('attempt engine', () => {
 
     assert.equal(response.body.data.resumed, false)
     assert.equal(attempt.status, 'in_progress')
+    assert.equal(attempt.timeTakenSeconds, null)
     assert.equal(attempt.questions.length, 3)
     assert.ok(attempt.remainingSeconds > 0 && attempt.remainingSeconds <= 30 * 60)
     assert.ok(attempt.expiresAt)
@@ -251,7 +252,21 @@ describe('attempt engine', () => {
     ).expect(200)
     assert.equal(first.body.data.attempt.status, 'submitted')
     assert.equal(first.body.data.attempt.submitReason, 'student_submitted')
+    assert.ok(
+      Number.isInteger(first.body.data.attempt.timeTakenSeconds) &&
+        first.body.data.attempt.timeTakenSeconds >= 0,
+    )
+    assert.ok(first.body.data.attempt.timeTakenSeconds <= 30 * 60)
     const submittedAt = first.body.data.attempt.submittedAt
+
+    const recordedResults = await admin(
+      request(app).get(`/api/v1/admin/results?attemptId=${baseAttemptId}`),
+    ).expect(200)
+    const recorded = recordedResults.body.data.results.find(
+      (item) => item.attemptId === baseAttemptId && item.attemptNumber === 1,
+    )
+    assert.ok(recorded, 'submitted attempt should have a result record')
+    assert.equal(recorded.timeTakenSeconds, first.body.data.attempt.timeTakenSeconds)
 
     const duplicate = await student(
       request(app).post(`/api/v1/student/attempts/${baseAttemptId}/submit`).send({

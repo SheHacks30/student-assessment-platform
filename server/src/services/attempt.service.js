@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { ApiError } from '../lib/ApiError.js'
+import { computeTimeTakenSeconds, resolveTimeTakenSeconds } from '../lib/attemptTiming.js'
 import { paginationMeta } from '../lib/pagination.js'
 import { createRandom, shuffle } from '../lib/seededRandom.js'
 import { Assignment } from '../models/Assignment.js'
@@ -118,6 +119,8 @@ export function attemptSummary(attempt, { now = new Date(), admin = false } = {}
     startedAt: attempt.startedAt,
     expiresAt: attempt.expiresAt,
     submittedAt: attempt.submittedAt,
+    timeTakenSeconds:
+      attempt.status === 'in_progress' ? null : resolveTimeTakenSeconds(attempt),
     submitReason: attempt.submitReason,
     remainingSeconds: remaining(attempt, now),
     durationSeconds: attempt.durationSeconds,
@@ -181,12 +184,18 @@ async function finaliseAttempt(attempt, { reason, requestId = '' }) {
   const now = new Date()
   const automatic = reason === 'time_expired' || reason === 'integrity_threshold'
   const status = automatic ? 'auto_submitted' : 'submitted'
+  const timeTakenSeconds = computeTimeTakenSeconds(
+    attempt.startedAt,
+    now,
+    attempt.durationSeconds,
+  )
   const updated = await Attempt.findOneAndUpdate(
     { _id: attempt._id, status: 'in_progress' },
     {
       $set: {
         status,
         submittedAt: now,
+        timeTakenSeconds,
         submitReason: reason,
       },
     },

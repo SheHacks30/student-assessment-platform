@@ -1,4 +1,5 @@
 import { ApiError } from '../lib/ApiError.js'
+import { resolveTimeTakenSeconds } from '../lib/attemptTiming.js'
 import { paginationMeta } from '../lib/pagination.js'
 import { Assignment } from '../models/Assignment.js'
 import { Attempt } from '../models/Attempt.js'
@@ -194,7 +195,9 @@ export function resultJson(result, { admin = false, includeBreakdown = false } =
     manualReviewPending: result.manualReviewPending,
     feedback: result.feedback,
     analytics: result.analytics || {},
+    startedAt: result.startedAt || null,
     submittedAt: result.submittedAt,
+    timeTakenSeconds: resolveTimeTakenSeconds(result),
     evaluatedAt: result.evaluatedAt,
     releasedAt: result.releasedAt,
     releaseMode: result.releaseMode,
@@ -383,7 +386,9 @@ export async function ensureResultForAttempt(attemptOrId, { requestId = '' } = {
       releaseDueAt: assignment.endsAt,
       ...scored,
       analytics: attempt.analytics || {},
+      startedAt: attempt.startedAt || null,
       submittedAt: attempt.submittedAt || now,
+      timeTakenSeconds: resolveTimeTakenSeconds(attempt),
       evaluatedAt: now,
     })
   } catch (error) {
@@ -527,7 +532,9 @@ async function rankForResult(result) {
 
 export async function getAdminResult(id) {
   const result = await loadResult(id, { admin: true })
-  const attempt = await Attempt.findById(result.attempt).select('status submitReason integrity startedAt submittedAt').lean()
+  const attempt = await Attempt.findById(result.attempt)
+    .select('status submitReason integrity startedAt submittedAt durationSeconds timeTakenSeconds')
+    .lean()
   return {
     result: resultJson(result, { admin: true, includeBreakdown: true }),
     attempt: attempt
@@ -537,6 +544,8 @@ export async function getAdminResult(id) {
           submitReason: attempt.submitReason,
           startedAt: attempt.startedAt,
           submittedAt: attempt.submittedAt,
+          durationSeconds: attempt.durationSeconds,
+          timeTakenSeconds: resolveTimeTakenSeconds(attempt),
           integrity: {
             counts: attempt.integrity?.counts || {},
             status: attempt.integrity?.status || 'clean',

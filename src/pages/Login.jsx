@@ -272,7 +272,7 @@ export default function Login() {
                 <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
               </radialGradient>
               <pattern id="lg-dot-grid" width="12" height="12" patternUnits="userSpaceOnUse">
-                <circle cx="2.5" cy="2.5" r="2.35" fill="#c6d8d2" />
+                <circle cx="2.5" cy="2.5" r="2.35" fill="#e1d0bb" />
                 <circle cx="2.2" cy="2.2" r="1.75" fill="#ffffff" />
               </pattern>
               <mask id="lg-globe-mask">
@@ -283,7 +283,7 @@ export default function Login() {
               </filter>
             </defs>
 
-            <g className="lg-art__circuits" fill="none" stroke="#0b4a51" strokeWidth="1">
+            <g className="lg-art__circuits" fill="none" stroke="#b9543a" strokeWidth="1">
               <path d="M0 128h42l22 22h74l18 18h56" />
               <path d="M0 218h24l20 20v54l18 18h48" />
               <path d="M0 324h50l26-26h54" />
@@ -295,7 +295,7 @@ export default function Login() {
               <path d="M1536 664h-56l-20-20h-62" />
               <path d="M0 686h44l24-24h58" />
             </g>
-            <g className="lg-art__nodes" fill="#0b4a51">
+            <g className="lg-art__nodes" fill="#b9543a">
               {[
                 [42, 128], [138, 168], [24, 218], [62, 292], [50, 324],
                 [34, 438], [1470, 150], [1350, 174], [1536, 262], [1476, 186],
@@ -308,7 +308,7 @@ export default function Login() {
             <g className="lg-art__globe">
               <circle cx="436" cy="884" r="346" fill="url(#lg-globe-fade)" opacity="0.45" />
               <circle cx="436" cy="884" r="344" fill="url(#lg-dot-grid)" opacity="0.9" mask="url(#lg-globe-mask)" />
-              <g fill="none" stroke="#d5e3de" strokeWidth="1.3" opacity="0.95">
+              <g fill="none" stroke="#eadac6" strokeWidth="1.3" opacity="0.95">
                 <circle cx="436" cy="884" r="344" />
                 <ellipse cx="436" cy="884" rx="248" ry="344" strokeDasharray="1.5 7" />
                 <ellipse cx="436" cy="884" rx="130" ry="344" strokeDasharray="1.5 7" />
@@ -331,10 +331,10 @@ export default function Login() {
                 stroke="#ffffff"
                 strokeWidth="2.4"
               />
-              <g fill="none" stroke="#c4d5d2" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+              <g fill="none" stroke="#ddcbb7" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="82" y="114" width="52" height="42" rx="9" />
                 <path d="M92 114V96a16 16 0 0 1 32 0v18" />
-                <circle cx="108" cy="134" r="4.5" fill="#c4d5d2" stroke="none" />
+                <circle cx="108" cy="134" r="4.5" fill="#ddcbb7" stroke="none" />
                 <path d="M108 138v8" />
               </g>
             </g>

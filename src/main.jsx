@@ -33,6 +33,7 @@ import './styles-mobile.css'
 import './styles-site.css'
 import './styles-site-admin.css'
 import './styles-assessment-light.css'
+import './styles-attempt-review.css'
 import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

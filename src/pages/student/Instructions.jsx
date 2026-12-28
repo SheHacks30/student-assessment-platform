@@ -27,6 +27,23 @@ import { useLevelAssignments } from '../../hooks/useLevelAssignments'
 
 const icons = { atom: Atom, orbit: Orbit, layers: Layers3 }
 
+const formatGrantTime = (value) => {
+  if (!value) return ''
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(date)
+  } catch {
+    return date.toLocaleString()
+  }
+}
+
 export default function Instructions() {
   const { testId } = useParams()
   const navigate = useNavigate()
@@ -69,10 +86,28 @@ export default function Instructions() {
   const testDefinition = tests.find((item) => item.id === assignment.testId)
   const practical = testDefinition?.mode === 'practical' || assignment.mode === 'practical'
   const Icon = icons[assignment.icon] || Atom
-  const resuming = assignment.status === 'In progress'
+  const isReattempt = Boolean(assignment.reattempt)
+  const resuming = assignment.status === 'In progress' && !isReattempt
+  const allowedAttempts = Math.max(1, Number(testDefinition?.attemptsAllowed) || 1)
+  const extraAttempts = Number(assignment.extraAttempts) || 0
+  const currentAttempt = Math.max(1, Number(assignment.nextAttemptNumber) || 1)
+  const totalAllowed = Math.max(
+    currentAttempt,
+    allowedAttempts + extraAttempts + (isReattempt ? 1 : 0),
+  )
   const startLabel = practical
-    ? resuming ? 'Resume practical attempt' : 'Start practical attempt'
-    : resuming ? 'Resume timed attempt' : 'Start timed attempt'
+    ? resuming
+      ? 'Resume practical attempt'
+      : isReattempt
+        ? 'Start practical reattempt'
+        : 'Start practical attempt'
+    : resuming
+      ? 'Resume timed attempt'
+      : isReattempt
+        ? 'Start reattempt'
+        : 'Start timed attempt'
+  const reattemptGrant = assignment.reattemptGrant || null
+  const grantedAt = formatGrantTime(reattemptGrant?.grantedAt)
 
   const start = async () => {
     if (!accepted) {
@@ -163,9 +198,29 @@ export default function Instructions() {
             <span><Timer size={13} /> {assignment.duration} minutes</span>
             <span><Target size={13} /> {assignment.marks} marks</span>
             <span><CalendarClock size={13} /> Due {assignment.due}</span>
+            <span><RotateCcw size={13} /> Attempt {currentAttempt} of {totalAllowed}</span>
           </div>
         </div>
       </section>
+
+      {isReattempt && (
+        <section className="student-reattempt-banner" aria-label="Reattempt granted">
+          <span className="student-reattempt-banner__icon"><RotateCcw size={18} /></span>
+          <div>
+            <span className="eyebrow">Reattempt granted</span>
+            <h2>You are cleared to start attempt #{currentAttempt} of {totalAllowed}</h2>
+            <p>
+              {reattemptGrant?.grantedBy
+                ? `Granted by ${reattemptGrant.grantedBy}`
+                : 'Granted by faculty'}
+              {grantedAt ? ` · ${grantedAt}` : ''}.
+              {assignment.reattemptNote
+                ? ` Faculty note: “${assignment.reattemptNote}”`
+                : ' Your earlier result stays on record; this sitting is recorded as a new attempt.'}
+            </p>
+          </div>
+        </section>
+      )}
 
       <div className="student-instructions-grid">
         <div className="student-instructions-main">
@@ -258,7 +313,7 @@ export default function Instructions() {
               <div><dt><CalendarClock size={13} /> Due</dt><dd>{assignment.due}</dd></div>
             </dl>
             <div className="student-exam-summary__policy">
-              <div><span>Attempts allowed</span><strong>1 of 2</strong></div>
+              <div><span>Attempts allowed</span><strong>Attempt {currentAttempt} of {totalAllowed}</strong></div>
               <div><span>Completion</span><strong>Faculty review</strong></div>
             </div>
             <div className="student-exam-summary__seal">

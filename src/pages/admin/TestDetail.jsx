@@ -24,6 +24,7 @@ import {
   RotateCcw,
   Send,
   ShieldCheck,
+  Timer,
   ToggleLeft,
   Trophy,
   Trash2,
@@ -38,11 +39,19 @@ import {
   StatusBadge,
   Tabs,
 } from '../../components/ui'
+import AttemptReviewDrawer from '../../components/admin/AttemptReviewDrawer'
 import { useApp } from '../../context/AppContext'
+import { useLiveClock } from '../../hooks/useLiveClock'
 import { integrityEvents, results } from '../../data/mockData'
 import { downloadCSV, timeAgo } from '../../lib/utils'
 import { releaseResultsForTest } from '../../lib/resultRelease'
 import { formatLevelSubject } from '../../lib/levels'
+import { attemptDurationLabel, attemptTimeTakenSeconds } from '../../lib/attemptTiming'
+import {
+  formatLiveCountdown,
+  liveAttemptTiming,
+  liveWindowClock,
+} from '../../lib/liveTime'
 
 const typeIcons = {
   'Single choice': CircleDot,
@@ -57,8 +66,10 @@ export default function TestDetail() {
   const { testId } = useParams()
   const { tests, questions, batches, toast, activity, liveAttempts, submissions, logActivity, session, addTest, updateTest, deleteTest, addStudentNotification } = useApp()
   const navigate = useNavigate()
+  const nowMs = useLiveClock(1000)
   const [tab, setTab] = useState('overview')
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [reviewAttempt, setReviewAttempt] = useState(null)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const test = tests.find((item) => item.id === testId)
@@ -124,6 +135,7 @@ export default function TestDetail() {
   const submittedCount = Math.min(test.assigned || 0, (test.attempted || 0) + liveSubmissions.length)
   const completion = test.assigned ? Math.round((submittedCount / test.assigned) * 100) : 0
   const assignedBatches = batches.filter((batch) => test.batches?.includes(batch.name))
+  const liveClock = liveWindowClock(test, nowMs)
 
   const duplicateTest = () => {
     const copy = addTest({
@@ -239,7 +251,7 @@ export default function TestDetail() {
 
   const exportResults = () => {
     downloadCSV(`${test.id}-results.csv`, [
-      ['Student', 'Student ID', 'Level', 'Score', 'Total', 'Percent', 'Status', 'Submitted', 'Submission type', 'Tab changes', 'Fullscreen exits'],
+      ['Student', 'Student ID', 'Level', 'Score', 'Total', 'Percent', 'Status', 'Submitted', 'Time taken', 'Time taken (seconds)', 'Submission type', 'Tab changes', 'Fullscreen exits'],
       ...(testResults.length ? testResults : results.slice(0, 5)).map((result) => [
         result.student,
         result.studentId,
@@ -249,12 +261,14 @@ export default function TestDetail() {
         result.percent,
         result.status,
         result.submittedAt,
+        attemptDurationLabel(result),
+        attemptTimeTakenSeconds(result) ?? '',
         result.submissionType,
         result.integrity.tabSwitches,
         result.integrity.fullscreenExits,
       ]),
     ])
-    toast('Results exported', 'success', 'CSV includes integrity counts but never answer keys.')
+    toast('Results exported', 'success', 'CSV includes time taken and integrity counts but never answer keys.')
   }
 
   return (
@@ -482,15 +496,25 @@ export default function TestDetail() {
                 {testResults.length ? (
                   <div className="table-wrap">
                     <table className="data-table mobile-stack-table">
-                      <thead><tr><th>Student</th><th>Score</th><th>Duration</th><th>Integrity</th><th>Status</th></tr></thead>
+                      <thead><tr><th>Student</th><th>Score</th><th>Time taken</th><th>Integrity</th><th>Status</th><th aria-label="Full review" /></tr></thead>
                       <tbody>
                         {testResults.map((result) => (
                           <tr key={result.id}>
                             <td className="mobile-stack-table__primary"><div className="cell-identity"><Avatar name={result.student} initials={result.initials} color={result.color} size="xs" /><div><span className="cell-title">{result.student}</span><span className="cell-sub">{result.batch}</span></div></div></td>
                             <td data-label="Score"><span className="cell-score">{result.percent}% <small>{result.score}/{result.total}</small></span></td>
-                            <td data-label="Duration">{result.duration}</td>
+                            <td data-label="Time taken">{attemptDurationLabel(result)}</td>
                             <td data-label="Integrity">{result.integrity.tabSwitches + result.integrity.fullscreenExits > 2 ? <StatusBadge status="Flagged" /> : <span className="chip chip--lime">Clean</span>}</td>
                             <td data-label="Status"><StatusBadge status={result.status} /></td>
+                            <td className="mobile-stack-table__actions">
+                              <button
+                                type="button"
+                                className="btn btn--outline btn--sm"
+                                onClick={() => setReviewAttempt(result)}
+                                aria-label={`Open full test review for ${result.student}`}
+                              >
+                                <Eye size={13} /> Review
+                              </button>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -517,7 +541,26 @@ export default function TestDetail() {
               <strong>{completion}%</strong>
               <span>{submittedCount} of {test.assigned} submitted</span>
             </div>
-            <ProgressBar value={completion} color="#013F48" height={6} />
+            <ProgressBar value={completion} color="#c63c28" height={6} />
+            {liveClock.label && (
+              <div className={`record-live-clock is-${liveClock.state}`}>
+                <span>
+                  <Timer size={13} />
+                  {liveClock.state === 'live'
+                    ? 'Test time remaining'
+                    : liveClock.state === 'upcoming'
+                      ? 'Test starts in'
+                      : liveClock.state === 'ended'
+                        ? 'Test window'
+                        : 'Test time'}
+                </span>
+                <strong>
+                  {liveClock.seconds !== null && liveClock.state !== 'ended'
+                    ? formatLiveCountdown(liveClock.seconds)
+                    : liveClock.label}
+                </strong>
+              </div>
+            )}
             {liveWriters.length > 0 && (
               <div className="record-live-writers">
                 <div className="record-live-writers__head">
@@ -526,13 +569,24 @@ export default function TestDetail() {
                 </div>
                 {liveWriters.map((attempt) => {
                   const progress = Math.round((attempt.answeredCount / Math.max(1, attempt.totalQuestions)) * 100)
+                  const timing = liveAttemptTiming(attempt, test, nowMs)
                   return (
                     <div className="record-live-writer" key={attempt.id}>
-                      <Avatar name={attempt.student} initials={attempt.initials} color="#013F48" size="xs" />
+                      <Avatar name={attempt.student} initials={attempt.initials} color="#c63c28" size="xs" />
                       <div className="record-live-writer__copy">
                         <strong>{attempt.student}</strong>
                         <small>Q{attempt.currentQuestion} of {attempt.totalQuestions} · {attempt.answeredCount} answered</small>
                       </div>
+                      <span
+                        className={`record-live-writer__time is-${timing.tone}`}
+                        title={
+                          timing.ready
+                            ? `Time remaining · ${timing.elapsedLabel} elapsed of ${formatLiveCountdown(timing.durationSeconds)}`
+                            : 'Timer unavailable'
+                        }
+                      >
+                        <Timer size={12} /> {timing.label}
+                      </span>
                       <div className="record-live-writer__bar"><span style={{ width: `${progress}%` }} /></div>
                     </div>
                   )
@@ -698,6 +752,8 @@ export default function TestDetail() {
           </div>
         </div>
       </Modal>
+
+      <AttemptReviewDrawer attempt={reviewAttempt} onClose={() => setReviewAttempt(null)} />
     </div>
   )
 }

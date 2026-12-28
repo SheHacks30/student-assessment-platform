@@ -43,6 +43,7 @@ import {
   StatusBadge,
   Tabs,
 } from '../../components/ui'
+import AttemptReviewDrawer from '../../components/admin/AttemptReviewDrawer'
 import { useApp } from '../../context/AppContext'
 import {
   attemptQuestions,
@@ -51,6 +52,11 @@ import {
   tests,
 } from '../../data/mockData'
 import { downloadCSV, downloadExcel } from '../../lib/utils'
+import {
+  attemptDurationLabel,
+  attemptTimeTakenSeconds,
+  formatTimeTaken,
+} from '../../lib/attemptTiming'
 
 function ChartTip({ active, payload, label }) {
   if (!active || !payload?.length) return null
@@ -59,7 +65,7 @@ function ChartTip({ active, payload, label }) {
       <span>{label}</span>
       {payload.map((entry) => (
         <div key={entry.name}>
-          <i style={{ background: entry.color || '#013F48' }} />
+          <i style={{ background: entry.color || '#c63c28' }} />
           <strong>{entry.value}{['Students', 'Completed', 'Flagged', 'Expired'].includes(entry.name) ? '' : '%'}</strong>
           <small>{entry.name}</small>
         </div>
@@ -113,6 +119,7 @@ export default function Reports() {
   const [toFilter, setToFilter] = useState('')
   const [query, setQuery] = useState('')
   const [resultDrawer, setResultDrawer] = useState(null)
+  const [reviewAttempt, setReviewAttempt] = useState(null)
   const [reportOpen, setReportOpen] = useState(false)
   const [generatedAt, setGeneratedAt] = useState('01 Dec 2026 · 10:24 AM')
 
@@ -141,9 +148,9 @@ export default function Reports() {
     return {
       submittedPercent: filteredResults.length ? Math.round((submitted / filteredResults.length) * 100) : 0,
       data: [
-        { name: 'Completed', value: completed, color: '#013F48' },
-        { name: 'Flagged', value: flagged, color: '#7B908F' },
-        { name: 'Expired', value: expired, color: '#E2EAE7' },
+        { name: 'Completed', value: completed, color: '#c63c28' },
+        { name: 'Flagged', value: flagged, color: '#9a887b' },
+        { name: 'Expired', value: expired, color: '#eadfcc' },
       ],
     }
   }, [filteredResults])
@@ -285,7 +292,7 @@ export default function Reports() {
   }
 
   const resultExportRows = () => [
-    ['Attempt', 'Student', 'Student ID', 'Test', 'Level', 'Score', 'Total', 'Percent', 'Result', 'Status', 'Submitted', 'Submission type', 'Tab changes', 'Fullscreen exits'],
+    ['Attempt', 'Student', 'Student ID', 'Test', 'Level', 'Score', 'Total', 'Percent', 'Result', 'Status', 'Submitted', 'Time taken', 'Time taken (seconds)', 'Submission type', 'Tab changes', 'Fullscreen exits'],
     ...filteredResults.map((result) => [
       result.id,
       result.student,
@@ -298,6 +305,8 @@ export default function Reports() {
       result.pass ? 'Pass' : 'Needs improvement',
       result.status,
       result.submittedAt,
+      attemptDurationLabel(result),
+      attemptTimeTakenSeconds(result) ?? '',
       result.submissionType,
       result.integrity?.tabSwitches ?? result.integrity?.counts?.tab ?? 0,
       result.integrity?.fullscreenExits ?? result.integrity?.counts?.fullscreen ?? 0,
@@ -318,7 +327,7 @@ export default function Reports() {
 
   const exportResultsCSV = () => {
     downloadCSV('sunrise-assessment-results.csv', [
-      ['Attempt', 'Student', 'Student ID', 'Test', 'Level', 'Score', 'Total', 'Percent', 'Result', 'Status', 'Submitted', 'Submission type', 'Tab changes', 'Fullscreen exits'],
+      ['Attempt', 'Student', 'Student ID', 'Test', 'Level', 'Score', 'Total', 'Percent', 'Result', 'Status', 'Submitted', 'Time taken', 'Time taken (seconds)', 'Submission type', 'Tab changes', 'Fullscreen exits'],
       ...filteredResults.map((result) => [
         result.id,
         result.student,
@@ -331,6 +340,8 @@ export default function Reports() {
         result.pass ? 'Pass' : 'Fail',
         result.status,
         result.submittedAt,
+        attemptDurationLabel(result),
+        attemptTimeTakenSeconds(result) ?? '',
         result.submissionType,
         result.integrity.tabSwitches,
         result.integrity.fullscreenExits,
@@ -365,6 +376,7 @@ export default function Reports() {
   }
 
   const selectedResult = resultDrawer
+  const selectedResultSeconds = selectedResult ? attemptTimeTakenSeconds(selectedResult) : null
 
   const questionOutcomes = selectedResult
     ? selectedResult.result?.breakdown?.length
@@ -381,10 +393,17 @@ export default function Reports() {
               : index < selectedResult.correct + selectedResult.incorrect
                 ? 'Incorrect'
                 : 'Unanswered'
+          const averageSeconds = selectedResultSeconds !== null
+            ? selectedResultSeconds / Math.max(1, attemptQuestions.length)
+            : null
           return {
             ...question,
             outcome,
-            time: `${Math.max(1, Math.round((Number(selectedResult.timeTaken) * 60) / attemptQuestions.length / 60))}m ${(index * 17 + 12) % 60}s`,
+            time: averageSeconds !== null
+              ? formatTimeTaken(
+                  Math.max(0, Math.round(averageSeconds * (0.75 + ((index * 17 + 12) % 50) / 100))),
+                )
+              : '—',
             changes: 0,
           }
         })
@@ -505,19 +524,19 @@ export default function Reports() {
               <BarChart data={distribution} margin={{ top: 12, right: 8, left: -24, bottom: 0 }} barCategoryGap="26%">
                 <defs>
                   <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#013F48" />
-                    <stop offset="100%" stopColor="#C9A227" />
+                    <stop offset="0%" stopColor="#c63c28" />
+                    <stop offset="100%" stopColor="#d9952b" />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#E2EAE7" vertical={false} strokeDasharray="3 5" />
-                <XAxis dataKey="range" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} dy={6} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} />
-                <Tooltip content={<ChartTip />} cursor={{ fill: 'rgba(1, 63, 72, 0.06)' }} />
+                <CartesianGrid stroke="#eadfcc" vertical={false} strokeDasharray="3 5" />
+                <XAxis dataKey="range" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} dy={6} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} />
+                <Tooltip content={<ChartTip />} cursor={{ fill: 'rgba(198, 60, 40, 0.07)' }} />
                 <Bar dataKey="students" name="Students" fill="url(#barFill)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
             <div className="chart-footnote">
-              <span><i style={{ background: '#013F48' }} /> {aboveSixty} of {filteredResults.length} attempts scored above 60%</span>
+              <span><i style={{ background: '#c63c28' }} /> {aboveSixty} of {filteredResults.length} attempts scored above 60%</span>
               <span><strong>{filteredResults.length}</strong> total attempts</span>
             </div>
           </div>
@@ -558,7 +577,7 @@ export default function Reports() {
             {topics.map((topic) => (
               <div className="topic-row" key={topic.topic}>
                 <div className="topic-row__head"><span>{topic.topic}</span><strong>{topic.accuracy}%</strong></div>
-                <ProgressBar value={topic.accuracy} color={topic.accuracy > 80 ? '#013F48' : topic.accuracy > 65 ? '#7B908F' : '#C9A227'} height={5} />
+                <ProgressBar value={topic.accuracy} color={topic.accuracy > 80 ? '#c63c28' : topic.accuracy > 65 ? '#9a887b' : '#d9952b'} height={5} />
               </div>
             ))}
           </div>
@@ -572,17 +591,17 @@ export default function Reports() {
           <div className="card__body report-chart">
             <ResponsiveContainer width="100%" height={214}>
               <LineChart data={trend} margin={{ top: 12, right: 8, left: -24, bottom: 0 }}>
-                <CartesianGrid stroke="#E2EAE7" vertical={false} strokeDasharray="3 5" />
-                <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} dy={6} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} domain={[50, 100]} tickFormatter={(value) => `${value}%`} />
+                <CartesianGrid stroke="#eadfcc" vertical={false} strokeDasharray="3 5" />
+                <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} dy={6} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} domain={[50, 100]} tickFormatter={(value) => `${value}%`} />
                 <Tooltip content={<ChartTip />} />
-                <Line type="monotone" dataKey="average" name="Average" stroke="#013F48" strokeWidth={2.2} dot={{ r: 3 }} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="passRate" name="Pass rate" stroke="#7B908F" strokeWidth={1.8} strokeDasharray="4 4" dot={false} />
+                <Line type="monotone" dataKey="average" name="Average" stroke="#c63c28" strokeWidth={2.2} dot={{ r: 3 }} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="passRate" name="Pass rate" stroke="#9a887b" strokeWidth={1.8} strokeDasharray="4 4" dot={false} />
               </LineChart>
             </ResponsiveContainer>
             <div className="chart-legend" style={{ justifyContent: 'center', paddingTop: 0 }}>
-              <span><i style={{ background: '#013F48' }} /> Average score</span>
-              <span><i style={{ background: '#7B908F' }} /> Pass rate</span>
+              <span><i style={{ background: '#c63c28' }} /> Average score</span>
+              <span><i style={{ background: '#9a887b' }} /> Pass rate</span>
             </div>
           </div>
         </section>
@@ -633,7 +652,7 @@ export default function Reports() {
                           <span className="chip chip--lime"><ShieldCheck size={10} /> Clean</span>
                         )}
                       </td>
-                      <td data-label="Submitted"><span className="cell-title" style={{ fontWeight: 500 }}>{result.submittedAt.split(',')[0]}</span><span className="cell-sub">{result.duration}</span></td>
+                      <td data-label="Submitted"><span className="cell-title" style={{ fontWeight: 500 }}>{result.submittedAt.split(',')[0]}</span><span className="cell-sub">Time taken {attemptDurationLabel(result)}</span></td>
                       <td data-label="Status"><StatusBadge status={result.status} /></td>
                       <td className="mobile-stack-table__actions">
                         <button type="button" className="icon-btn" onClick={() => setResultDrawer(result)} aria-label={`Open ${result.student} report`}><ChevronRight size={15} /></button>
@@ -785,8 +804,18 @@ export default function Reports() {
         width="580px"
         footer={selectedResult && (
           <>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => setResultDrawer(null)}>Close</button>
             <button type="button" className="btn btn--outline btn--sm" onClick={exportStudentPDF}><FileDown size={14} /> Export PDF</button>
-            <button type="button" className="btn btn--primary btn--sm" onClick={() => setResultDrawer(null)}>Close</button>
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={() => {
+                setResultDrawer(null)
+                setReviewAttempt(selectedResult)
+              }}
+            >
+              <FileText size={14} /> Full test review
+            </button>
           </>
         )}
       >
@@ -795,13 +824,13 @@ export default function Reports() {
             <div className="result-hero">
               <Avatar name={selectedResult.student} initials={selectedResult.initials} color={selectedResult.color} size="lg" />
               <div className="result-hero__copy"><h3>{selectedResult.student}</h3><p>{selectedResult.batch} · attempt {selectedResult.attempt}</p><StatusBadge status={selectedResult.status} /></div>
-              <div className="score-ring" style={{ '--score': `${selectedResult.percent}%`, '--ring-color': selectedResult.pass ? '#013F48' : '#B42318' }}>
+              <div className="score-ring" style={{ '--score': `${selectedResult.percent}%`, '--ring-color': selectedResult.pass ? '#c63c28' : '#b42318' }}>
                 <div><strong>{selectedResult.percent}%</strong><span>{selectedResult.pass ? 'Passed' : 'Failed'}</span></div>
               </div>
             </div>
             <div className="result-meta-grid">
               <div><span>Score</span><strong>{selectedResult.score} / {selectedResult.total}</strong></div>
-              <div><span>Duration</span><strong>{selectedResult.duration}</strong></div>
+              <div><span>Time taken</span><strong>{attemptDurationLabel(selectedResult)}</strong></div>
               <div><span>Submitted</span><strong>{selectedResult.submittedAt.split(',')[1] || selectedResult.submittedAt}</strong></div>
               <div><span>Type</span><strong>{selectedResult.submissionType}</strong></div>
             </div>
@@ -809,7 +838,7 @@ export default function Reports() {
               <div className="answer-breakdown__item is-correct"><span>{selectedResult.correct}</span><small>Correct</small></div>
               <div className="answer-breakdown__item is-wrong"><span>{selectedResult.incorrect}</span><small>Incorrect</small></div>
               <div className="answer-breakdown__item"><span>{selectedResult.unanswered}</span><small>Unanswered</small></div>
-              <div className="answer-breakdown__item is-time"><span>{selectedResult.duration}</span><small>Time taken</small></div>
+              <div className="answer-breakdown__item is-time"><span>{attemptDurationLabel(selectedResult)}</span><small>Time taken</small></div>
               {selectedResult.result?.analytics && (
                 <div className="answer-breakdown__item"><span>{selectedResult.result.analytics.keyboardCount || 0}</span><small>Key events</small></div>
               )}
@@ -837,12 +866,25 @@ export default function Reports() {
               </div>
               <div className="info-note" style={{ marginTop: 10 }}>
                 <ShieldCheck size={13} />
-                <p>Question text and correct-answer content are restricted in this prototype summary. Production shows them only where the release policy allows.</p>
+                <p>This summary lists outcomes only. Open <strong>Full test review</strong> for the complete paper with student answers, correct answers, marks and the integrity timeline.</p>
               </div>
             </div>
           </>
         )}
       </Drawer>
+
+      <AttemptReviewDrawer
+        attempt={reviewAttempt}
+        onClose={() => setReviewAttempt(null)}
+        onBack={
+          reviewAttempt
+            ? () => {
+                setReviewAttempt(null)
+                setResultDrawer(reviewAttempt)
+              }
+            : undefined
+        }
+      />
 
       <Modal
         open={reportOpen}
@@ -884,13 +926,14 @@ export default function Reports() {
           <div className="report-sheet__section report-sheet__section--table">
             <h3>Student performance snapshot <span>· {filteredResults.length} attempts</span></h3>
             <table>
-              <thead><tr><th>Student</th><th>Level</th><th>Test</th><th>Score</th><th>Status</th></tr></thead>
+              <thead><tr><th>Student</th><th>Level</th><th>Test</th><th>Time taken</th><th>Score</th><th>Status</th></tr></thead>
               <tbody>
                 {filteredResults.map((result) => (
                   <tr key={result.id}>
                     <td>{result.student}</td>
                     <td>{result.batch}</td>
                     <td>{result.test}</td>
+                    <td>{attemptDurationLabel(result)}</td>
                     <td><strong>{result.percent}%</strong></td>
                     <td>{result.status}</td>
                   </tr>

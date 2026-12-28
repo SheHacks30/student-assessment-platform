@@ -74,13 +74,13 @@ export const sortByLevel = (items = []) =>
  * level is available even before the level directory has loaded.
  */
 export const PROGRAM_LEVELS = [
-  { number: 1, code: 'Level 01', name: 'CEH v13 - EC Council', color: '#013F48' },
-  { number: 2, code: 'Level 02', name: 'Penetration Testing', color: '#C9A227' },
-  { number: 3, code: 'Level 03', name: 'Android Penetration Testing', color: '#2F6E75' },
-  { number: 4, code: 'Level 04', name: 'API Penetration Testing', color: '#58757A' },
-  { number: 5, code: 'Level 05', name: 'Network VAPT', color: '#58757A' },
-  { number: 6, code: 'Level 06', name: 'AI Security', color: '#8C6F35' },
-  { number: 7, code: 'Level 07', name: 'Cyber Forensics', color: '#8C6F35' },
+  { number: 1, code: 'Level 01', name: 'CEH v13 - EC Council', color: '#c63c28' },
+  { number: 2, code: 'Level 02', name: 'Penetration Testing', color: '#d9952b' },
+  { number: 3, code: 'Level 03', name: 'Android Penetration Testing', color: '#b96a44' },
+  { number: 4, code: 'Level 04', name: 'API Penetration Testing', color: '#a1705a' },
+  { number: 5, code: 'Level 05', name: 'Network VAPT', color: '#a1705a' },
+  { number: 6, code: 'Level 06', name: 'AI Security', color: '#b0792c' },
+  { number: 7, code: 'Level 07', name: 'Cyber Forensics', color: '#b0792c' },
 ]
 
 const TRACK_LEVELS = {
@@ -149,7 +149,7 @@ export const buildProgramLevelOptions = (levels = []) => {
       number,
       code: `Level ${String(number).padStart(2, '0')}`,
       name: name || base.name || `Level ${String(number).padStart(2, '0')}`,
-      color: level.color || base.color || '#013F48',
+      color: level.color || base.color || '#c63c28',
     })
   })
 
