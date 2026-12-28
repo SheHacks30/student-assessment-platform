@@ -795,6 +795,8 @@ function TestRunnerContent({ assignment }) {
         total: result.total,
         percent: result.percent,
         correct: result.correct,
+        answered: result.answered,
+        totalQuestions: result.totalQuestions,
         incorrect: Math.max(0, result.answered - result.correct),
         unanswered: Math.max(0, result.totalQuestions - result.answered),
         passPercent,

@@ -1,6 +1,9 @@
 import 'dotenv/config'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 
+// Allow the downloaded mongod binary extra time to boot on slow or cold starts.
+process.env.MONGOMS_STARTUP_TIMEOUT ||= '120000'
+
 async function start() {
   const mongo = await MongoMemoryServer.create()
   process.env.MONGODB_URI = mongo.getUri('sunrise_assessment')

@@ -1300,7 +1300,24 @@ export default function AttemptReviewDrawer({ attempt, onClose, onBack, backLabe
       attempt.status === 'Awaiting evaluation'
 
     if (isPractical) {
-      const brief = practicalTasks[attempt.testId] || null
+      const configuredTasks = (test?.questionIds || [])
+        .map((id) => bank.find((item) => item.id === id))
+        .filter(Boolean)
+        .map((item, position) => ({
+          id: item.id,
+          title: item.topic || `Task ${position + 1}`,
+          brief: item.text,
+          deliverable: item.explanation || 'Written findings and evidence',
+          marks: item.marks,
+        }))
+      const configuredBrief = configuredTasks.length
+        ? {
+            scenario: test?.title || attempt.test || 'Practical assessment',
+            briefing: test?.instructions || '',
+            tasks: configuredTasks,
+          }
+        : null
+      const brief = practicalTasks[attempt.testId] || configuredBrief
       const completedTasks = Array.isArray(practical?.completedTasks)
         ? practical.completedTasks
         : []

@@ -5820,6 +5820,119 @@ button.link-arrow {
   color: var(--danger-strong);
 }
 
+.score-ring--pending {
+  --ring-color: #d9952b;
+  --score: 100%;
+  background: conic-gradient(#d9952b 0 100%) !important;
+}
+
+.score-ring--pending strong {
+  font-size: 9.5px;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+
+.score-ring--pending span {
+  max-width: 48px;
+  font-size: 6.5px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.answer-breakdown--practical .answer-breakdown__item > span {
+  font-size: 10.5px;
+  line-height: 1.65;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.outcome-dot--practical {
+  background: #d9952b;
+}
+
+.outcome-label--practical {
+  background: #f6ead2;
+  color: #8a5a18;
+}
+
+.report-practical-scenario {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: var(--paper-warm);
+}
+
+.report-practical-scenario span {
+  display: block;
+  font-size: 7px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+
+.report-practical-scenario p {
+  margin: 3px 0 0;
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.report-practical-empty {
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: var(--paper-warm);
+  font-size: 8.5px;
+  color: var(--muted-light);
+  text-align: center;
+}
+
+.report-practical-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.report-practical-evidence__block {
+  padding: 8px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: #fffdf8;
+}
+
+.report-practical-evidence__block > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.report-practical-evidence__block > span svg {
+  color: var(--coral, #c63c28);
+}
+
+.report-practical-evidence__block p {
+  margin: 4px 0 0;
+  font-size: 8.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.report-practical-evidence__block--code p {
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
 /* Printable report sheet inside modal */
 
 .report-sheet {

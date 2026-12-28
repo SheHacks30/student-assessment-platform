@@ -4,16 +4,20 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronRight,
+  ClipboardList,
+  Clock3,
   Download,
   FileDown,
   FileSpreadsheet,
   FileText,
   Filter,
   Flag,
+  PenLine,
   Printer,
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Terminal,
   TrendingUp,
   Trophy,
   Users,
@@ -45,12 +49,7 @@ import {
 } from '../../components/ui'
 import AttemptReviewDrawer from '../../components/admin/AttemptReviewDrawer'
 import { useApp } from '../../context/AppContext'
-import {
-  attemptQuestions,
-  batches,
-  results,
-  tests,
-} from '../../data/mockData'
+import { attemptQuestions, practicalTasks, results } from '../../data/mockData'
 import { downloadCSV, downloadExcel } from '../../lib/utils'
 import {
   attemptDurationLabel,
@@ -110,7 +109,7 @@ const averagePercent = (rows = []) => {
 }
 
 export default function Reports() {
-  const { toast, submissions, logActivity } = useApp()
+  const { toast, submissions, logActivity, tests, batches, questions } = useApp()
   const [view, setView] = useState('overall')
   const [batchFilter, setBatchFilter] = useState('all')
   const [testFilter, setTestFilter] = useState('all')
@@ -258,7 +257,7 @@ export default function Reports() {
       passRate: Math.round((rows.filter((row) => row.pass).length / Math.max(1, rows.length)) * 100),
       status: definition?.status || 'Completed',
     }))
-  }, [filteredResults])
+  }, [filteredResults, tests])
 
   const batchRows = useMemo(() => {
     const groups = new Map()
@@ -278,7 +277,7 @@ export default function Reports() {
           completion: Math.round((rows.filter((row) => row.status !== 'Expired').length / Math.max(1, rows.length)) * 100),
         }
       })
-  }, [filteredResults])
+  }, [batches, filteredResults])
 
   const insights = useMemo(() => {
     const ranked = filteredResults.filter((result) => Number(result.percent) > 0).sort((a, b) => b.percent - a.percent)
@@ -377,6 +376,50 @@ export default function Reports() {
 
   const selectedResult = resultDrawer
   const selectedResultSeconds = selectedResult ? attemptTimeTakenSeconds(selectedResult) : null
+  const selectedTestDefinition = selectedResult
+    ? tests.find((item) => item.id === selectedResult.testId || item.title === selectedResult.test) || null
+    : null
+  const selectedPractical = selectedResult?.practical || selectedResult?.result?.practical || null
+  const selectedIsPractical = Boolean(
+    selectedResult &&
+      (selectedResult.mode === 'practical' ||
+        selectedResult.result?.mode === 'practical' ||
+        selectedPractical ||
+        selectedResult.status === 'Awaiting evaluation' ||
+        /practical/i.test(selectedResult.submissionType || '') ||
+        selectedTestDefinition?.mode === 'practical'),
+  )
+  const selectedAwaitingMarks = selectedIsPractical && /awaiting/i.test(selectedResult?.status || '')
+  const practicalCompletedIds = new Set(
+    Array.isArray(selectedPractical?.completedTasks) ? selectedPractical.completedTasks : [],
+  )
+  const configuredPracticalTasks = (selectedTestDefinition?.questionIds || [])
+    .map((id) => (questions || []).find((item) => item.id === id))
+    .filter(Boolean)
+    .map((item, position) => ({
+      id: item.id,
+      title: item.topic || `Task ${position + 1}`,
+      deliverable: item.explanation || 'Written findings and evidence',
+      marks: item.marks,
+    }))
+  const selectedPracticalTasks = configuredPracticalTasks.length
+    ? configuredPracticalTasks
+    : practicalTasks[selectedResult?.testId]?.tasks || []
+  const selectedPracticalScenario =
+    selectedPractical?.scenario ||
+    practicalTasks[selectedResult?.testId]?.scenario ||
+    selectedTestDefinition?.title ||
+    selectedResult?.test ||
+    ''
+  const selectedPracticalNotes = selectedPractical?.notes?.trim() || ''
+  const selectedPracticalCommands = selectedPractical?.commandLog?.trim() || ''
+  const selectedPracticalTaskTotal =
+    selectedPracticalTasks.length || Number(selectedResult?.totalQuestions) || 0
+  const selectedPracticalTaskDone = selectedPracticalTasks.length
+    ? selectedPracticalTasks.filter((task) => practicalCompletedIds.has(task.id)).length
+    : Array.isArray(selectedPractical?.completedTasks)
+      ? selectedPractical.completedTasks.length
+      : Number(selectedResult?.answered) || 0
 
   const questionOutcomes = selectedResult
     ? selectedResult.result?.breakdown?.length
@@ -824,25 +867,40 @@ export default function Reports() {
             <div className="result-hero">
               <Avatar name={selectedResult.student} initials={selectedResult.initials} color={selectedResult.color} size="lg" />
               <div className="result-hero__copy"><h3>{selectedResult.student}</h3><p>{selectedResult.batch} · attempt {selectedResult.attempt}</p><StatusBadge status={selectedResult.status} /></div>
-              <div className="score-ring" style={{ '--score': `${selectedResult.percent}%`, '--ring-color': selectedResult.pass ? '#c63c28' : '#b42318' }}>
-                <div><strong>{selectedResult.percent}%</strong><span>{selectedResult.pass ? 'Passed' : 'Failed'}</span></div>
-              </div>
+              {selectedAwaitingMarks ? (
+                <div className="score-ring score-ring--pending" aria-label="Marks pending faculty evaluation">
+                  <div><strong>Pending</strong><span>Awaiting marks</span></div>
+                </div>
+              ) : (
+                <div className="score-ring" style={{ '--score': `${selectedResult.percent}%`, '--ring-color': selectedResult.pass ? '#c63c28' : '#b42318' }}>
+                  <div><strong>{selectedResult.percent}%</strong><span>{selectedResult.pass ? 'Passed' : 'Failed'}</span></div>
+                </div>
+              )}
             </div>
             <div className="result-meta-grid">
-              <div><span>Score</span><strong>{selectedResult.score} / {selectedResult.total}</strong></div>
+              <div><span>Score</span><strong>{selectedAwaitingMarks ? 'Pending evaluation' : `${selectedResult.score} / ${selectedResult.total}`}</strong></div>
               <div><span>Time taken</span><strong>{attemptDurationLabel(selectedResult)}</strong></div>
               <div><span>Submitted</span><strong>{selectedResult.submittedAt.split(',')[1] || selectedResult.submittedAt}</strong></div>
               <div><span>Type</span><strong>{selectedResult.submissionType}</strong></div>
             </div>
-            <div className="answer-breakdown">
-              <div className="answer-breakdown__item is-correct"><span>{selectedResult.correct}</span><small>Correct</small></div>
-              <div className="answer-breakdown__item is-wrong"><span>{selectedResult.incorrect}</span><small>Incorrect</small></div>
-              <div className="answer-breakdown__item"><span>{selectedResult.unanswered}</span><small>Unanswered</small></div>
-              <div className="answer-breakdown__item is-time"><span>{attemptDurationLabel(selectedResult)}</span><small>Time taken</small></div>
-              {selectedResult.result?.analytics && (
-                <div className="answer-breakdown__item"><span>{selectedResult.result.analytics.keyboardCount || 0}</span><small>Key events</small></div>
-              )}
-            </div>
+            {selectedIsPractical ? (
+              <div className="answer-breakdown answer-breakdown--practical">
+                <div className="answer-breakdown__item"><span>{selectedPracticalTaskDone} / {selectedPracticalTaskTotal}</span><small>Tasks done</small></div>
+                <div className="answer-breakdown__item"><span>{selectedPracticalNotes ? 'Attached' : 'None'}</span><small>Findings</small></div>
+                <div className="answer-breakdown__item"><span>{selectedPracticalCommands ? 'Attached' : 'None'}</span><small>Command log</small></div>
+                <div className="answer-breakdown__item is-time"><span>{attemptDurationLabel(selectedResult)}</span><small>Time taken</small></div>
+              </div>
+            ) : (
+              <div className="answer-breakdown">
+                <div className="answer-breakdown__item is-correct"><span>{selectedResult.correct}</span><small>Correct</small></div>
+                <div className="answer-breakdown__item is-wrong"><span>{selectedResult.incorrect}</span><small>Incorrect</small></div>
+                <div className="answer-breakdown__item"><span>{selectedResult.unanswered}</span><small>Unanswered</small></div>
+                <div className="answer-breakdown__item is-time"><span>{attemptDurationLabel(selectedResult)}</span><small>Time taken</small></div>
+                {selectedResult.result?.analytics && (
+                  <div className="answer-breakdown__item"><span>{selectedResult.result.analytics.keyboardCount || 0}</span><small>Key events</small></div>
+                )}
+              </div>
+            )}
             <div className="result-section">
               <div className="result-section__head"><h4><ShieldCheck size={14} /> Integrity summary</h4><span className={selectedResult.status === 'Flagged' ? 'text-danger' : 'text-muted'}>{selectedResult.status === 'Flagged' ? 'Review required' : 'Clean record'}</span></div>
               <div className="integrity-grid">
@@ -853,22 +911,80 @@ export default function Reports() {
               </div>
               <p className="integrity-disclaimer">Events are policy signals, not proof of cheating. Review the full timeline with the academic office before any decision.</p>
             </div>
-            <div className="result-section">
-              <div className="result-section__head"><h4><FileText size={14} /> Question-wise detail</h4><span>Answer key {selectedResult.status === 'Flagged' ? 'restricted' : 'visible'}</span></div>
-              <div className="question-outcomes">
-                {questionOutcomes.map((question) => (
-                  <div className="question-outcome" key={question.id}>
-                    <span className={`outcome-dot outcome-dot--${question.outcome.toLowerCase()}`} />
-                    <div><strong>Q{question.number}. {question.topic}</strong><small>{question.type} · {question.marks} marks · {question.time}{question.changes ? ` · ${question.changes} change${question.changes === 1 ? '' : 's'}` : ''}</small></div>
-                    <span className={`outcome-label outcome-label--${question.outcome.toLowerCase()}`}>{question.outcome}</span>
+            {selectedIsPractical ? (
+              <div className="result-section">
+                <div className="result-section__head">
+                  <h4><ClipboardList size={14} /> Practical tasks &amp; evidence</h4>
+                  <span>{selectedAwaitingMarks ? 'Marks pending faculty evaluation' : 'Practical submission'}</span>
+                </div>
+                {selectedPracticalScenario && (
+                  <div className="report-practical-scenario">
+                    <span>Scenario</span>
+                    <p>{selectedPracticalScenario}</p>
                   </div>
-                ))}
+                )}
+                {selectedPracticalTasks.length ? (
+                  <div className="question-outcomes report-practical-tasks">
+                    {selectedPracticalTasks.map((task) => {
+                      const done = practicalCompletedIds.has(task.id)
+                      return (
+                        <div className="question-outcome" key={task.id}>
+                          <span className={`outcome-dot ${done ? 'outcome-dot--practical' : 'outcome-dot--unanswered'}`} />
+                          <div>
+                            <strong>{task.title}</strong>
+                            <small>{task.marks} marks{task.deliverable ? ` · ${task.deliverable}` : ''}</small>
+                          </div>
+                          <span className={`outcome-label ${done ? 'outcome-label--practical' : ''}`}>{done ? 'Marked done' : 'Not marked'}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                ) : (
+                  <p className="report-practical-empty">Task-level breakdown is not available for this practical submission.</p>
+                )}
+                {(selectedPracticalNotes || selectedPracticalCommands) && (
+                  <div className="report-practical-evidence">
+                    {selectedPracticalNotes && (
+                      <div className="report-practical-evidence__block">
+                        <span><PenLine size={12} /> Student findings &amp; notes</span>
+                        <p>{selectedPracticalNotes}</p>
+                      </div>
+                    )}
+                    {selectedPracticalCommands && (
+                      <div className="report-practical-evidence__block report-practical-evidence__block--code">
+                        <span><Terminal size={12} /> Command log</span>
+                        <p>{selectedPracticalCommands}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div className="info-note" style={{ marginTop: 10 }}>
+                  <Clock3 size={13} />
+                  <p>
+                    {selectedAwaitingMarks
+                      ? 'This practical is awaiting faculty evaluation. Marks are not finalised yet; open Full test review for the complete evidence, task checklist and evaluation timeline.'
+                      : 'Open Full test review for the complete practical evidence, task checklist and evaluation timeline.'}
+                  </p>
+                </div>
               </div>
-              <div className="info-note" style={{ marginTop: 10 }}>
-                <ShieldCheck size={13} />
-                <p>This summary lists outcomes only. Open <strong>Full test review</strong> for the complete paper with student answers, correct answers, marks and the integrity timeline.</p>
+            ) : (
+              <div className="result-section">
+                <div className="result-section__head"><h4><FileText size={14} /> Question-wise detail</h4><span>Answer key {selectedResult.status === 'Flagged' ? 'restricted' : 'visible'}</span></div>
+                <div className="question-outcomes">
+                  {questionOutcomes.map((question) => (
+                    <div className="question-outcome" key={question.id}>
+                      <span className={`outcome-dot outcome-dot--${question.outcome.toLowerCase()}`} />
+                      <div><strong>Q{question.number}. {question.topic}</strong><small>{question.type} · {question.marks} marks · {question.time}{question.changes ? ` · ${question.changes} change${question.changes === 1 ? '' : 's'}` : ''}</small></div>
+                      <span className={`outcome-label outcome-label--${question.outcome.toLowerCase()}`}>{question.outcome}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="info-note" style={{ marginTop: 10 }}>
+                  <ShieldCheck size={13} />
+                  <p>This summary lists outcomes only. Open <strong>Full test review</strong> for the complete paper with student answers, correct answers, marks and the integrity timeline.</p>
+                </div>
               </div>
-            </div>
+            )}
           </>
         )}
       </Drawer>
