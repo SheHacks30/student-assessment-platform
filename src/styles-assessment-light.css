@@ -14,13 +14,13 @@
    -------------------------------------------------------------------------- */
 
 .lg-page {
-  --lg-teal: #c63c28;
-  --lg-teal-deep: #9d2f20;
-  --lg-gold: #d98632;
-  --lg-gold-deep: #8e5517;
-  --lg-bg: #faf4e9;
-  --lg-muted: #77655a;
-  --lg-line: #eadfcc;
+  --lg-teal: #0e5745;
+  --lg-teal-deep: #0a3f33;
+  --lg-gold: #a8843c;
+  --lg-gold-deep: #7e6026;
+  --lg-bg: #f9f5f0;
+  --lg-muted: #62726c;
+  --lg-line: #e2e7e3;
 }
 
 .lg-site-link {
@@ -28,10 +28,10 @@
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  border: 1px solid #eadfcc;
+  border: 1px solid #e2e7e3;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
-  color: #4e3d33;
+  color: #33443e;
   font-size: 13px;
   font-weight: 550;
   letter-spacing: -0.01em;
@@ -43,9 +43,9 @@
 }
 
 .lg-site-link:hover {
-  border-color: #d8c4ab;
-  background: #ffffff;
-  color: #c63c28;
+  border-color: #c4d6ce;
+  background: #FFFFFF;
+  color: #0e5745;
 }
 
 .lg-site-link:hover svg {
@@ -53,38 +53,38 @@
 }
 
 .lg-footer {
-  border-top: 1px solid #eadfcc;
-  background: #ffffff !important;
-  color: #2b1b14 !important;
+  border-top: 1px solid #e2e7e3;
+  background: #FFFFFF !important;
+  color: #10201b !important;
 }
 
 .lg-footer p,
 .lg-footer p strong {
-  color: #2b1b14 !important;
+  color: #10201b !important;
 }
 
 .lg-footer p svg {
-  color: #c63c28 !important;
+  color: #0e5745 !important;
 }
 
 .lg-footer p span {
-  color: #8e5517 !important;
+  color: #7e6026 !important;
 }
 
 .lg-footer__meta {
-  color: #77655a !important;
+  color: #62726c !important;
 }
 
 .lg-footer__meta i {
-  background: rgba(198, 60, 40, 0.2) !important;
+  background: rgba(14, 87, 69, 0.2) !important;
 }
 
 .lg-footer__meta button {
-  color: #c63c28 !important;
+  color: #0e5745 !important;
 }
 
 .lg-footer__meta button:hover {
-  color: #9d2f20 !important;
+  color: #0a3f33 !important;
 }
 
 @media (max-width: 980px) {
@@ -98,15 +98,15 @@
    -------------------------------------------------------------------------- */
 
 .adm-v2 {
-  --adm-bg: #faf4e9;
-  background: #faf4e9 !important;
+  --adm-bg: #f9f5f0;
+  background: #f9f5f0 !important;
 }
 
 .adm-v2 .adm-sidebar {
-  border-right: 1px solid #eadfcc !important;
-  background: #ffffff !important;
+  border-right: 1px solid #e2e7e3 !important;
+  background: #FFFFFF !important;
   box-shadow: none !important;
-  color: #4e3d33 !important;
+  color: #33443e !important;
 }
 
 .adm-v2 .adm-sidebar::after {
@@ -114,95 +114,95 @@
 }
 
 .adm-v2 .adm-sidebar__brand {
-  border-bottom-color: #eadfcc !important;
+  border-bottom-color: #e2e7e3 !important;
 }
 
 .adm-v2 .adm-sidebar__close {
-  border: 1px solid #eadfcc;
-  background: #ffffff !important;
-  color: #4e3d33 !important;
+  border: 1px solid #e2e7e3;
+  background: #FFFFFF !important;
+  color: #33443e !important;
 }
 
 .adm-v2 .adm-sidebar__close:hover {
-  background: #faf4e9 !important;
-  color: #c63c28 !important;
+  background: #f6f7f5 !important;
+  color: #0e5745 !important;
 }
 
 .adm-v2 .adm-workspace {
-  border-color: #eadfcc !important;
-  background: #ffffff !important;
-  color: #4e3d33 !important;
+  border-color: #e2e7e3 !important;
+  background: #FFFFFF !important;
+  color: #33443e !important;
   box-shadow: none;
 }
 
 .adm-v2 .adm-workspace:hover {
-  border-color: #d8c4ab !important;
-  background: #fffcf6 !important;
+  border-color: #c4d6ce !important;
+  background: #fbfcfb !important;
 }
 
 .adm-v2 .adm-workspace__mark {
-  background: #f7ede0 !important;
-  color: #c63c28 !important;
+  background: #e8f1ec !important;
+  color: #0e5745 !important;
 }
 
 .adm-v2 .adm-workspace__copy strong {
-  color: #2b1b14 !important;
+  color: #10201b !important;
 }
 
 .adm-v2 .adm-workspace__copy small,
 .adm-v2 .adm-workspace .adm-workspace__copy small {
-  color: #77655a !important;
+  color: #62726c !important;
 }
 
 .adm-v2 .adm-workspace > svg {
-  color: #9a887b !important;
+  color: #8a9792 !important;
 }
 
 .adm-v2 .adm-nav__label {
-  color: #9a887b !important;
+  color: #8a9792 !important;
 }
 
 .adm-v2 .adm-nav__item {
   border-color: transparent !important;
   background: transparent !important;
-  color: #4e3d33 !important;
+  color: #33443e !important;
 }
 
 .adm-v2 .adm-nav__item svg {
-  color: #77655a !important;
+  color: #62726c !important;
 }
 
 .adm-v2 .adm-nav__item:hover {
   border-color: transparent !important;
-  background: #f4ebdd !important;
-  color: #2b1b14 !important;
+  background: #f2f5f2 !important;
+  color: #10201b !important;
 }
 
 .adm-v2 .adm-nav__item:hover svg {
-  color: #c63c28 !important;
+  color: #0e5745 !important;
 }
 
 .adm-v2 .adm-nav__item.is-active {
-  border-color: #ddcab4 !important;
-  background: #f7ede0 !important;
-  color: #c63c28 !important;
+  border-color: #c9ddd5 !important;
+  background: #e8f1ec !important;
+  color: #0e5745 !important;
   box-shadow: none;
 }
 
 .adm-v2 .adm-nav__item.is-active svg {
-  color: #c63c28 !important;
+  color: #0e5745 !important;
 }
 
 .adm-v2 .adm-sidebar__foot {
-  border-top-color: #eadfcc !important;
+  border-top-color: #e2e7e3 !important;
 }
 
 .adm-v2 .adm-sidebar__version {
-  color: #9a887b !important;
+  color: #8a9792 !important;
 }
 
 .adm-v2 .adm-sidebar__status {
-  color: #77655a !important;
+  color: #62726c !important;
 }
 
 .adm-v2 .adm-sidebar__status i {
@@ -212,25 +212,25 @@
 
 .adm-v2 .adm-nav__count {
   background: #f6f1e6 !important;
-  color: #8e5517 !important;
+  color: #7e6026 !important;
 }
 
 .adm-v2 .adm-main {
-  background: #faf4e9 !important;
+  background: #f9f5f0 !important;
 }
 
 .adm-v2 .page {
-  background: #faf4e9 !important;
+  background: #f9f5f0 !important;
 }
 
 .adm-v2 .adm-topbar {
   background: rgba(255, 255, 255, 0.94) !important;
-  border-bottom-color: #eadfcc !important;
+  border-bottom-color: #e2e7e3 !important;
 }
 
 .adm-v2 .adm-footer {
-  background: #ffffff !important;
-  border-top-color: #eadfcc !important;
+  background: #FFFFFF !important;
+  border-top-color: #e2e7e3 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -238,32 +238,32 @@
    -------------------------------------------------------------------------- */
 
 .stu {
-  background: #faf4e9 !important;
+  background: #f9f5f0 !important;
 }
 
 .stu-header {
-  border-bottom-color: #eadfcc;
+  border-bottom-color: #e2e7e3;
   background: rgba(255, 255, 255, 0.94);
 }
 
 .stu-nav__link:hover {
-  background: #f4ebdd;
+  background: #f1f4f1;
 }
 
 .stu-nav__link.is-active {
-  background: #f7ede0;
-  color: #c63c28;
+  background: #e8f1ec;
+  color: #0e5745;
 }
 
 .stu-nav__link.is-active::after {
-  background: #c63c28;
+  background: #0e5745;
 }
 
 .stu-footer,
 .stu .stu-footer {
-  border-top: 1px solid #eadfcc !important;
-  background: #ffffff !important;
-  color: #77655a !important;
+  border-top: 1px solid #e2e7e3 !important;
+  background: #FFFFFF !important;
+  color: #62726c !important;
 }
 
 .stu-footer span,
@@ -274,67 +274,67 @@
 .stu .stu-footer small,
 .stu .stu-footer strong,
 .stu .stu-footer a {
-  color: #77655a !important;
+  color: #62726c !important;
 }
 
 .stu-footer svg {
-  color: #c63c28;
+  color: #0e5745;
 }
 
 .stu-footer a,
 .stu .stu-footer a {
-  color: #c63c28 !important;
+  color: #0e5745 !important;
   font-weight: 650;
 }
 
 .stu-footer a:hover,
 .stu .stu-footer a:hover {
-  color: #9d2f20 !important;
+  color: #0a3f33 !important;
 }
 
 .stu-profile-card__banner {
   background:
     radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.55), transparent 42%),
-    linear-gradient(135deg, #f7ede0 0%, #f3f1ed 55%, #f6f1e6 100%) !important;
-  border-bottom: 1px solid #eadfcc;
+    linear-gradient(135deg, #e8f1ec 0%, #f3f6f3 55%, #f6f1e6 100%) !important;
+  border-bottom: 1px solid #e2e7e3;
 }
 
 .stu-tabs button.is-active {
-  background: #c63c28;
-  color: #ffffff;
+  background: #0e5745;
+  color: #FFFFFF;
 }
 
 .stu-tabs button.is-active span {
   background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .stu-profile-menu__links a:hover {
-  background: #f4ebdd;
+  background: #f1f4f1;
 }
 
 /* Make small status accents inside the student workspace use the site pine */
 .stu .btn--primary,
 .stu .btn--dark {
-  border-color: #c63c28;
-  background: #c63c28;
-  color: #ffffff;
+  border-color: #0e5745;
+  background: #0e5745;
+  color: #FFFFFF;
 }
 
 .stu .btn--primary:hover,
 .stu .btn--dark:hover {
-  border-color: #9d2f20;
-  background: #9d2f20;
+  border-color: #0a3f33;
+  background: #0a3f33;
 }
 
 /* Auth boot splash */
 .auth-boot {
-  background: #faf4e9;
-  color: #4e3d33;
+  background: #f9f5f0;
+  color: #33443e;
 }
 
 /* --------------------------------------------------------------------------
-   Warm ivory canvas (#faf4e9) for the assessment admin + student pages
+   Warm ivory canvas (#F9F5F0) for the assessment admin + student pages
    -------------------------------------------------------------------------- */
 
 html:has(.adm-v2),
@@ -343,9 +343,9 @@ html:has(.stu),
 html:has(.stu) body,
 html:has(.lg-page),
 html:has(.lg-page) body {
-  background-color: #faf4e9 !important;
+  background-color: #f9f5f0 !important;
 }
 
 .student-shell {
-  background: #faf4e9 !important;
+  background: #f9f5f0 !important;
 }

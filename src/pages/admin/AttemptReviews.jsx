@@ -372,7 +372,7 @@ export default function AttemptReviews() {
                   <Avatar
                     name={attempt.student}
                     initials={attempt.initials}
-                    color={attempt.color || '#c63c28'}
+                    color={attempt.color || '#0E5745'}
                     size="md"
                   />
                   <div className="ar-row__student-copy">

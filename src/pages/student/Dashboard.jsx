@@ -225,7 +225,7 @@ export default function StudentDashboard() {
                 <span>Your attempt</span>
                 <strong>{attemptAnswered}</strong>
               </div>
-              <ProgressBar value={attemptProgress} color="#c63c28" height={6} />
+              <ProgressBar value={attemptProgress} color="#013F48" height={6} />
             </div>
 
             <div className="sdash-next__actions">

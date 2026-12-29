@@ -12,7 +12,7 @@ import {
   Inbox,
 } from 'lucide-react'
 
-export function Avatar({ name, initials, color = '#c0734a', size = 'md', ring = false, className = '', src = '' }) {
+export function Avatar({ name, initials, color = '#2C6971', size = 'md', ring = false, className = '', src = '' }) {
   const value =
     initials ||
     (name
@@ -54,7 +54,7 @@ const resizeAvatar = (file) =>
           reject(new Error('Image editing is unavailable in this browser.'))
           return
         }
-        context.fillStyle = '#2b1b14'
+        context.fillStyle = '#0C3037'
         context.fillRect(0, 0, width, height)
         context.drawImage(image, 0, 0, width, height)
         resolve(canvas.toDataURL('image/jpeg', 0.86))
@@ -67,7 +67,7 @@ const resizeAvatar = (file) =>
 export function AvatarUpload({
   name,
   initials,
-  color = '#c63c28',
+  color = '#013F48',
   src = '',
   size = 'lg',
   showMeta = true,
@@ -154,7 +154,7 @@ export function StatusBadge({ status, tone, dot = true, children }) {
   )
 }
 
-export function ProgressBar({ value, color = '#c63c28', height = 6, label }) {
+export function ProgressBar({ value, color = '#013F48', height = 6, label }) {
   return (
     <div className="progress" aria-label={label || `${value}%`}>
       <span className="progress__track" style={{ height }}>
@@ -167,7 +167,7 @@ export function ProgressBar({ value, color = '#c63c28', height = 6, label }) {
   )
 }
 
-export function Sparkline({ data = [], color = '#c63c28', width = 92, height = 34 }) {
+export function Sparkline({ data = [], color = '#013F48', width = 92, height = 34 }) {
   const id = useId().replace(/:/g, '')
   if (!data.length) return null
   const max = Math.max(...data)
@@ -200,7 +200,7 @@ export function StatCard({ icon: Icon, label, value, delta, deltaLabel, note, to
         <span className={`stat-card__icon stat-card__icon--${tone}`}>
           <Icon size={18} strokeWidth={1.9} />
         </span>
-        {spark && <Sparkline data={spark} color={sparkColor || (tone === 'green' ? '#c63c28' : '#9a887b')} />}
+        {spark && <Sparkline data={spark} color={sparkColor || (tone === 'green' ? '#013F48' : '#7B908F')} />}
       </div>
       <p className="stat-card__label">{label}</p>
       <div className="stat-card__value-row">

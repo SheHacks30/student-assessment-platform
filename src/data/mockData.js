@@ -46,7 +46,7 @@ export const students = [
     avgScore: 84,
     attempts: 12,
     joined: '12 Jun 2026',
-    color: '#c63c28',
+    color: '#013F48',
     guardian: 'Rakesh Mehta',
   },
   {
@@ -62,7 +62,7 @@ export const students = [
     avgScore: 91,
     attempts: 12,
     joined: '12 Jun 2026',
-    color: '#b0792c',
+    color: '#8C6F35',
     guardian: 'Anita Sharma',
   },
   {
@@ -78,7 +78,7 @@ export const students = [
     avgScore: 78,
     attempts: 10,
     joined: '14 Jun 2026',
-    color: '#a1705a',
+    color: '#58757A',
     guardian: 'Suresh Iyer',
   },
   {
@@ -94,7 +94,7 @@ export const students = [
     avgScore: 88,
     attempts: 9,
     joined: '18 Jun 2026',
-    color: '#d9952b',
+    color: '#C9A227',
     guardian: 'Rajiv Kapoor',
   },
   {
@@ -110,7 +110,7 @@ export const students = [
     avgScore: 69,
     attempts: 11,
     joined: '12 Jun 2026',
-    color: '#96735f',
+    color: '#4D6A70',
     guardian: 'Nitin Anand',
   },
   {
@@ -126,7 +126,7 @@ export const students = [
     avgScore: 94,
     attempts: 13,
     joined: '20 Jun 2026',
-    color: '#b96a44',
+    color: '#2F6E75',
     guardian: 'Sudipta Bose',
   },
   {
@@ -142,7 +142,7 @@ export const students = [
     avgScore: 62,
     attempts: 7,
     joined: '22 Jun 2026',
-    color: '#9c4e2e',
+    color: '#7C4A2A',
     guardian: 'Mohan Reddy',
   },
   {
@@ -158,7 +158,7 @@ export const students = [
     avgScore: 82,
     attempts: 9,
     joined: '19 Jun 2026',
-    color: '#a1705a',
+    color: '#58757A',
     guardian: 'Sanjay Verma',
   },
   {
@@ -174,7 +174,7 @@ export const students = [
     avgScore: 74,
     attempts: 10,
     joined: '25 Jun 2026',
-    color: '#c0734a',
+    color: '#2C6971',
     guardian: 'Prakash Kulkarni',
   },
   {
@@ -190,7 +190,7 @@ export const students = [
     avgScore: 0,
     attempts: 0,
     joined: '28 Nov 2026',
-    color: '#a06c28',
+    color: '#82652F',
     guardian: 'Imran Sheikh',
   },
   {
@@ -206,7 +206,7 @@ export const students = [
     avgScore: 71,
     attempts: 8,
     joined: '30 Jun 2026',
-    color: '#b0764a',
+    color: '#3A6F66',
     guardian: 'Ajay Malhotra',
   },
   {
@@ -222,7 +222,7 @@ export const students = [
     avgScore: 86,
     attempts: 9,
     joined: '18 Jun 2026',
-    color: '#94766b',
+    color: '#7A6670',
     guardian: 'Luis Fernandes',
   },
   {
@@ -238,7 +238,7 @@ export const students = [
     avgScore: 0,
     attempts: 0,
     joined: '29 Nov 2026',
-    color: '#77655a',
+    color: '#52696B',
     guardian: 'Gopal Pillai',
   },
   {
@@ -254,7 +254,7 @@ export const students = [
     avgScore: 89,
     attempts: 11,
     joined: '15 Jun 2026',
-    color: '#d9952b',
+    color: '#C9A227',
     guardian: 'Vivek Joshi',
   },
 ]
@@ -639,7 +639,7 @@ export const tests = [
     latePolicy: 'Not allowed',
     createdBy: 'Priya Nair',
     updated: 'Today, 8:42 AM',
-    accent: '#c63c28',
+    accent: '#013F48',
     questionIds: ['Q-1041', 'Q-1042', 'Q-1043', 'Q-1044', 'Q-1045', 'Q-1046', 'Q-1053', 'Q-1054'],
   },
   {
@@ -677,7 +677,7 @@ export const tests = [
     latePolicy: 'Allow with 10% penalty',
     createdBy: 'Vikram Rao',
     updated: 'Yesterday',
-    accent: '#d9952b',
+    accent: '#C9A227',
   },
   {
     id: 'T-203',
@@ -713,7 +713,7 @@ export const tests = [
     latePolicy: 'Not allowed',
     createdBy: 'Dr. Neha Shah',
     updated: '25 Nov 2026',
-    accent: '#a1705a',
+    accent: '#58757A',
   },
   {
     id: 'T-204',
@@ -749,7 +749,7 @@ export const tests = [
     latePolicy: 'Not allowed',
     createdBy: 'Rahul Menon',
     updated: '28 Nov 2026',
-    accent: '#a1705a',
+    accent: '#58757A',
   },
   {
     id: 'T-205',
@@ -785,7 +785,7 @@ export const tests = [
     latePolicy: 'Not allowed',
     createdBy: 'Vikram Rao',
     updated: '22 Nov 2026',
-    accent: '#b0792c',
+    accent: '#8C6F35',
   },
   {
     id: 'T-206',
@@ -822,7 +822,7 @@ export const tests = [
     latePolicy: 'Not allowed',
     createdBy: 'Priya Nair',
     updated: '29 Nov 2026',
-    accent: '#c0734a',
+    accent: '#2C6971',
   },
 ]
 
@@ -838,7 +838,7 @@ export const assignments = [
     status: 'Active',
     completion: 88,
     avgScore: 78,
-    accent: '#c63c28',
+    accent: '#013F48',
   },
   {
     id: 'ASG-02',
@@ -851,7 +851,7 @@ export const assignments = [
     status: 'Upcoming',
     completion: 0,
     avgScore: 0,
-    accent: '#d9952b',
+    accent: '#C9A227',
   },
   {
     id: 'ASG-03',
@@ -864,7 +864,7 @@ export const assignments = [
     status: 'Upcoming',
     completion: 0,
     avgScore: 0,
-    accent: '#d9952b',
+    accent: '#C9A227',
   },
   {
     id: 'ASG-04',
@@ -877,7 +877,7 @@ export const assignments = [
     status: 'Completed',
     completion: 100,
     avgScore: 74,
-    accent: '#a1705a',
+    accent: '#58757A',
   },
   {
     id: 'ASG-05',
@@ -890,7 +890,7 @@ export const assignments = [
     status: 'Completed',
     completion: 96,
     avgScore: 70,
-    accent: '#b0792c',
+    accent: '#8C6F35',
   },
   {
     id: 'ASG-06',
@@ -903,7 +903,7 @@ export const assignments = [
     status: 'Upcoming',
     completion: 0,
     avgScore: 0,
-    accent: '#c0734a',
+    accent: '#2C6971',
   },
 ]
 
@@ -930,7 +930,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 18,
     integrity: { tabSwitches: 0, fullscreenExits: 0, pasteAttempts: 0, warnings: 0 },
-    color: '#b0792c',
+    color: '#8C6F35',
   },
   {
     id: 'ATT-902',
@@ -954,7 +954,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 21,
     integrity: { tabSwitches: 0, fullscreenExits: 0, pasteAttempts: 0, warnings: 0 },
-    color: '#b96a44',
+    color: '#2F6E75',
   },
   {
     id: 'ATT-903',
@@ -978,7 +978,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 24,
     integrity: { tabSwitches: 1, fullscreenExits: 0, pasteAttempts: 0, warnings: 1 },
-    color: '#c63c28',
+    color: '#013F48',
   },
   {
     id: 'ATT-904',
@@ -1002,7 +1002,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 23,
     integrity: { tabSwitches: 0, fullscreenExits: 1, pasteAttempts: 0, warnings: 1 },
-    color: '#d9952b',
+    color: '#C9A227',
   },
   {
     id: 'ATT-905',
@@ -1026,7 +1026,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 52,
     integrity: { tabSwitches: 0, fullscreenExits: 0, pasteAttempts: 0, warnings: 0 },
-    color: '#d9952b',
+    color: '#C9A227',
   },
   {
     id: 'ATT-906',
@@ -1050,7 +1050,7 @@ export const results = [
     submissionType: 'Auto-submitted',
     timeTaken: 30,
     integrity: { tabSwitches: 3, fullscreenExits: 2, pasteAttempts: 1, warnings: 4 },
-    color: '#96735f',
+    color: '#4D6A70',
   },
   {
     id: 'ATT-907',
@@ -1074,7 +1074,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 57,
     integrity: { tabSwitches: 1, fullscreenExits: 0, pasteAttempts: 0, warnings: 1 },
-    color: '#a1705a',
+    color: '#58757A',
   },
   {
     id: 'ATT-908',
@@ -1098,7 +1098,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 44,
     integrity: { tabSwitches: 0, fullscreenExits: 1, pasteAttempts: 0, warnings: 1 },
-    color: '#9c4e2e',
+    color: '#7C4A2A',
   },
   {
     id: 'ATT-909',
@@ -1122,7 +1122,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 45,
     integrity: { tabSwitches: 2, fullscreenExits: 1, pasteAttempts: 0, warnings: 3 },
-    color: '#b0764a',
+    color: '#3A6F66',
   },
   {
     id: 'ATT-910',
@@ -1146,7 +1146,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 55,
     integrity: { tabSwitches: 0, fullscreenExits: 0, pasteAttempts: 0, warnings: 0 },
-    color: '#94766b',
+    color: '#7A6670',
   },
   {
     id: 'ATT-911',
@@ -1170,7 +1170,7 @@ export const results = [
     submissionType: 'Manual',
     timeTaken: 41,
     integrity: { tabSwitches: 0, fullscreenExits: 0, pasteAttempts: 0, warnings: 0 },
-    color: '#a1705a',
+    color: '#58757A',
   },
   {
     id: 'ATT-912',
@@ -1194,7 +1194,7 @@ export const results = [
     submissionType: 'Expired',
     timeTaken: 0,
     integrity: { tabSwitches: 0, fullscreenExits: 0, pasteAttempts: 0, warnings: 0 },
-    color: '#a06c28',
+    color: '#82652F',
   },
 ]
 
@@ -1225,9 +1225,9 @@ export const topicAccuracy = [
 ]
 
 export const completionData = [
-  { name: 'Completed', value: 36, color: '#c63c28' },
-  { name: 'In progress', value: 4, color: '#a1705a' },
-  { name: 'Not started', value: 2, color: '#eadfcc' },
+  { name: 'Completed', value: 36, color: '#013F48' },
+  { name: 'In progress', value: 4, color: '#58757A' },
+  { name: 'Not started', value: 2, color: '#E2EAE7' },
 ]
 
 export const integrityEvents = [
@@ -1396,7 +1396,7 @@ export const studentAssignments = [
     starts: 'Available now',
     status: 'In progress',
     urgent: true,
-    accent: '#c63c28',
+    accent: '#013F48',
     icon: 'radar',
   },
   {
@@ -1413,7 +1413,7 @@ export const studentAssignments = [
     starts: 'Opens 02 Dec, 10:00 AM',
     status: 'Not started',
     urgent: false,
-    accent: '#d9952b',
+    accent: '#C9A227',
     icon: 'terminal',
   },
   {
@@ -1430,7 +1430,7 @@ export const studentAssignments = [
     starts: 'Opens 08 Dec, 9:00 AM',
     status: 'Not started',
     urgent: false,
-    accent: '#c0734a',
+    accent: '#2C6971',
     icon: 'layers',
   },
 ]
@@ -1565,34 +1565,34 @@ export const studentResults = [
 ]
 
 export const studentLeaderboard = [
-  { rank: 1, name: 'Diya Sharma', initials: 'DS', score: 94, time: '18m 42s', batch: 'Level 01 - CEH v13 - EC Council', color: '#b0792c', you: false },
-  { rank: 2, name: 'Ananya Bose', initials: 'AB', score: 91, time: '21m 05s', batch: 'Level 06 - AI Security', color: '#b96a44', you: false },
-  { rank: 3, name: 'Naina Joshi', initials: 'NJ', score: 89, time: '22m 08s', batch: 'Level 02 - Penetration Testing', color: '#d9952b', you: false },
-  { rank: 4, name: 'Kavya Krishnan', initials: 'KK', score: 88, time: '22m 40s', batch: 'Level 07 - Cyber Forensics', color: '#b0792c', you: false },
-  { rank: 5, name: 'Ayesha Khan', initials: 'AK', score: 87, time: '23m 20s', batch: 'Level 03 - Android Penetration Testing', color: '#b96a44', you: false },
-  { rank: 6, name: 'Siddharth Menon', initials: 'SM', score: 86, time: '24m 02s', batch: 'Level 04 - API Penetration Testing', color: '#a1705a', you: false },
-  { rank: 7, name: 'Aarav Mehta', initials: 'AM', score: 84, time: '24m 10s', batch: 'Level 01 - CEH v13 - EC Council', color: '#c63c28', you: true },
-  { rank: 8, name: 'Omkar Patil', initials: 'OP', score: 82, time: '25m 55s', batch: 'Level 07 - Cyber Forensics', color: '#c0734a', you: false },
-  { rank: 9, name: 'Karan Bhatia', initials: 'KB', score: 81, time: '26m 55s', batch: 'Level 03 - Android Penetration Testing', color: '#c63c28', you: false },
-  { rank: 10, name: 'Meera Kapoor', initials: 'MK', score: 80, time: '25m 30s', batch: 'Level 05 - Network VAPT', color: '#d9952b', you: false },
-  { rank: 11, name: 'Pooja Nambiar', initials: 'PN', score: 80, time: '27m 31s', batch: 'Level 04 - API Penetration Testing', color: '#94766b', you: false },
-  { rank: 12, name: 'Aditya Kulkarni', initials: 'AK', score: 79, time: '27m 05s', batch: 'Level 06 - AI Security', color: '#c0734a', you: false },
-  { rank: 13, name: 'Kabir Anand', initials: 'KA', score: 79, time: '27m 18s', batch: 'Level 01 - CEH v13 - EC Council', color: '#96735f', you: false },
-  { rank: 14, name: 'Rohan Iyer', initials: 'RI', score: 78, time: '26m 12s', batch: 'Level 02 - Penetration Testing', color: '#a1705a', you: false },
-  { rank: 15, name: 'Simran Kaur', initials: 'SK', score: 77, time: '28m 35s', batch: 'Level 07 - Cyber Forensics', color: '#d9952b', you: false },
-  { rank: 16, name: 'Sara Fernandes', initials: 'SF', score: 76, time: '28m 02s', batch: 'Level 05 - Network VAPT', color: '#94766b', you: false },
-  { rank: 17, name: 'Tanvi Desai', initials: 'TD', score: 75, time: '29m 48s', batch: 'Level 03 - Android Penetration Testing', color: '#a1705a', you: false },
-  { rank: 18, name: 'Ishita Verma', initials: 'IV', score: 74, time: '29m 11s', batch: 'Level 05 - Network VAPT', color: '#a1705a', you: false },
-  { rank: 19, name: 'Yash Thakur', initials: 'YT', score: 74, time: '30m 18s', batch: 'Level 04 - API Penetration Testing', color: '#b0764a', you: false },
-  { rank: 20, name: 'Neha Kulkarni', initials: 'NK', score: 73, time: '30m 25s', batch: 'Level 06 - AI Security', color: '#b0792c', you: false },
-  { rank: 21, name: 'Riya Deshmukh', initials: 'RD', score: 73, time: '30m 52s', batch: 'Level 01 - CEH v13 - EC Council', color: '#c0734a', you: false },
-  { rank: 22, name: 'Dev Malhotra', initials: 'DM', score: 72, time: '31m 05s', batch: 'Level 02 - Penetration Testing', color: '#b0764a', you: false },
-  { rank: 23, name: 'Rudra Nair', initials: 'RN', score: 71, time: '32m 10s', batch: 'Level 07 - Cyber Forensics', color: '#77655a', you: false },
-  { rank: 24, name: 'Farhan Qureshi', initials: 'FQ', score: 70, time: '31m 40s', batch: 'Level 05 - Network VAPT', color: '#9c4e2e', you: false },
-  { rank: 25, name: 'Ritika Sen', initials: 'RS', score: 69, time: '32m 47s', batch: 'Level 04 - API Penetration Testing', color: '#a06c28', you: false },
-  { rank: 26, name: 'Nikhil Rao', initials: 'NR', score: 68, time: '33m 12s', batch: 'Level 03 - Android Penetration Testing', color: '#77655a', you: false },
-  { rank: 27, name: 'Manav Gupta', initials: 'MG', score: 67, time: '33m 50s', batch: 'Level 06 - AI Security', color: '#96735f', you: false },
-  { rank: 28, name: 'Vihaan Reddy', initials: 'VR', score: 64, time: '34m 40s', batch: 'Level 02 - Penetration Testing', color: '#9c4e2e', you: false },
+  { rank: 1, name: 'Diya Sharma', initials: 'DS', score: 94, time: '18m 42s', batch: 'Level 01 - CEH v13 - EC Council', color: '#8C6F35', you: false },
+  { rank: 2, name: 'Ananya Bose', initials: 'AB', score: 91, time: '21m 05s', batch: 'Level 06 - AI Security', color: '#2F6E75', you: false },
+  { rank: 3, name: 'Naina Joshi', initials: 'NJ', score: 89, time: '22m 08s', batch: 'Level 02 - Penetration Testing', color: '#C9A227', you: false },
+  { rank: 4, name: 'Kavya Krishnan', initials: 'KK', score: 88, time: '22m 40s', batch: 'Level 07 - Cyber Forensics', color: '#8C6F35', you: false },
+  { rank: 5, name: 'Ayesha Khan', initials: 'AK', score: 87, time: '23m 20s', batch: 'Level 03 - Android Penetration Testing', color: '#2F6E75', you: false },
+  { rank: 6, name: 'Siddharth Menon', initials: 'SM', score: 86, time: '24m 02s', batch: 'Level 04 - API Penetration Testing', color: '#58757A', you: false },
+  { rank: 7, name: 'Aarav Mehta', initials: 'AM', score: 84, time: '24m 10s', batch: 'Level 01 - CEH v13 - EC Council', color: '#013F48', you: true },
+  { rank: 8, name: 'Omkar Patil', initials: 'OP', score: 82, time: '25m 55s', batch: 'Level 07 - Cyber Forensics', color: '#2C6971', you: false },
+  { rank: 9, name: 'Karan Bhatia', initials: 'KB', score: 81, time: '26m 55s', batch: 'Level 03 - Android Penetration Testing', color: '#013F48', you: false },
+  { rank: 10, name: 'Meera Kapoor', initials: 'MK', score: 80, time: '25m 30s', batch: 'Level 05 - Network VAPT', color: '#C9A227', you: false },
+  { rank: 11, name: 'Pooja Nambiar', initials: 'PN', score: 80, time: '27m 31s', batch: 'Level 04 - API Penetration Testing', color: '#7A6670', you: false },
+  { rank: 12, name: 'Aditya Kulkarni', initials: 'AK', score: 79, time: '27m 05s', batch: 'Level 06 - AI Security', color: '#2C6971', you: false },
+  { rank: 13, name: 'Kabir Anand', initials: 'KA', score: 79, time: '27m 18s', batch: 'Level 01 - CEH v13 - EC Council', color: '#4D6A70', you: false },
+  { rank: 14, name: 'Rohan Iyer', initials: 'RI', score: 78, time: '26m 12s', batch: 'Level 02 - Penetration Testing', color: '#58757A', you: false },
+  { rank: 15, name: 'Simran Kaur', initials: 'SK', score: 77, time: '28m 35s', batch: 'Level 07 - Cyber Forensics', color: '#C9A227', you: false },
+  { rank: 16, name: 'Sara Fernandes', initials: 'SF', score: 76, time: '28m 02s', batch: 'Level 05 - Network VAPT', color: '#7A6670', you: false },
+  { rank: 17, name: 'Tanvi Desai', initials: 'TD', score: 75, time: '29m 48s', batch: 'Level 03 - Android Penetration Testing', color: '#58757A', you: false },
+  { rank: 18, name: 'Ishita Verma', initials: 'IV', score: 74, time: '29m 11s', batch: 'Level 05 - Network VAPT', color: '#58757A', you: false },
+  { rank: 19, name: 'Yash Thakur', initials: 'YT', score: 74, time: '30m 18s', batch: 'Level 04 - API Penetration Testing', color: '#3A6F66', you: false },
+  { rank: 20, name: 'Neha Kulkarni', initials: 'NK', score: 73, time: '30m 25s', batch: 'Level 06 - AI Security', color: '#8C6F35', you: false },
+  { rank: 21, name: 'Riya Deshmukh', initials: 'RD', score: 73, time: '30m 52s', batch: 'Level 01 - CEH v13 - EC Council', color: '#2C6971', you: false },
+  { rank: 22, name: 'Dev Malhotra', initials: 'DM', score: 72, time: '31m 05s', batch: 'Level 02 - Penetration Testing', color: '#3A6F66', you: false },
+  { rank: 23, name: 'Rudra Nair', initials: 'RN', score: 71, time: '32m 10s', batch: 'Level 07 - Cyber Forensics', color: '#52696B', you: false },
+  { rank: 24, name: 'Farhan Qureshi', initials: 'FQ', score: 70, time: '31m 40s', batch: 'Level 05 - Network VAPT', color: '#7C4A2A', you: false },
+  { rank: 25, name: 'Ritika Sen', initials: 'RS', score: 69, time: '32m 47s', batch: 'Level 04 - API Penetration Testing', color: '#82652F', you: false },
+  { rank: 26, name: 'Nikhil Rao', initials: 'NR', score: 68, time: '33m 12s', batch: 'Level 03 - Android Penetration Testing', color: '#52696B', you: false },
+  { rank: 27, name: 'Manav Gupta', initials: 'MG', score: 67, time: '33m 50s', batch: 'Level 06 - AI Security', color: '#4D6A70', you: false },
+  { rank: 28, name: 'Vihaan Reddy', initials: 'VR', score: 64, time: '34m 40s', batch: 'Level 02 - Penetration Testing', color: '#7C4A2A', you: false },
 ]
 
 export const studentStats = {
@@ -1700,7 +1700,7 @@ export const blueprintPhases = [
     number: '00',
     title: 'Discovery & cyber journey sign-off',
     duration: 'Week 1',
-    color: '#c63c28',
+    color: '#013F48',
     tasks: [
       'Confirm Sunrise branding, programme catalogue and role permissions',
       'Validate screen map, assessment flows and cyber visual language',
@@ -1712,7 +1712,7 @@ export const blueprintPhases = [
     number: '01',
     title: 'Foundation & security baseline',
     duration: 'Week 2',
-    color: '#d9952b',
+    color: '#C9A227',
     tasks: [
       'Set up React, Express, MongoDB and environments',
       'Implement RBAC middleware, secure sessions and Argon2id hashing',
@@ -1724,7 +1724,7 @@ export const blueprintPhases = [
     number: '02',
     title: 'Admin core',
     duration: 'Weeks 3–4',
-    color: '#a1705a',
+    color: '#58757A',
     tasks: [
       'Students, levels, CSV import and password reset',
       'Level-wise question bank with versioning and media',
@@ -1736,7 +1736,7 @@ export const blueprintPhases = [
     number: '03',
     title: 'Student exam engine',
     duration: 'Weeks 5–6',
-    color: '#c0734a',
+    color: '#2C6971',
     tasks: [
       'Student dashboard, instructions and acknowledgement',
       'Server-authoritative timer and immutable attempt snapshot',
@@ -1748,7 +1748,7 @@ export const blueprintPhases = [
     number: '04',
     title: 'Integrity & analytics',
     duration: 'Week 7',
-    color: '#a1705a',
+    color: '#58757A',
     tasks: [
       'Fullscreen, visibility, clipboard and shortcut event capture',
       'Configurable thresholds, warnings and auto-submit',
@@ -1760,7 +1760,7 @@ export const blueprintPhases = [
     number: '05',
     title: 'Reports & leaderboard',
     duration: 'Week 8',
-    color: '#b0792c',
+    color: '#8C6F35',
     tasks: [
       'Student-wise, test-wise and level-wise reports',
       'PDF generation, CSV/Excel exports and charts',
@@ -1772,7 +1772,7 @@ export const blueprintPhases = [
     number: '06',
     title: 'Hardening & penetration test',
     duration: 'Week 9',
-    color: '#b96a44',
+    color: '#2F6E75',
     tasks: [
       'OWASP ASVS 5.0 and API Top 10 verification',
       'Fix critical/high findings; rate limits and WAF',
@@ -1784,7 +1784,7 @@ export const blueprintPhases = [
     number: '07',
     title: 'UAT & launch',
     duration: 'Week 10',
-    color: '#a1705a',
+    color: '#58757A',
     tasks: [
       'Pilot with one Sunrise level and collect feedback',
       'Train admins, publish student help and privacy notice',

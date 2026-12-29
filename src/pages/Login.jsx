@@ -267,13 +267,13 @@ export default function Login() {
           <svg className="lg-art__svg" viewBox="0 0 1536 900" preserveAspectRatio="xMidYMax slice" focusable="false">
             <defs>
               <radialGradient id="lg-globe-fade" cx="50%" cy="42%" r="52%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="62%" stopColor="#ffffff" stopOpacity="0.72" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                <stop offset="62%" stopColor="#FFFFFF" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
               </radialGradient>
               <pattern id="lg-dot-grid" width="12" height="12" patternUnits="userSpaceOnUse">
-                <circle cx="2.5" cy="2.5" r="2.35" fill="#e1d0bb" />
-                <circle cx="2.2" cy="2.2" r="1.75" fill="#ffffff" />
+                <circle cx="2.5" cy="2.5" r="2.35" fill="#c6d8d2" />
+                <circle cx="2.2" cy="2.2" r="1.75" fill="#FFFFFF" />
               </pattern>
               <mask id="lg-globe-mask">
                 <circle cx="436" cy="884" r="346" fill="url(#lg-globe-fade)" />
@@ -283,7 +283,7 @@ export default function Login() {
               </filter>
             </defs>
 
-            <g className="lg-art__circuits" fill="none" stroke="#b9543a" strokeWidth="1">
+            <g className="lg-art__circuits" fill="none" stroke="#0b4a51" strokeWidth="1">
               <path d="M0 128h42l22 22h74l18 18h56" />
               <path d="M0 218h24l20 20v54l18 18h48" />
               <path d="M0 324h50l26-26h54" />
@@ -295,7 +295,7 @@ export default function Login() {
               <path d="M1536 664h-56l-20-20h-62" />
               <path d="M0 686h44l24-24h58" />
             </g>
-            <g className="lg-art__nodes" fill="#b9543a">
+            <g className="lg-art__nodes" fill="#0b4a51">
               {[
                 [42, 128], [138, 168], [24, 218], [62, 292], [50, 324],
                 [34, 438], [1470, 150], [1350, 174], [1536, 262], [1476, 186],
@@ -308,7 +308,7 @@ export default function Login() {
             <g className="lg-art__globe">
               <circle cx="436" cy="884" r="346" fill="url(#lg-globe-fade)" opacity="0.45" />
               <circle cx="436" cy="884" r="344" fill="url(#lg-dot-grid)" opacity="0.9" mask="url(#lg-globe-mask)" />
-              <g fill="none" stroke="#eadac6" strokeWidth="1.3" opacity="0.95">
+              <g fill="none" stroke="#d5e3de" strokeWidth="1.3" opacity="0.95">
                 <circle cx="436" cy="884" r="344" />
                 <ellipse cx="436" cy="884" rx="248" ry="344" strokeDasharray="1.5 7" />
                 <ellipse cx="436" cy="884" rx="130" ry="344" strokeDasharray="1.5 7" />
@@ -318,28 +318,28 @@ export default function Login() {
                 <ellipse cx="436" cy="884" rx="344" ry="282" strokeDasharray="1.5 7" />
               </g>
               <g filter="url(#lg-art-soft)" opacity="0.75">
-                <ellipse cx="436" cy="548" rx="238" ry="42" fill="#ffffff" opacity="0.55" />
-                <ellipse cx="436" cy="884" rx="340" ry="86" fill="#ffffff" opacity="0.6" />
+                <ellipse cx="436" cy="548" rx="238" ry="42" fill="#FFFFFF" opacity="0.55" />
+                <ellipse cx="436" cy="884" rx="340" ry="86" fill="#FFFFFF" opacity="0.6" />
               </g>
             </g>
 
             <g className="lg-art__shield" transform="translate(360 675) scale(0.78)">
               <path
                 d="M108 4 204 42v78c0 62-39 107-96 132-57-25-96-70-96-132V42Z"
-                fill="#ffffff"
+                fill="#FFFFFF"
                 fillOpacity="0.84"
-                stroke="#ffffff"
+                stroke="#FFFFFF"
                 strokeWidth="2.4"
               />
-              <g fill="none" stroke="#ddcbb7" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+              <g fill="none" stroke="#c4d5d2" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="82" y="114" width="52" height="42" rx="9" />
                 <path d="M92 114V96a16 16 0 0 1 32 0v18" />
-                <circle cx="108" cy="134" r="4.5" fill="#ddcbb7" stroke="none" />
+                <circle cx="108" cy="134" r="4.5" fill="#c4d5d2" stroke="none" />
                 <path d="M108 138v8" />
               </g>
             </g>
 
-            <g className="lg-art__sparkles" fill="#ffffff">
+            <g className="lg-art__sparkles" fill="#FFFFFF">
               <circle cx="86" cy="508" r="2.4" opacity="0.9" />
               <circle cx="204" cy="752" r="3.2" opacity="0.8" />
               <circle cx="694" cy="698" r="2.6" opacity="0.9" />

@@ -47,10 +47,10 @@ export const diagrams = [
   BANK --> FILES
   REPORTS --> FILES
   API --> MAIL
-  classDef client fill:#f7ede0,stroke:#c63c28,color:#2b1b14
-  classDef edge fill:#faf4e9,stroke:#ddccb6,color:#2b1b14
-  classDef domain fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
-  classDef data fill:#f3e9d8,stroke:#ddccb6,color:#2b1b14
+  classDef client fill:#E9F1ED,stroke:#013F48,color:#0C3037
+  classDef edge fill:#F6F9F8,stroke:#D5E0DC,color:#0C3037
+  classDef domain fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
+  classDef data fill:#ECF2EF,stroke:#D5E0DC,color:#0C3037
   class A,S client
   class W,API,AUTH edge
   class USERS,BANK,BUILDER,ENGINE,INTEGRITY,REPORTS domain
@@ -73,8 +73,8 @@ export const diagrams = [
   C --> D{{"Validation passes?"}}
   D --> C
   D --> E["Scheduled test<br/>attempt snapshot fixed"]
-  classDef step fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
-  classDef gate fill:#fbf2de,stroke:#f2d8aa,color:#8a5a12
+  classDef step fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
+  classDef gate fill:#FAF5E6,stroke:#E8D9AF,color:#7C5D0E
   class C step
   class D gate`,
       },
@@ -87,9 +87,9 @@ export const diagrams = [
   I --> J["Leaderboard<br/>if enabled"]
   I --> K["Reports, exports<br/>and audit trail"]
   J --> K
-  classDef live fill:#faf4e9,stroke:#ddccb6,color:#2b1b14
-  classDef gate fill:#fbf2de,stroke:#f2d8aa,color:#8a5a12
-  classDef step fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
+  classDef live fill:#F6F9F8,stroke:#D5E0DC,color:#0C3037
+  classDef gate fill:#FAF5E6,stroke:#E8D9AF,color:#7C5D0E
+  classDef step fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
   class G,H live
   class I gate
   class J,K step`,
@@ -116,9 +116,9 @@ export const diagrams = [
   G --> I{{"Submitted or<br/>time ended?"}}
   I --> F
   I --> J["Idempotent submission<br/>saved answers"]
-  classDef student fill:#f7ede0,stroke:#c63c28,color:#2b1b14
-  classDef gate fill:#fbf2de,stroke:#f2d8aa,color:#8a5a12
-  classDef secure fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
+  classDef student fill:#E9F1ED,stroke:#013F48,color:#0C3037
+  classDef gate fill:#FAF5E6,stroke:#E8D9AF,color:#7C5D0E
+  classDef secure fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
   class A,B,C student
   class D,I gate
   class F,G,J secure`,
@@ -131,9 +131,9 @@ export const diagrams = [
   L --> N["Result page<br/>score + topic breakdown"]
   N --> O["Leaderboard<br/>if enabled"]
   M --> O
-  classDef gate fill:#fbf2de,stroke:#f2d8aa,color:#8a5a12
-  classDef result fill:#f3e9d8,stroke:#ddccb6,color:#2b1b14
-  classDef secure fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
+  classDef gate fill:#FAF5E6,stroke:#E8D9AF,color:#7C5D0E
+  classDef result fill:#ECF2EF,stroke:#D5E0DC,color:#0C3037
+  classDef secure fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
   class L gate
   class K secure
   class M,N,O result`,
@@ -176,8 +176,8 @@ export const diagrams = [
   A["Browser signals<br/>visibility · fullscreen<br/>clipboard · shortcuts"] --> F["Event normaliser"]
   F --> G["Server timestamp<br/>+ attempt context"]
   G --> H["Append-only<br/>event log"]
-  classDef signal fill:#f7ede0,stroke:#c63c28,color:#2b1b14
-  classDef store fill:#f3e9d8,stroke:#ddccb6,color:#2b1b14
+  classDef signal fill:#E9F1ED,stroke:#013F48,color:#0C3037
+  classDef store fill:#ECF2EF,stroke:#D5E0DC,color:#0C3037
   class A signal
   class F,G,H store`,
       },
@@ -193,10 +193,10 @@ export const diagrams = [
   L --> M
   M --> N["Decision recorded<br/>reviewer + reason"]
   N --> O["Immutable audited<br/>timeline"]
-  classDef gate fill:#fbf2de,stroke:#f2d8aa,color:#8a5a12
-  classDef action fill:#fef3f2,stroke:#fecdca,color:#b42318
-  classDef review fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
-  classDef store fill:#f3e9d8,stroke:#ddccb6,color:#2b1b14
+  classDef gate fill:#FAF5E6,stroke:#E8D9AF,color:#7C5D0E
+  classDef action fill:#FEF3F2,stroke:#FECDCA,color:#B42318
+  classDef review fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
+  classDef store fill:#ECF2EF,stroke:#D5E0DC,color:#0C3037
   class I gate
   class K,L action
   class J,M,N review
@@ -221,9 +221,9 @@ export const diagrams = [
   W --> API["Express API<br/>schema validation"]
   API --> S["Session and role checks<br/>HttpOnly cookies · rotation · idle lock<br/>server-side RBAC"]
   S --> D["Domain services<br/>minimum necessary data"]
-  classDef edge fill:#faf4e9,stroke:#ddccb6,color:#2b1b14
-  classDef auth fill:#fbf2de,stroke:#f2d8aa,color:#8a5a12
-  classDef guard fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
+  classDef edge fill:#F6F9F8,stroke:#D5E0DC,color:#0C3037
+  classDef auth fill:#FAF5E6,stroke:#E8D9AF,color:#7C5D0E
+  classDef guard fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
   class W,API edge
   class S auth
   class U,D guard`,
@@ -235,9 +235,9 @@ export const diagrams = [
   E["Domain services"] --> DB[("MongoDB<br/>encryption + backups")]
   E --> V["Secret manager<br/>keys and tokens"]
   E --> MAIL["Notification service<br/>no answer keys"]
-  classDef data fill:#f3e9d8,stroke:#ddccb6,color:#2b1b14
-  classDef guard fill:#f7ede0,stroke:#dfc3ac,color:#b03a27
-  classDef auth fill:#fbf2de,stroke:#f2d8aa,color:#8a5a12
+  classDef data fill:#ECF2EF,stroke:#D5E0DC,color:#0C3037
+  classDef guard fill:#E9F1ED,stroke:#A8CBC2,color:#135F58
+  classDef auth fill:#FAF5E6,stroke:#E8D9AF,color:#7C5D0E
   class P,L auth
   class E guard
   class DB,V,MAIL data`,

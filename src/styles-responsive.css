@@ -310,8 +310,8 @@
     min-height: 100vh;
     padding: 26px clamp(22px, 5vw, 54px) 20px;
     background:
-      radial-gradient(circle at 100% 0%, rgba(217, 149, 43, 0.12), transparent 32%),
-      radial-gradient(circle at 0% 100%, rgba(217, 149, 43, 0.06), transparent 26%),
+      radial-gradient(circle at 100% 0%, rgba(201, 162, 39, 0.12), transparent 32%),
+      radial-gradient(circle at 0% 100%, rgba(201, 162, 39, 0.06), transparent 26%),
       var(--cream);
   }
 
@@ -333,7 +333,7 @@
   .app-shell .sidebar {
     width: var(--sidebar-width);
     transform: translateX(-105%);
-    box-shadow: 18px 0 50px rgba(32, 23, 19, 0.22);
+    box-shadow: 18px 0 50px rgba(8, 17, 30, 0.22);
   }
 
   .sidebar.is-open {
@@ -703,7 +703,7 @@
     padding: 8px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
-    background: #30201a;
+    background: #0d1a2b;
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
     overflow-y: auto;
   }
@@ -737,13 +737,13 @@
   .student-nav__mobile-user strong {
     display: block;
     font-size: 10.5px;
-    color: #f5f3f1;
+    color: #eef3f8;
   }
 
   .student-nav__mobile-user small {
     display: block;
     font-size: 8px;
-    color: #87919c;
+    color: #7f90a4;
   }
 
   .student-menu-btn {
@@ -930,8 +930,8 @@
     width: min(330px, 92vw);
     padding: 15px;
     border-left: 1px solid var(--line);
-    background: #f3f1ed;
-    box-shadow: -20px 0 50px rgba(32, 23, 19, 0.24);
+    background: #f2f4ed;
+    box-shadow: -20px 0 50px rgba(8, 17, 30, 0.24);
     overflow-y: auto;
     transform: translateX(105%);
     transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2066,13 +2066,13 @@
   }
 
   .blueprint-hero h1 {
-    color: #2b1b14 !important;
+    color: #0c1727 !important;
     font-size: 26pt !important;
   }
 
   .blueprint-hero h1 span {
     display: inline !important;
-    color: #2b1b14 !important;
+    color: #0c1727 !important;
   }
 
   .blueprint-hero__copy > p {
@@ -2081,7 +2081,7 @@
   }
 
   .blueprint-hero .eyebrow {
-    color: #6b5826 !important;
+    color: #5c741d !important;
   }
 
   .blueprint-layout {
@@ -2192,7 +2192,7 @@
     gap: 16px !important;
     margin-bottom: 10px !important;
     padding: 16px !important;
-    border: 1px solid #ddccb6 !important;
+    border: 1px solid #D5E0DC !important;
     border-radius: 0 !important;
     background: #fff !important;
     color: #111 !important;
@@ -2204,7 +2204,7 @@
   }
 
   .student-result-page .result-hero__copy h1 {
-    color: #2b1b14 !important;
+    color: #0c1727 !important;
     font-size: 20pt !important;
   }
 
@@ -2214,7 +2214,7 @@
   }
 
   .student-result-page .result-hero__chips > span {
-    border: 1px solid #ddccb6 !important;
+    border: 1px solid #D5E0DC !important;
     background: #fff !important;
     color: #333 !important;
     font-size: 7pt !important;
@@ -2226,11 +2226,11 @@
   }
 
   .result-ring__track {
-    stroke: #eadfcc !important;
+    stroke: #E2EAE7 !important;
   }
 
   .result-ring__fill {
-    stroke: #0f6b4e !important;
+    stroke: #0F6B4E !important;
   }
 
   .result-ring__center strong {
@@ -2239,7 +2239,7 @@
   }
 
   .result-ring__center strong small {
-    color: #6b5826 !important;
+    color: #5c741d !important;
     font-size: 12pt !important;
   }
 
@@ -2258,9 +2258,9 @@
   }
 
   .result-hero__stamp {
-    border: 1px solid #ddccb6 !important;
+    border: 1px solid #D5E0DC !important;
     background: #fff !important;
-    color: #534317 !important;
+    color: #3f5a10 !important;
   }
 
   .result-stats {
@@ -2273,7 +2273,7 @@
   .result-stats article {
     display: block !important;
     padding: 7px 8px !important;
-    border: 1px solid #ddccb6 !important;
+    border: 1px solid #D5E0DC !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     break-inside: avoid;
@@ -2305,7 +2305,7 @@
   .result-integrity,
   .result-next,
   .result-topics {
-    border: 1px solid #ddccb6 !important;
+    border: 1px solid #D5E0DC !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     break-inside: avoid;
@@ -2336,7 +2336,7 @@
 
   .result-topics__note,
   .result-review__foot {
-    background: #f3e9d8 !important;
+    background: #ECF2EF !important;
   }
 
   .result-summary dl,
@@ -2360,7 +2360,7 @@
   }
 
   .student-result-page .eyebrow {
-    color: #6b5826 !important;
+    color: #5c741d !important;
   }
 
   .student-chart-tooltip,
@@ -2422,7 +2422,7 @@
   }
 
   .report-sheet__head {
-    border-bottom: 2px solid #2b1b14 !important;
+    border-bottom: 2px solid #0c1727 !important;
   }
 
   .report-sheet__title h2 {

@@ -578,7 +578,7 @@ export function AppProvider({ children }) {
         avgScore: 0,
         attempts: 0,
         joined: '01 Dec 2026',
-        color: student.color || '#c63c28',
+        color: student.color || '#013F48',
         ...student,
       }
       setStudents((current) => [record, ...current])
@@ -693,7 +693,7 @@ export function AppProvider({ children }) {
         avgScore: 0,
         passRate: 0,
         updated: 'Just now',
-        accent: '#c63c28',
+        accent: '#013F48',
         ...test,
         mode: test.mode || 'mcq',
       }
@@ -742,7 +742,7 @@ export function AppProvider({ children }) {
         schedule: 'Mon · Wed · Fri · 9:00 AM',
         room: 'Cyber Lab 1, Thane',
         status: 'Active',
-        color: '#c63c28',
+        color: '#013F48',
         icon: 'shield',
         description: '',
         ...batch,
@@ -1029,7 +1029,7 @@ export function AppProvider({ children }) {
                 ? 'Completed'
                 : 'Not started',
           urgent: test.status === 'Live',
-          accent: test.accent || '#c63c28',
+          accent: test.accent || '#013F48',
           icon: iconFor(test.subject),
         }
       })

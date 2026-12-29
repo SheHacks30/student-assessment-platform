@@ -272,7 +272,7 @@ export default function AdminLayout() {
 
             <div className="adm-popover-wrap" ref={userRef}>
               <button type="button" className="adm-user" onClick={() => setUserOpen((open) => !open)} aria-expanded={userOpen}>
-                <Avatar name={session?.name} initials={session?.initials} color="#c63c28" size="sm" src={session?.avatar} />
+                <Avatar name={session?.name} initials={session?.initials} color="#013F48" size="sm" src={session?.avatar} />
                 <span>
                   <strong>{session?.name}</strong>
                   <small>{session?.title}</small>
@@ -282,7 +282,7 @@ export default function AdminLayout() {
               {userOpen && (
                 <div className="adm-popover adm-popover--user">
                   <div className="adm-popover__identity">
-                    <Avatar name={session?.name} initials={session?.initials} color="#c63c28" size="md" src={session?.avatar} />
+                    <Avatar name={session?.name} initials={session?.initials} color="#013F48" size="md" src={session?.avatar} />
                     <div>
                       <strong>{session?.name}</strong>
                       <span>{session?.email}</span>

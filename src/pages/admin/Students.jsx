@@ -52,7 +52,7 @@ const emptyForm = {
   sendInvite: true,
 }
 
-const avatarPalette = ['#c0734a', '#9a6e5a', '#a95720', '#a62f1e', '#96735f', '#12805c', '#a62f1e']
+const avatarPalette = ['#2C6971', '#57747A', '#0F6872', '#002F36', '#4D6A70', '#12805C', '#002F36']
 
 export default function Students() {
   const { students, batches, addStudent, updateStudent, toast, submissions } = useApp()
@@ -513,7 +513,7 @@ export default function Students() {
               >
                 <UserX size={13} /> Deactivate
               </button>
-              <button type="button" className="icon-btn" style={{ color: '#e1d0bc' }} onClick={() => setSelected([])} aria-label="Clear selection">
+              <button type="button" className="icon-btn" style={{ color: '#C7D7D2' }} onClick={() => setSelected([])} aria-label="Clear selection">
                 <X size={15} />
               </button>
             </div>
@@ -575,7 +575,7 @@ export default function Students() {
                       {student.attempts ? (
                         <div className="score-cell">
                           <span className="cell-score">{student.avgScore}%</span>
-                          <ProgressBar value={student.avgScore} color={student.avgScore >= 80 ? '#c63c28' : '#d9952b'} height={4} label={`${student.name} average`} />
+                          <ProgressBar value={student.avgScore} color={student.avgScore >= 80 ? '#013F48' : '#C9A227'} height={4} label={`${student.name} average`} />
                         </div>
                       ) : (
                         <span className="text-muted">—</span>
@@ -873,7 +873,7 @@ import-step"><i>3</i> Invite students</span>
                     <span>Average performance</span>
                     <strong>{activeStudent.attempts ? `${activeStudent.avgScore}%` : 'No attempts'}</strong>
                   </div>
-                  <ProgressBar value={activeStudent.avgScore} color="#c63c28" height={6} />
+                  <ProgressBar value={activeStudent.avgScore} color="#013F48" height={6} />
                   <div className="mini-performance__stats">
                     <div><strong>{activeStudent.attempts}</strong><span>Tests taken</span></div>
                     <div><strong>{activeStudent.attempts ? `#${Math.max(1, 12 - Math.round(activeStudent.avgScore / 10))}` : '—'}</strong><span>Level rank</span></div>

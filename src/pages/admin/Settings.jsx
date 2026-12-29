@@ -64,9 +64,9 @@ const initialDefaults = {
 }
 
 const initialBranding = {
-  primary: '#2b1b14',
-  accent: '#c63c28',
-  canvas: '#2b1b14',
+  primary: '#0C3037',
+  accent: '#013F48',
+  canvas: '#0C3037',
   senderName: 'Sunrise Institute Assessments',
   replyTo: 'assessments@sunrisecybersec.in',
   footerNote: 'Sunrise CyberSec · Secure online assessments',
@@ -592,7 +592,7 @@ export default function Settings() {
                     </Field>
                   </div>
                   <div className="admin-account-card">
-                    <Avatar name={session?.name || adminUser.name} initials={session?.initials || adminUser.initials} color="#c63c28" size="md" src={session?.avatar} />
+                    <Avatar name={session?.name || adminUser.name} initials={session?.initials || adminUser.initials} color="#013F48" size="md" src={session?.avatar} />
                     <div>
                       <strong>{session?.name || adminUser.name}</strong>
                       <span>{session?.email || adminUser.email} · Super administrator</span>
@@ -623,7 +623,7 @@ export default function Settings() {
                     <AvatarUpload
                       name={session?.name || adminUser.name}
                       initials={session?.initials || adminUser.initials}
-                      color="#c63c28"
+                      color="#013F48"
                       size="xl"
                       src={session?.avatar}
                       onUpload={handlePhoto}
