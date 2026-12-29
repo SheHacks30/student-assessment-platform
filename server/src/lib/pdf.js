@@ -38,7 +38,7 @@ function buildPageContent(lines, { pageNumber, totalPages, reference, generatedA
 
   if (firstPage) {
     commands.push('q', '0.06 0.13 0.25 rg', `0 ${PAGE_HEIGHT - 72} ${PAGE_WIDTH} 72 re f`, 'Q')
-    commands.push('BT', '/F2 20 Tf', '1 1 1 rg', `${MARGIN} ${PAGE_HEIGHT - 38} Td`, '(Sunrise CyberSec Assessment) Tj', 'ET')
+    commands.push('BT', '/F2 20 Tf', '1 1 1 rg', `${MARGIN} ${PAGE_HEIGHT - 38} Td`, '(Sunrise Institute of Cyber Security) Tj', 'ET')
     commands.push('BT', '/F1 9 Tf', '0.78 0.86 0.72 rg', `${MARGIN} ${PAGE_HEIGHT - 55} Td`, '(Assessment report) Tj', 'ET')
     y = PAGE_HEIGHT - 100
   }

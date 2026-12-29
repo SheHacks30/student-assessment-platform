@@ -73,8 +73,8 @@ export function renderEmailLayout({
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#ffffff;border:1px solid ${LINE};border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(12,48,55,0.07);">
           <tr>
             <td style="background:${TEAL_DARK};padding:22px 28px;">
-              <div style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:0.13em;line-height:1;">SUNRISE<span style="color:${GOLD};">.</span></div>
-              <div style="margin-top:7px;color:rgba(230,244,240,0.58);font-size:9px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;">IT Education · Assessment</div>
+              <div style="color:#ffffff;font-size:20px;font-weight:800;letter-spacing:0.13em;line-height:1;">SUNRISE INSTITUTE<span style="color:${GOLD};">.</span></div>
+              <div style="margin-top:7px;color:rgba(230,244,240,0.58);font-size:9px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;">Institute of Cyber Security · Assessment</div>
             </td>
           </tr>
           <tr>
@@ -90,7 +90,7 @@ export function renderEmailLayout({
           <tr>
             <td style="padding:18px 28px;border-top:1px solid ${LINE};background:#fbfdfc;">
               <p style="margin:0;color:${MUTED};font-size:11px;line-height:1.6;">This is an automated notification from the Sunrise Assessment portal. Please do not reply to this email.</p>
-              <p style="margin:6px 0 0;color:#7b908f;font-size:10.5px;line-height:1.6;">© ${new Date().getFullYear()} Sunrise IT Education · Secure assessment workspace</p>
+              <p style="margin:6px 0 0;color:#7b908f;font-size:10.5px;line-height:1.6;">© ${new Date().getFullYear()} Sunrise Institute of Cyber Security · Secure assessment workspace</p>
             </td>
           </tr>
         </table>

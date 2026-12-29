@@ -1093,7 +1093,7 @@ function TestRunnerContent({ assignment }) {
           <div className="attempt-header__brand">
             <Logo variant="on-dark" compact subtitle={null} />
             <div>
-              <span>Sunrise CyberSec Assessment · Practical</span>
+              <span>Sunrise Assessment · Practical</span>
               <strong>{assignment.title}</strong>
             </div>
           </div>
@@ -1293,7 +1293,7 @@ function TestRunnerContent({ assignment }) {
         <div className="attempt-header__brand">
           <Logo variant="on-dark" compact subtitle={null} />
           <div>
-            <span>Sunrise CyberSec Assessment</span>
+            <span>Sunrise Assessment</span>
             <strong>{assignment.title}</strong>
           </div>
         </div>

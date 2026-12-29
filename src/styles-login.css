@@ -1795,6 +1795,36 @@
   }
 }
 
+@media (max-width: 440px) {
+  .lg-eyebrow {
+    display: flex;
+    height: auto;
+    min-height: 34px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 2px;
+    column-gap: 7px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    line-height: 1.25;
+  }
+
+  .lg-eyebrow strong {
+    white-space: nowrap;
+  }
+
+  .lg-eyebrow > span[aria-hidden] {
+    display: none;
+  }
+
+  .lg-eyebrow > span:last-child {
+    flex-basis: 100%;
+    padding-left: 15px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lg-page *,
   .lg-page *::before,

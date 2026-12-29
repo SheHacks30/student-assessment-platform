@@ -69,7 +69,7 @@ const initialBranding = {
   canvas: '#2b1b14',
   senderName: 'Sunrise Institute Assessments',
   replyTo: 'assessments@sunrisecybersec.in',
-  footerNote: 'Sunrise CyberSec · Secure online assessments',
+  footerNote: 'Sunrise Institute of Cyber Security · Secure online assessments',
   showLogo: true,
   showCertificateSeal: true,
   studentHelp: 'Contact your batch mentor or write to sunrisecybersec@gmail.com for help.',
@@ -418,7 +418,7 @@ export default function Settings() {
                           <input id="brand-sender" className="input" value={branding.senderName} onChange={(event) => setBranding({ ...branding, senderName: event.target.value })} />
                         </Field>
                       </div>
-                      <Toggle label="Show institute logo on reports" hint="Placed top-left with the Sunrise CyberSec assessment mark." checked={branding.showLogo} onChange={(value) => setBranding({ ...branding, showLogo: value })} />
+                      <Toggle label="Show institute logo on reports" hint="Placed top-left using the Sunrise Institute of Cyber Security logo." checked={branding.showLogo} onChange={(value) => setBranding({ ...branding, showLogo: value })} />
                       <Toggle label="Show certificate seal" hint="Adds a verified seal and report reference to result sheets." checked={branding.showCertificateSeal} onChange={(value) => setBranding({ ...branding, showCertificateSeal: value })} />
                     </div>
                     <div className="branding-preview">

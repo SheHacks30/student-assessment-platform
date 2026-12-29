@@ -22,7 +22,7 @@ const envSchema = z.object({
     .string()
     .regex(/^[0-9a-f]{64}$/i, 'MFA_ENCRYPTION_KEY must be 64 hexadecimal characters (32 bytes).')
     .default(DEFAULT_DEV_MFA_KEY),
-  MFA_ISSUER: z.string().min(1).default('Sunrise CyberSec Assessment'),
+  MFA_ISSUER: z.string().min(1).default('Sunrise Institute of Cyber Security Assessment'),
   UPLOAD_DIR: z.string().min(1).default('private/uploads'),
   MAX_UPLOAD_MB: z.coerce.number().positive().max(20).default(5),
   SMTP_HOST: z.string().trim().default(''),

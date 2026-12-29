@@ -2,9 +2,19 @@ import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'r
 import { useEffect } from 'react'
 import { AppProvider, useApp } from './context/AppContext'
 import { WebsiteProvider } from './context/WebsiteContext'
+import SiteLayout from './pages/site/SiteLayout'
 import SiteHome from './pages/site/SiteHome'
+import SiteProgrammes from './pages/site/SiteProgrammes'
+import SiteAbout from './pages/site/SiteAbout'
+import SiteCertifications from './pages/site/SiteCertifications'
+import SitePlacements from './pages/site/SitePlacements'
+import SiteGallery from './pages/site/SiteGallery'
+import SiteInsights from './pages/site/SiteInsights'
+import SiteEvents from './pages/site/SiteEvents'
+import SiteFaq from './pages/site/SiteFaq'
+import SiteContact from './pages/site/SiteContact'
 import SiteAdmin from './pages/site/SiteAdmin'
-import { scrollToSiteSection } from './lib/siteAssets'
+import { LEGACY_ANCHOR_ROUTES } from './data/siteContent'
 import AdminLayout from './components/layout/AdminLayout'
 import StudentLayout from './components/layout/StudentLayout'
 import { ToastHost } from './components/ui'
@@ -32,13 +42,27 @@ import Instructions from './pages/student/Instructions'
 import TestStatus from './pages/student/TestStatus'
 import TestRunner from './pages/student/TestRunner'
 
+const PUBLIC_ROUTE_TITLES = {
+  '/': 'Sunrise Institute of Cyber Security — Cyber Security Courses in Thane, Mumbai',
+  '/programmes': 'Programmes — Sunrise Institute of Cyber Security',
+  '/about': 'About — Sunrise Institute of Cyber Security',
+  '/certifications': 'Certifications & Curriculum — Sunrise Institute of Cyber Security',
+  '/placements': 'Placements & Careers — Sunrise Institute of Cyber Security',
+  '/gallery': 'Gallery — Sunrise Institute of Cyber Security',
+  '/insights': 'Insights — Sunrise Institute of Cyber Security',
+  '/events': 'Events & Workshops — Sunrise Institute of Cyber Security',
+  '/faq': 'FAQ — Sunrise Institute of Cyber Security',
+  '/contact': 'Contact — Sunrise Institute of Cyber Security',
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0 })
-    let title = 'Sunrise Institute — Cyber Security Courses in Thane, Mumbai'
-    if (pathname === '/site-admin') title = 'Website admin — Sunrise Institute'
-    else if (pathname === '/exams' || pathname === '/login') title = 'Student Assessment Portal - Sunrise Institute'
+    let title = PUBLIC_ROUTE_TITLES[pathname.replace(/\/+$/, '') || '/']
+    if (!title) title = 'Sunrise Institute of Cyber Security — Cyber Security Courses in Thane, Mumbai'
+    if (pathname === '/site-admin') title = 'Website admin — Sunrise Institute of Cyber Security'
+    else if (pathname === '/exams' || pathname === '/login') title = 'Student Assessment Portal — Sunrise Institute of Cyber Security'
     else if (pathname === '/blueprint') title = 'Project blueprint — Sunrise Assessment'
     else if (pathname.startsWith('/assessment-admin') || pathname === '/admin' || pathname === '/admin/') title = 'Admin workspace — Sunrise Assessment'
     else if (pathname.startsWith('/student')) title = 'Student portal — Sunrise Assessment'
@@ -47,23 +71,8 @@ function ScrollToTop() {
   return null
 }
 
-const LEGACY_ANCHORS = {
-  home: '',
-  about: 'about',
-  courses: 'services',
-  services: 'services',
-  curriculum: 'curriculum',
-  journey: 'journey',
-  placements: 'journey',
-  team: 'team',
-  testimonials: 'testimonials',
-  blog: 'blog',
-  events: 'events',
-  gallery: 'gallery',
-  faq: 'faq',
-  contact: 'contact',
-}
-
+/* Old single-page hash links (#services, #about, ...) land on the matching
+   dedicated route instead of an in-page anchor. */
 function LegacyHashBridge() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -71,26 +80,9 @@ function LegacyHashBridge() {
     const raw = window.location.hash
     if (!raw || raw.startsWith('#/')) return
     const key = raw.slice(1).split(/[?&]/)[0].toLowerCase()
-    if (!(key in LEGACY_ANCHORS)) return
-    const target = LEGACY_ANCHORS[key]
-    const alreadyOnHome = Boolean(document.querySelector('.srx-site'))
-    if (alreadyOnHome && target) {
-      try {
-        window.sessionStorage.removeItem('sunrise-home-anchor')
-      } catch {
-        /* storage can be unavailable in private browsing */
-      }
-      navigate('/', { replace: true })
-      window.setTimeout(() => scrollToSiteSection(`#${target}`), 80)
-      return
-    }
-    try {
-      if (target) window.sessionStorage.setItem('sunrise-home-anchor', target)
-      else window.sessionStorage.removeItem('sunrise-home-anchor')
-    } catch {
-      /* storage can be unavailable in private browsing */
-    }
-    navigate('/', { replace: true })
+    const target = LEGACY_ANCHOR_ROUTES[key]
+    if (!target) return
+    navigate(target, { replace: true })
   }, [location, navigate])
   return null
 }
@@ -118,7 +110,31 @@ function AppRoutes() {
     <>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<SiteHome />} />
+        <Route element={<SiteLayout />}>
+          <Route path="/" element={<SiteHome />} />
+          <Route path="/programmes" element={<SiteProgrammes />} />
+          <Route path="/about" element={<SiteAbout />} />
+          <Route path="/certifications" element={<SiteCertifications />} />
+          <Route path="/placements" element={<SitePlacements />} />
+          <Route path="/gallery" element={<SiteGallery />} />
+          <Route path="/insights" element={<SiteInsights />} />
+          <Route path="/events" element={<SiteEvents />} />
+          <Route path="/faq" element={<SiteFaq />} />
+          <Route path="/contact" element={<SiteContact />} />
+        </Route>
+        <Route path="/services" element={<Navigate to="/programmes" replace />} />
+        <Route path="/services/*" element={<Navigate to="/programmes" replace />} />
+        <Route path="/courses" element={<Navigate to="/programmes" replace />} />
+        <Route path="/courses/*" element={<Navigate to="/programmes" replace />} />
+        <Route path="/curriculum" element={<Navigate to="/certifications" replace />} />
+        <Route path="/curriculum/*" element={<Navigate to="/certifications" replace />} />
+        <Route path="/journey" element={<Navigate to="/placements" replace />} />
+        <Route path="/journey/*" element={<Navigate to="/placements" replace />} />
+        <Route path="/team" element={<Navigate to="/about" replace />} />
+        <Route path="/team/*" element={<Navigate to="/about" replace />} />
+        <Route path="/blog" element={<Navigate to="/insights" replace />} />
+        <Route path="/blog/*" element={<Navigate to="/insights" replace />} />
+        <Route path="/testimonials" element={<Navigate to="/placements" replace />} />
         <Route path="/site-admin" element={<SiteAdmin />} />
         <Route path="/admin" element={<Navigate to="/site-admin" replace />} />
         <Route path="/admin/*" element={<Navigate to="/site-admin" replace />} />

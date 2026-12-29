@@ -238,7 +238,7 @@ export default function Login() {
     <div className="lg-page">
       <header className="lg-header">
         <div className="lg-header__inner">
-          <Link to="/" className="lg-brand" aria-label="Sunrise Institute website">
+          <Link to="/" className="lg-brand" aria-label="Sunrise Institute of Cyber Security website">
             <Logo full />
           </Link>
 
@@ -358,7 +358,7 @@ export default function Login() {
           <section className="lg-intro" aria-labelledby="lg-title">
             <span className="lg-eyebrow">
               <i aria-hidden="true" />
-              <strong>Sunrise Institute</strong>
+              <strong>Sunrise Institute of Cyber Security</strong>
               <span aria-hidden="true">·</span>
               <span>Assessment workspace</span>
             </span>

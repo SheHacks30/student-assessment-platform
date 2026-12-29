@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Sunrise CyberSec assessment API",
+  "description": "Sunrise Institute of Cyber Security assessment API",
   "engines": {
     "node": ">=20"
   },

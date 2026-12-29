@@ -1,6 +1,6 @@
-# Sunrise CyberSec Assessment API
+# Sunrise Institute of Cyber Security Assessment API
 
-Express + MongoDB API for the Sunrise CyberSec assessment platform. The build includes the foundation, authentication /
+Express + MongoDB API for the Sunrise Institute of Cyber Security assessment platform. The build includes the foundation, authentication /
 session / RBAC layer, academic structure, question bank, versioned tests, assignments/scheduling and the
 server-authoritative attempt and integrity engine.
 

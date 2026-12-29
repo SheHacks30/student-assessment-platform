@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Sunrise CyberSec — design system
+   Sunrise Institute of Cyber Security — design system
    Deep teal and gold identity with a calm, secure workspace structure.
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  /* Sunrise CyberSec palette */
+  /* Sunrise Institute of Cyber Security palette */
   --sun-bg: #251511;
   --sun-bg-alt: #2b1914;
   --sun-surface: #34201a;

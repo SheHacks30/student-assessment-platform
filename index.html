@@ -9,26 +9,26 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <meta
       name="description"
-      content="Sunrise Institute is an EC-Council and OffSec-aligned cyber security training institute in Thane, Mumbai. Explore CEH v13, penetration testing, network VAPT, AI security, cyber forensics and the Student Assessment Portal."
+      content="Sunrise Institute of Cyber Security is an EC-Council and OffSec-aligned cyber security training institute in Thane, Mumbai. Explore CEH v13, penetration testing, network VAPT, AI security, cyber forensics and the Student Assessment Portal."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sunrise Institute" />
-    <meta property="og:title" content="Sunrise Institute — Cyber Security Courses in Thane, Mumbai" />
+    <meta property="og:site_name" content="Sunrise Institute of Cyber Security" />
+    <meta property="og:title" content="Sunrise Institute of Cyber Security — Courses in Thane, Mumbai" />
     <meta
       property="og:description"
-      content="Hands-on cyber security training since 2016. Explore programmes, curriculum, mentors, placements and the Student Assessment Portal."
+      content="Hands-on cyber security training since 2016. Explore programmes, certifications, mentors, placements and the Student Assessment Portal."
     />
     <meta property="og:image" content="brand/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sunrise Institute — Cyber Security Courses in Thane" />
+    <meta name="twitter:title" content="Sunrise Institute of Cyber Security — Courses in Thane" />
     <meta
       name="twitter:description"
-      content="Hands-on cyber security training, career support and a secure Student Assessment Portal from Sunrise Institute."
+      content="Hands-on cyber security training, career support and a secure Student Assessment Portal from Sunrise Institute of Cyber Security."
     />
     <meta name="twitter:image" content="brand/og-image.png" />
-    <title>Sunrise Institute — Cyber Security Courses in Thane, Mumbai</title>
+    <title>Sunrise Institute of Cyber Security — Cyber Security Courses in Thane, Mumbai</title>
     <script>
       // Friendly path entry points. The hash router owns every screen after this.
       (function () {
@@ -49,25 +49,50 @@
           window.location.replace(path.replace(/\/(exams|login|assessment).*$/i, '/') + '#/exams' + window.location.search);
           return;
         }
+        // Pretty public page paths also resolve to their dedicated routed page.
+        var publicRoutes = {
+          '/about': '/about',
+          '/team': '/about',
+          '/programmes': '/programmes',
+          '/services': '/programmes',
+          '/courses': '/programmes',
+          '/certifications': '/certifications',
+          '/curriculum': '/certifications',
+          '/placements': '/placements',
+          '/journey': '/placements',
+          '/gallery': '/gallery',
+          '/insights': '/insights',
+          '/blog': '/insights',
+          '/events': '/events',
+          '/faq': '/faq',
+          '/contact': '/contact'
+        };
+        var cleanPath = path.toLowerCase();
+        if (publicRoutes[cleanPath]) {
+          window.__srxPathRedirect = true;
+          window.location.replace('/' + '#/' + publicRoutes[cleanPath].slice(1) + window.location.search);
+          return;
+        }
         if (window.location.hash) return;
       })();
-      // Keep old sunrisecybersec.in anchors (#home, #about, #gallery, ...) working.
+      // Keep old sunrisecybersec.in anchors (#home, #about, #gallery, ...) working
+      // by forwarding them to their dedicated pages in the multipage website.
       (function () {
         if (window.__srxPathRedirect) return;
         var hash = window.location.hash;
         if (!hash || hash.indexOf('#/') === 0) return;
         var key = hash.slice(1).split(/[?&]/)[0].toLowerCase();
-        var anchors = {
-          home: '', about: 'about', courses: 'services', services: 'services',
-          curriculum: 'curriculum', journey: 'journey', placements: 'journey',
-          team: 'team', testimonials: 'testimonials', blog: 'blog', events: 'events',
-          gallery: 'gallery', faq: 'faq', contact: 'contact'
+        var routes = {
+          home: '#/', about: '#/about', team: '#/about', mentors: '#/about',
+          courses: '#/programmes', services: '#/programmes', programmes: '#/programmes',
+          curriculum: '#/certifications', certifications: '#/certifications',
+          journey: '#/placements', placements: '#/placements',
+          testimonials: '#/placements',
+          blog: '#/insights', insights: '#/insights', events: '#/events',
+          gallery: '#/gallery', faq: '#/faq', contact: '#/contact'
         };
-        if (!(key in anchors)) return;
-        try {
-          if (anchors[key]) window.sessionStorage.setItem('sunrise-home-anchor', anchors[key]);
-        } catch (error) { /* private browsing */ }
-        window.location.replace(window.location.pathname + window.location.search + '#/');
+        if (!(key in routes)) return;
+        window.location.replace(window.location.pathname + window.location.search + routes[key]);
       })();
     </script>
   </head>

@@ -16,7 +16,7 @@ async function start() {
   }
 
   server = app.listen(env.PORT, () => {
-    logger.info({ port: env.PORT, environment: env.NODE_ENV }, 'Sunrise CyberSec API listening')
+    logger.info({ port: env.PORT, environment: env.NODE_ENV }, 'Sunrise Institute of Cyber Security API listening')
   })
 
   sweepTimer = setInterval(async () => {

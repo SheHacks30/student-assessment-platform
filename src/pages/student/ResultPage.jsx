@@ -238,11 +238,7 @@ export default function ResultPage() {
       ) : (
         <>
       <div className="result-print-brand">
-        <img src={`${import.meta.env.BASE_URL}brand/sunrise-mark.png`} alt="Sunrise Cyber Security" />
-        <div>
-          <strong>sunrise<span>.</span></strong>
-          <small>CYBER SECURITY</small>
-        </div>
+        <img src={`${import.meta.env.BASE_URL}brand/sunrise-logo.png`} alt="Sunrise Institute of Cyber Security" />
         <span>Assessment result · {result.testId}</span>
       </div>
       <div className="student-result-topline">

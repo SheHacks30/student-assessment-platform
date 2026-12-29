@@ -40,7 +40,7 @@ export function toSpreadsheetXml({ title = 'Report', headers = [], rows = [] }) 
  xmlns:html="http://www.w3.org/TR/REC-html40">
  <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
   <Title>${escapeXml(title)}</Title>
-  <Author>Sunrise CyberSec Assessment Platform</Author>
+  <Author>Sunrise Institute of Cyber Security Assessment Platform</Author>
  </DocumentProperties>
  <Styles>
   <Style ss:ID="header">

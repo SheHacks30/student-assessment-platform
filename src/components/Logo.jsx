@@ -1,25 +1,28 @@
 /**
- * The single source of truth for the Sunrise CyberSec identity.
+ * The single source of truth for the Sunrise Institute of Cyber Security identity.
  *
- * variant="on-dark"  full-colour mark + light wordmark (navy surfaces)
- * variant="on-light" full-colour mark + dark wordmark (light surfaces)
+ * variant="on-dark"  full-colour mark + wordmark
+ * variant="on-light" full-colour mark + wordmark
  * variant="mark"     mark only (favicon, collapsed nav, compact footers)
  *
- * The official logo artwork is used as a transparent PNG mark and the
- * "SUNRISE / CYBER SECURITY" wordmark stays live text for crisp scaling.
+ * The supplied logo artwork is used as transparent PNGs. `full` renders the
+ * complete official lockup and the remaining modes pair the new mark with the
+ * live wordmark for compact surfaces.
  */
+const BRAND_NAME = 'Sunrise Institute of Cyber Security'
+
 export default function Logo({
   variant = 'on-dark',
   compact = false,
-  subtitle = 'CYBER SECURITY',
+  subtitle = 'INSTITUTE OF CYBER SECURITY',
   className = '',
   markSize,
   full = false,
 }) {
   if (full) {
     return (
-      <span className={`brand-logo brand-logo--full ${className}`.trim()} role="img" aria-label="Sunrise IT Education">
-        <img className="brand-full-logo" src={`${import.meta.env.BASE_URL}brand/sunrise-it-education.png`} alt="" draggable="false" />
+      <span className={`brand-logo brand-logo--full ${className}`.trim()} role="img" aria-label={BRAND_NAME}>
+        <img className="brand-full-logo" src={`${import.meta.env.BASE_URL}brand/sunrise-logo.png`} alt="" draggable="false" />
       </span>
     )
   }
@@ -32,7 +35,7 @@ export default function Logo({
     <span
       className={`brand-logo brand-logo--${resolved} ${markOnly ? 'brand-logo--mark' : ''} ${className}`.trim()}
       role="img"
-      aria-label={markOnly ? 'Sunrise Cyber Security' : `Sunrise Cyber Security ${subtitle ? subtitle.toLowerCase() : ''}`.trim()}
+      aria-label={BRAND_NAME}
     >
       <img
         className="brand-mark"

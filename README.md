@@ -1,8 +1,8 @@
-# Sunrise CyberSec — interactive student assessment platform
+# Sunrise Institute of Cyber Security — student assessment platform
 
-A high-fidelity React prototype and working API for Sunrise Institute's cyber security assessment portal. The interface
-uses Sunrise CyberSec's dark navy, orange, gold and cyan identity across a redesigned landing page, admin workspace and
-student portal.
+A high-fidelity React prototype and working API for the Sunrise Institute of Cyber Security public website and
+assessment portal. The interface uses the institute's beige/cream, coral, orange and gold identity across the multipage
+website, admin workspace and student portal, with the new Sunrise logo applied throughout.
 
 The delivery is an **interactive front-end prototype** plus a **production-bound API**. The prototype uses demo data
 and simulated assessment behaviour. The API includes a working Express/MongoDB service, health checks, structured
@@ -63,16 +63,25 @@ npm run build
 
 ### Public website and website admin
 
-The app now opens on the redesigned Sunrise Institute public website (`/`) instead of redirecting straight to the login page.
+The app opens on the multipage Sunrise Institute of Cyber Security public website (`/`) instead of redirecting straight to the login page.
 
 | URL | Screen |
 | --- | --- |
-| `/` | Public website — light ivory / mint / teal theme with hero, programmes, curriculum, mentors, gallery, FAQs, contact form and a **Student Portal** button |
+| `/` | Home — hero, why Sunrise, featured programmes, placements preview, home gallery preview, portal band |
+| `/programmes` | Programmes — filterable course cards, programme detail modal and enquiry link |
+| `/about` | About the institute, mission, mentors and campus |
+| `/certifications` | Certifications & Curriculum — track tabs, modules, toolkit and certification bodies |
+| `/placements` | Placements & Careers — career journey, salary bands, hiring partners, roles and testimonials |
+| `/gallery` | Full classroom / lab / event gallery with lightbox |
+| `/insights` | Cyber security insights and journal posts |
+| `/events` | Upcoming workshops and events with registration links |
+| `/faq` | Frequently asked questions |
+| `/contact` | Enquiry form with course/event prefill, contact details and map |
 | `/admin` | Website CMS (`/#/site-admin`) with **Hero page update**, **Service change** and **Gallery section update** |
 | `/login` or `/#/login` | Student Assessment Portal sign-in, themed to match the public website |
-| `/#/admin` | Assessment admin workspace (after signing in as an administrator) |
+| `/#/assessment-admin` | Assessment admin workspace (after signing in as an administrator) |
 
-Legacy links from the old single-page site (for example `/#home`, `/#about`, `/#courses` or `/#gallery`) still work: they open the new home page and scroll to the matching section. Website CMS edits are stored in the browser's local storage and appear on the public home page immediately after saving. Use **Export content JSON** / **Import content JSON** in the admin overview to move content between browsers, or **Reset to default content** to restore the original copy. The paths `/admin`, `/login` and `/assessment` have static redirect entries (`public/admin`, `public/login`, `public/assessment`, `404.html`) plus `vercel.json` and `netlify.toml` rules so they work on common hosts.
+Legacy links from the old single-page site (for example `/#home`, `/#about`, `/#courses`, `/#services`, `/#curriculum`, `/#journey`, `/#gallery`) still work and redirect to the matching page, and pretty paths such as `/about`, `/services`, `/faq`, `/blog` and `/contact` resolve to their routes. Website CMS edits are stored in the browser's local storage and appear across the public website immediately after saving. Use **Export content JSON** / **Import content JSON** in the admin overview to move content between browsers, or **Reset to default content** to restore the original copy. The paths `/admin`, `/login` and `/assessment` have static redirect entries (`public/admin`, `public/login`, `public/assessment`, `404.html`) plus `vercel.json` and `netlify.toml` rules so they work on common hosts. Public logo assets live in `public/brand/sunrise-logo.png` (full lockup), `public/brand/sunrise-mark.png` (mark only) and the generated favicon / social image files.
 
 ## Demo accounts
 

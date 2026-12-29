@@ -134,7 +134,7 @@ export default function AdminLayout() {
 
       <aside className={`adm-sidebar ${mobileOpen ? 'is-open' : ''}`}>
         <div className="adm-sidebar__brand">
-          <NavLink to="/assessment-admin" aria-label="Sunrise IT Education admin dashboard">
+          <NavLink to="/assessment-admin" aria-label="Sunrise Institute of Cyber Security admin dashboard">
             <Logo variant={collapsed ? 'mark' : 'on-dark'} full={!collapsed} />
           </NavLink>
           <button type="button" className="adm-sidebar__close" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
@@ -146,7 +146,7 @@ export default function AdminLayout() {
           type="button"
           className="adm-workspace"
           onClick={() => toast('Workspace switching', 'info', 'Single-workspace demo for Sunrise Institute.')}
-          title="Sunrise Institute workspace"
+          title="Sunrise Institute of Cyber Security workspace"
         >
           <span className="adm-workspace__mark">SI</span>
           <span className="adm-workspace__copy">

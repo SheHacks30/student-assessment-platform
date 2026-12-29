@@ -95,7 +95,7 @@ export default function StudentLayout() {
     <div className="stu">
       <header className="stu-header">
         <div className="stu-header__inner">
-          <NavLink to="/student" className="stu-brand" aria-label="Sunrise IT Education student home">
+          <NavLink to="/student" className="stu-brand" aria-label="Sunrise Institute of Cyber Security student home">
             <Logo full />
           </NavLink>
 

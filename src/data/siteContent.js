@@ -8,9 +8,9 @@ export const defaultSiteContent = {
     description:
       'Hands-on training. Real-world tools. Placement support. We prepare you for a successful career in cyber security.',
     primaryLabel: 'Explore Programmes',
-    primaryHref: '#services',
+    primaryHref: '/programmes',
     secondaryLabel: 'Open Student Portal',
-    secondaryHref: '#/exams',
+    secondaryHref: '/exams',
     stats: [
       { value: '2016', label: 'Training since' },
       { value: '500+', label: 'Students trained' },
@@ -29,7 +29,7 @@ export const defaultSiteContent = {
     portalText:
       'Open the Sunrise Assessment Portal to take tests, track faculty approvals and manage your account from any device.',
     portalLabel: 'Open Assessment Portal',
-    portalHref: '#/exams',
+    portalHref: '/exams',
   },
   services: [
     {
@@ -193,7 +193,7 @@ export const defaultSiteContent = {
    -------------------------------------------------------------------------- */
 
 export const siteInfo = {
-  name: 'Sunrise Institute',
+  name: 'Sunrise Institute of Cyber Security',
   shortName: 'Sunrise',
   tagline: 'Cyber Security & Ethical Hacking Training · Thane, Mumbai',
   phone: '+91 77009 65216',
@@ -212,7 +212,7 @@ export const siteAbout = {
   title: 'Real labs. Real tools.',
   titleAccent: 'Real careers.',
   paragraphs: [
-    'Sunrise is an EC-Council & OffSec-aligned cyber security institute in Thane, training students since 2016 under practising security professionals.',
+    'Sunrise is an EC-Council & OffSec-aligned institute in Thane, training students since 2016 under practising security professionals.',
     'Every course is hands-on — you work with the tools and attacks used in the industry today, not slides and theory alone.',
   ],
   badges: ['ISO 9001 certified', 'OSCP · OffSec partner', 'CEH · EC-Council partner'],
@@ -236,7 +236,7 @@ export const siteOffer = {
   text: 'Enroll before the batch fills and save on your admission with code',
   code: 'SUNRISE500',
   ctaLabel: 'Claim my seat',
-  ctaHref: '#contact',
+  ctaHref: '/contact',
 }
 
 export const curriculum = [
@@ -581,13 +581,36 @@ export const faqs = [
 export const serviceCategories = ['All', 'Career programme', 'Certification', 'Offensive security', 'Defensive & VAPT', 'New-age security']
 
 export const navLinks = [
-  { label: 'Programmes', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Certifications', href: '#curriculum' },
-  { label: 'Placements', href: '#journey' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Programmes', href: '/programmes' },
+  { label: 'About', href: '/about' },
+  { label: 'Certifications', href: '/certifications' },
+  { label: 'Placements', href: '/placements' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Contact', href: '/contact' },
 ]
+
+/* Old single-page anchors (#services, #about, ...) now forward to dedicated
+   routes. Shared by the router bridge, index.html and CMS link migration. */
+export const LEGACY_ANCHOR_ROUTES = {
+  home: '/',
+  about: '/about',
+  team: '/about',
+  mentors: '/about',
+  courses: '/programmes',
+  services: '/programmes',
+  programmes: '/programmes',
+  curriculum: '/certifications',
+  certifications: '/certifications',
+  journey: '/placements',
+  placements: '/placements',
+  testimonials: '/placements',
+  blog: '/insights',
+  insights: '/insights',
+  events: '/events',
+  gallery: '/gallery',
+  faq: '/faq',
+  contact: '/contact',
+}
 
 export function cloneSiteContent(content = defaultSiteContent) {
   return JSON.parse(JSON.stringify(content))
@@ -618,8 +641,33 @@ export function normalizeSiteContent(raw) {
     hero.secondaryLabel = base.hero.secondaryLabel
     hero.secondaryHref = base.hero.secondaryHref
   }
-  if (hero.secondaryHref === '#/login') hero.secondaryHref = '#/exams'
-  if (hero.portalHref === '#/login') hero.portalHref = '#/exams'
+  // Pages now have their own routes; migrate any hero/offer links saved with
+  // the old single-page anchors so returning CMS editors keep working links.
+  const legacyHrefMap = {
+    ...Object.fromEntries(Object.entries(LEGACY_ANCHOR_ROUTES).map(([key, route]) => [`#${key}`, route])),
+    '#/services': '/programmes',
+    '#/courses': '/programmes',
+    '#/about': '/about',
+    '#/curriculum': '/certifications',
+    '#/journey': '/placements',
+    '#/gallery': '/gallery',
+    '#/contact': '/contact',
+    '/services': '/programmes',
+    '/courses': '/programmes',
+    '/curriculum': '/certifications',
+    '/journey': '/placements',
+    '/blog': '/insights',
+    '/team': '/about',
+  }
+  const normalizeHref = (href) => {
+    if (typeof href !== 'string') return href
+    if (legacyHrefMap[href]) return legacyHrefMap[href]
+    if (href === '#/login' || href === '/login') return '/exams'
+    return href
+  }
+  hero.primaryHref = normalizeHref(hero.primaryHref)
+  hero.secondaryHref = normalizeHref(hero.secondaryHref)
+  hero.portalHref = normalizeHref(hero.portalHref)
   if (!Array.isArray(hero.stats) || !hero.stats.length) hero.stats = base.hero.stats
   if (!Array.isArray(hero.trust) || !hero.trust.length) hero.trust = base.hero.trust
   if (!Array.isArray(hero.visualChips) || !hero.visualChips.length) hero.visualChips = base.hero.visualChips

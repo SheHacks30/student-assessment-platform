@@ -70,7 +70,7 @@ app.use(
 app.get('/', (req, res) => {
   res.status(200).json({
     data: {
-      service: 'Sunrise CyberSec Assessment API',
+      service: 'Sunrise Institute of Cyber Security Assessment API',
       environment: env.NODE_ENV,
       health: '/api/v1/health',
       readiness: '/api/v1/ready',

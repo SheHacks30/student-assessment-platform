@@ -453,7 +453,7 @@ export default function SiteAdmin() {
       return
     }
     const ok = updateServices(cleaned)
-    showNotice(ok ? 'Services updated — the home page now shows your changes.' : 'Could not save. Browser storage is full.', ok ? 'success' : 'error')
+    showNotice(ok ? 'Services updated — the website now shows your changes.' : 'Could not save. Browser storage is full.', ok ? 'success' : 'error')
   }
 
   /* ------------------------------------------------------------- Gallery */
@@ -519,7 +519,7 @@ export default function SiteAdmin() {
       return
     }
     const ok = updateGallery(cleaned)
-    showNotice(ok ? 'Gallery updated — the home page now shows your changes.' : 'Could not save. Browser storage is full.', ok ? 'success' : 'error')
+    showNotice(ok ? 'Gallery updated — the website now shows your changes.' : 'Could not save. Browser storage is full.', ok ? 'success' : 'error')
   }
 
   /* ------------------------------------------------- Backup and restore */
@@ -590,10 +590,10 @@ export default function SiteAdmin() {
           >
             {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
-          <Link to="/" className="srx-admin__brand" aria-label="Sunrise Institute website">
-            <img src={resolveSiteAsset('brand/sunrise-it-education.png')} alt="Sunrise IT Education" />
+          <Link to="/" className="srx-admin__brand" aria-label="Sunrise Institute of Cyber Security website">
+            <img src={resolveSiteAsset('brand/sunrise-logo.png')} alt="Sunrise Institute of Cyber Security" />
             <span>
-              <small>Sunrise Institute</small>
+              <small>Sunrise Institute of Cyber Security</small>
               <strong>Website admin</strong>
             </span>
           </Link>
@@ -622,7 +622,7 @@ export default function SiteAdmin() {
           <div className="srx-admin__side-head">
             <span className="srx-admin-kicker">Content manager</span>
             <strong>Edit your website</strong>
-            <p>Changes go live on the home page as soon as you save a section.</p>
+            <p>Changes go live across the website as soon as you save a section.</p>
           </div>
 
           <nav className="srx-admin__nav" aria-label="Website admin sections">
@@ -672,7 +672,7 @@ export default function SiteAdmin() {
               <AdminPageHead
                 kicker="Website CMS"
                 title="Website overview"
-                copy="Update the hero, programmes and gallery without touching code. Every saved change appears on the public home page."
+                copy="Update the hero, programmes and gallery without touching code. Every saved change appears across the public website."
               >
                 <button type="button" className="srx-admin-btn srx-admin-btn--outline" onClick={exportContent}>
                   <Download size={15} /> Export content
@@ -706,7 +706,7 @@ export default function SiteAdmin() {
                   <div>
                     <small>Gallery section</small>
                     <strong>{content.gallery.length} images</strong>
-                    <span>Shown on the public home page</span>
+                    <span>Shown on the Gallery page &amp; home preview</span>
                   </div>
                   <button type="button" className="srx-admin-metric__edit" onClick={() => goToTab('gallery')}><PencilLine size={13} /> Edit</button>
                 </article>
@@ -780,7 +780,7 @@ export default function SiteAdmin() {
                     </li>
                     <li>
                       <span>2</span>
-                      <div><strong>Edit and press Save</strong><p>The home page reads the latest content instantly — open the live website to check it.</p></div>
+                      <div><strong>Edit and press Save</strong><p>The website reads the latest content instantly — open the live site to check it.</p></div>
                     </li>
                     <li>
                       <span>3</span>
@@ -873,7 +873,7 @@ export default function SiteAdmin() {
                   <section className="srx-admin-card">
                     <div className="srx-admin-card__head">
                       <span className="srx-admin-card__icon srx-admin-card__icon--gold"><ArrowUpRight size={17} /></span>
-                      <div><h3>Call-to-action buttons</h3><p>Use <code>#services</code> style links for sections on this page, or <code>#/exams</code> for the assessment portal.</p></div>
+                      <div><h3>Call-to-action buttons</h3><p>Use page routes such as <code>/programmes</code>, <code>/certifications</code> or <code>/contact</code>, or <code>/exams</code> for the assessment portal. Old links like <code>#services</code> still redirect.</p></div>
                     </div>
                     <div className="srx-admin-form-grid">
                       <label className="srx-admin-field">
@@ -882,7 +882,7 @@ export default function SiteAdmin() {
                       </label>
                       <label className="srx-admin-field">
                         <span>Primary button link</span>
-                        <input value={heroDraft.primaryHref} onChange={(event) => updateHeroDraft('primaryHref', event.target.value)} placeholder="#services" />
+                        <input value={heroDraft.primaryHref} onChange={(event) => updateHeroDraft('primaryHref', event.target.value)} placeholder="/programmes" />
                       </label>
                       <label className="srx-admin-field">
                         <span>Secondary button label</span>
@@ -890,7 +890,7 @@ export default function SiteAdmin() {
                       </label>
                       <label className="srx-admin-field">
                         <span>Secondary button link</span>
-                        <input value={heroDraft.secondaryHref} onChange={(event) => updateHeroDraft('secondaryHref', event.target.value)} placeholder="#/exams" />
+                        <input value={heroDraft.secondaryHref} onChange={(event) => updateHeroDraft('secondaryHref', event.target.value)} placeholder="/exams" />
                       </label>
                     </div>
                   </section>
@@ -990,7 +990,7 @@ export default function SiteAdmin() {
                         <input value={heroDraft.portalLabel} onChange={(event) => updateHeroDraft('portalLabel', event.target.value)} />
                       </label>
                       <label className="srx-admin-field">
-                        <span>Portal button link <small>Keep <code>#/exams</code> for the assessment page</small></span>
+                        <span>Portal button link <small>Use <code>/exams</code> (or <code>#/exams</code>) for the assessment page</small></span>
                         <input value={heroDraft.portalHref} onChange={(event) => updateHeroDraft('portalHref', event.target.value)} />
                       </label>
                     </div>
@@ -1188,7 +1188,7 @@ export default function SiteAdmin() {
               <AdminPageHead
                 kicker="Gallery section update"
                 title="Curate the Life at Sunrise gallery"
-                copy="Add new classroom, lab or event photos, replace images, write captions and reorder the grid on the home page."
+                copy="Add new classroom, lab or event photos, replace images, write captions and reorder the grid on the Gallery page and home preview."
               >
                 <Link to="/" className="srx-admin-btn srx-admin-btn--ghost"><ExternalLink size={15} /> Preview website</Link>
                 <button type="button" className="srx-admin-btn srx-admin-btn--primary" onClick={saveGallery}>

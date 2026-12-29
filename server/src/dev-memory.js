@@ -24,7 +24,7 @@ async function start() {
   const server = app.listen(env.PORT, () => {
     logger.info(
       { port: env.PORT, database: 'in-memory', demoMode: env.demoMode },
-      'Sunrise CyberSec API (memory database) listening',
+      'Sunrise Institute of Cyber Security API (memory database) listening',
     )
   })
 

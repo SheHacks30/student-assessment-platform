@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sunrise CyberSec — internal workspace theme
+   Sunrise Institute of Cyber Security — internal workspace theme
    Loaded after every legacy layer. Re-skins the admin, student, attempt and
    result screens in the Sunrise dark palette without touching behaviour.
    ========================================================================== */
@@ -3023,8 +3023,9 @@ input[type='radio'] {
 }
 
 .report-sheet__logo {
-  width: 38px;
-  height: 38px;
+  width: auto;
+  height: 40px;
+  max-width: 100%;
   flex: 0 0 auto;
   object-fit: contain;
 }
@@ -3173,8 +3174,8 @@ input[type='radio'] {
   }
 
   .report-sheet__logo {
-    width: 38px !important;
-    height: 38px !important;
+    width: auto !important;
+    height: 36px !important;
   }
 
   .report-sheet__brand strong,
@@ -3266,8 +3267,9 @@ input[type='radio'] {
   }
 
   .result-print-brand img {
-    width: 38px;
+    width: auto;
     height: 38px;
+    max-width: 55%;
     object-fit: contain;
   }
 

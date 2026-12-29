@@ -203,7 +203,7 @@ export default function Blueprint({ standalone = false }) {
   }
 
   const downloadSources = () => {
-    const header = `# Online Student Assessment Platform — implementation flows\n\nGenerated from the Sunrise CyberSec interactive prototype.\n`
+    const header = `# Online Student Assessment Platform — implementation flows\n\nGenerated from the Sunrise Institute of Cyber Security interactive prototype.\n`
     const body = diagrams
       .map(
         (diagram) =>
@@ -289,7 +289,7 @@ export default function Blueprint({ standalone = false }) {
     <div className={`blueprint-page ${standalone ? 'blueprint-page--standalone' : ''}`}>
       {standalone && (
         <header className="blueprint-topbar">
-          <Link to="/exams" className="blueprint-brand" aria-label="Sunrise IT Education sign in">
+          <Link to="/exams" className="blueprint-brand" aria-label="Sunrise Institute of Cyber Security sign in">
             <Logo full />
           </Link>
           <div className="blueprint-topbar__actions">
@@ -317,7 +317,7 @@ export default function Blueprint({ standalone = false }) {
 
         <section className="blueprint-hero">
           <div className="blueprint-hero__copy">
-            <span className="eyebrow eyebrow--light">Prototype documentation · Sunrise CyberSec</span>
+            <span className="eyebrow eyebrow--light">Prototype documentation · Sunrise Institute of Cyber Security</span>
             <h1>
               The platform,
               <span> mapped end to end.</span>
@@ -549,7 +549,7 @@ export default function Blueprint({ standalone = false }) {
       {standalone && (
         <footer className="blueprint-footer">
           <Logo variant="mark" />
-          <span>Sunrise CyberSec · Interactive prototype · Demo data only</span>
+          <span>Sunrise Institute of Cyber Security · Interactive prototype · Demo data only</span>
           <span>© 2026 Sunrise Institute of Cyber Security</span>
         </footer>
       )}

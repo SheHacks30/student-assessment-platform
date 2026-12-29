@@ -10,7 +10,7 @@ export const apiRouter = Router()
 apiRouter.get('/', (req, res) => {
   res.status(200).json({
     data: {
-      name: 'Sunrise CyberSec Assessment API',
+      name: 'Sunrise Institute of Cyber Security Assessment API',
       version: 'v1',
       documentation: 'See server/README.md',
     },

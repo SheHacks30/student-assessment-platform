@@ -145,7 +145,7 @@ SESSION_IDLE_MINUTES=60
 PASSWORD_RESET_TTL_MINUTES=30
 MFA_CHALLENGE_TTL_MINUTES=10
 MFA_ENCRYPTION_KEY=<64 hex characters>
-MFA_ISSUER=Sunrise CyberSec Assessment
+MFA_ISSUER=Sunrise Institute of Cyber Security Assessment
 ```
 
 Production requirements:

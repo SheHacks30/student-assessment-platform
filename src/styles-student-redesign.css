@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sunrise CyberSec - student portal redesign
+   Sunrise Institute of Cyber Security - student portal redesign
    Loaded last. New .stu / .sdash / .stu-page classes are independent of the
    legacy student styles; the leaderboard and attempt screens are refreshed
    through scoped overrides so their behaviour stays untouched.

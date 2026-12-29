@@ -15,8 +15,8 @@ export default function NotFound() {
 
   return (
     <div className="notfound-page">
-      <Link to={home} className="notfound-brand" aria-label="Sunrise CyberSec home">
-        <Logo variant="on-dark" subtitle="CYBER SECURITY" />
+      <Link to={home} className="notfound-brand" aria-label="Sunrise Institute of Cyber Security home">
+        <Logo variant="on-dark" />
       </Link>
       <div className="notfound-page__code">
         4<span>0</span>4
