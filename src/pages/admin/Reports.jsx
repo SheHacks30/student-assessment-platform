@@ -64,7 +64,7 @@ function ChartTip({ active, payload, label }) {
       <span>{label}</span>
       {payload.map((entry) => (
         <div key={entry.name}>
-          <i style={{ background: entry.color || '#c63c28' }} />
+          <i style={{ background: entry.color || '#013F48' }} />
           <strong>{entry.value}{['Students', 'Completed', 'Flagged', 'Expired'].includes(entry.name) ? '' : '%'}</strong>
           <small>{entry.name}</small>
         </div>
@@ -147,9 +147,9 @@ export default function Reports() {
     return {
       submittedPercent: filteredResults.length ? Math.round((submitted / filteredResults.length) * 100) : 0,
       data: [
-        { name: 'Completed', value: completed, color: '#c63c28' },
-        { name: 'Flagged', value: flagged, color: '#9a887b' },
-        { name: 'Expired', value: expired, color: '#eadfcc' },
+        { name: 'Completed', value: completed, color: '#013F48' },
+        { name: 'Flagged', value: flagged, color: '#7B908F' },
+        { name: 'Expired', value: expired, color: '#E2EAE7' },
       ],
     }
   }, [filteredResults])
@@ -567,19 +567,19 @@ export default function Reports() {
               <BarChart data={distribution} margin={{ top: 12, right: 8, left: -24, bottom: 0 }} barCategoryGap="26%">
                 <defs>
                   <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#c63c28" />
-                    <stop offset="100%" stopColor="#d9952b" />
+                    <stop offset="0%" stopColor="#013F48" />
+                    <stop offset="100%" stopColor="#C9A227" />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#eadfcc" vertical={false} strokeDasharray="3 5" />
-                <XAxis dataKey="range" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} dy={6} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} />
-                <Tooltip content={<ChartTip />} cursor={{ fill: 'rgba(198, 60, 40, 0.07)' }} />
+                <CartesianGrid stroke="#E2EAE7" vertical={false} strokeDasharray="3 5" />
+                <XAxis dataKey="range" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} dy={6} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} />
+                <Tooltip content={<ChartTip />} cursor={{ fill: 'rgba(1, 63, 72, 0.06)' }} />
                 <Bar dataKey="students" name="Students" fill="url(#barFill)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
             <div className="chart-footnote">
-              <span><i style={{ background: '#c63c28' }} /> {aboveSixty} of {filteredResults.length} attempts scored above 60%</span>
+              <span><i style={{ background: '#013F48' }} /> {aboveSixty} of {filteredResults.length} attempts scored above 60%</span>
               <span><strong>{filteredResults.length}</strong> total attempts</span>
             </div>
           </div>
@@ -620,7 +620,7 @@ export default function Reports() {
             {topics.map((topic) => (
               <div className="topic-row" key={topic.topic}>
                 <div className="topic-row__head"><span>{topic.topic}</span><strong>{topic.accuracy}%</strong></div>
-                <ProgressBar value={topic.accuracy} color={topic.accuracy > 80 ? '#c63c28' : topic.accuracy > 65 ? '#9a887b' : '#d9952b'} height={5} />
+                <ProgressBar value={topic.accuracy} color={topic.accuracy > 80 ? '#013F48' : topic.accuracy > 65 ? '#7B908F' : '#C9A227'} height={5} />
               </div>
             ))}
           </div>
@@ -634,17 +634,17 @@ export default function Reports() {
           <div className="card__body report-chart">
             <ResponsiveContainer width="100%" height={214}>
               <LineChart data={trend} margin={{ top: 12, right: 8, left: -24, bottom: 0 }}>
-                <CartesianGrid stroke="#eadfcc" vertical={false} strokeDasharray="3 5" />
-                <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} dy={6} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} domain={[50, 100]} tickFormatter={(value) => `${value}%`} />
+                <CartesianGrid stroke="#E2EAE7" vertical={false} strokeDasharray="3 5" />
+                <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} dy={6} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} domain={[50, 100]} tickFormatter={(value) => `${value}%`} />
                 <Tooltip content={<ChartTip />} />
-                <Line type="monotone" dataKey="average" name="Average" stroke="#c63c28" strokeWidth={2.2} dot={{ r: 3 }} activeDot={{ r: 4 }} />
-                <Line type="monotone" dataKey="passRate" name="Pass rate" stroke="#9a887b" strokeWidth={1.8} strokeDasharray="4 4" dot={false} />
+                <Line type="monotone" dataKey="average" name="Average" stroke="#013F48" strokeWidth={2.2} dot={{ r: 3 }} activeDot={{ r: 4 }} />
+                <Line type="monotone" dataKey="passRate" name="Pass rate" stroke="#7B908F" strokeWidth={1.8} strokeDasharray="4 4" dot={false} />
               </LineChart>
             </ResponsiveContainer>
             <div className="chart-legend" style={{ justifyContent: 'center', paddingTop: 0 }}>
-              <span><i style={{ background: '#c63c28' }} /> Average score</span>
-              <span><i style={{ background: '#9a887b' }} /> Pass rate</span>
+              <span><i style={{ background: '#013F48' }} /> Average score</span>
+              <span><i style={{ background: '#7B908F' }} /> Pass rate</span>
             </div>
           </div>
         </section>
@@ -872,7 +872,7 @@ export default function Reports() {
                   <div><strong>Pending</strong><span>Awaiting marks</span></div>
                 </div>
               ) : (
-                <div className="score-ring" style={{ '--score': `${selectedResult.percent}%`, '--ring-color': selectedResult.pass ? '#c63c28' : '#b42318' }}>
+                <div className="score-ring" style={{ '--score': `${selectedResult.percent}%`, '--ring-color': selectedResult.pass ? '#013F48' : '#B42318' }}>
                   <div><strong>{selectedResult.percent}%</strong><span>{selectedResult.pass ? 'Passed' : 'Failed'}</span></div>
                 </div>
               )}

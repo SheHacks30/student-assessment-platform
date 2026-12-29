@@ -812,7 +812,7 @@ function TestRunnerContent({ assignment }) {
         integrity,
         mode: examMode,
         practical: result.practical,
-        color: practical ? '#9a887b' : '#c63c28',
+        color: practical ? '#7B908F' : '#013F48',
         startedAt,
         submittedAtIso: submittedAt,
       }
@@ -1195,7 +1195,7 @@ function TestRunnerContent({ assignment }) {
                 <div><span className="eyebrow">Attempt progress</span><h2>{progress}% complete</h2></div>
                 <span className="practical-timer"><Timer size={13} /> {formatClock(remaining)}</span>
               </div>
-              <ProgressBar value={progress} color="#9a887b" height={6} />
+              <ProgressBar value={progress} color="#7B908F" height={6} />
               <div className="practical-progress-stats">
                 <div><strong>{completedTasks.size}</strong><span>Tasks done</span></div>
                 <div><strong>{unanswered}</strong><span>Remaining</span></div>
@@ -1345,7 +1345,7 @@ function TestRunnerContent({ assignment }) {
               <span><strong>Question {index + 1}</strong> of {questions.length}</span>
               <span>{answeredCount} answered · {flaggedCount} marked</span>
             </div>
-            <ProgressBar value={progress} color="#c63c28" height={5} />
+            <ProgressBar value={progress} color="#013F48" height={5} />
           </div>
 
           <article className="attempt-question" key={question.id}>

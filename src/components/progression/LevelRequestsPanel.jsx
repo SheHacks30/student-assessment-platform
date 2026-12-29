@@ -263,7 +263,7 @@ export default function LevelRequestsPanel({ compact = false, limit }) {
                 <tr key={request.id}>
                   <td className="mobile-stack-table__primary">
                     <div className="progression-student">
-                      <Avatar name={request.studentName} initials={request.student?.initials || ''} color="#c63c28" size="sm" />
+                      <Avatar name={request.studentName} initials={request.student?.initials || ''} color="#013F48" size="sm" />
                       <div>
                         <strong>{request.studentName}</strong>
                         <small>{request.studentId || '—'}</small>

@@ -134,15 +134,15 @@ function HeroSecurityArt() {
     <svg className="admd-hero__art" viewBox="0 0 520 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
       <defs>
         <radialGradient id="admd-hero-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </radialGradient>
         <pattern id="admd-hero-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.3" fill="#b9543a" />
+          <circle cx="3" cy="3" r="1.3" fill="#0b4a51" />
         </pattern>
       </defs>
       <circle cx="382" cy="112" r="188" fill="url(#admd-hero-glow)" />
-      <g fill="none" stroke="#b9543a" opacity="0.1">
+      <g fill="none" stroke="#0b4a51" opacity="0.1">
         <circle cx="385" cy="115" r="164" />
         <circle cx="385" cy="115" r="125" strokeDasharray="1 7" />
         <circle cx="385" cy="115" r="194" strokeDasharray="1 9" />
@@ -150,14 +150,14 @@ function HeroSecurityArt() {
         <path d="M219 168h44l22 22h92" />
       </g>
       <circle cx="385" cy="115" r="116" fill="url(#admd-hero-dots)" opacity="0.1" />
-      <g transform="translate(355 48) scale(0.72)" fill="none" stroke="#b9543a" strokeWidth="2" opacity="0.14">
+      <g transform="translate(355 48) scale(0.72)" fill="none" stroke="#0b4a51" strokeWidth="2" opacity="0.14">
         <path d="M68 2 126 26v48c0 38-24 66-58 82-34-16-58-44-58-82V26Z" />
         <rect x="51" y="70" width="34" height="28" rx="6" />
         <path d="M58 70V58a10 10 0 0 1 20 0v12" />
-        <circle cx="68" cy="83" r="3" fill="#b9543a" />
+        <circle cx="68" cy="83" r="3" fill="#0b4a51" />
         <path d="M68 86v6" />
       </g>
-      <g stroke="#8a5a12" fill="none" opacity="0.16">
+      <g stroke="#7c5d0e" fill="none" opacity="0.16">
         <path d="M278 72c28-21 57-27 80-18" />
         <path d="M280 151c25 14 50 17 75 8" />
       </g>
@@ -420,7 +420,7 @@ export default function AdminDashboard() {
                     {kpi.delta}
                   </span>
                 </div>
-                <Sparkline values={kpi.spark} color={kpi.tone === 'teal' ? '#c63c28' : kpi.tone === 'gold' ? '#c27f20' : kpi.tone === 'green' ? '#12805c' : '#c0392b'} />
+                <Sparkline values={kpi.spark} color={kpi.tone === 'teal' ? '#013F48' : kpi.tone === 'gold' ? '#B7861F' : kpi.tone === 'green' ? '#12805C' : '#C0392B'} />
               </div>
               <span className="admd-kpi__bar"><i style={{ width: kpi.bar }} /></span>
             </article>
@@ -458,7 +458,7 @@ export default function AdminDashboard() {
                 <div className="admd-live__writers" aria-label="Live attempt timers">
                   {liveWriterTimings.map(({ attempt, timing }) => (
                     <div className="admd-live-writer" key={attempt.id}>
-                      <Avatar name={attempt.student} initials={attempt.initials} color="#c63c28" size="xs" />
+                      <Avatar name={attempt.student} initials={attempt.initials} color="#013F48" size="xs" />
                       <div className="admd-live-writer__copy">
                         <strong>{attempt.student}</strong>
                         <small>Q{attempt.currentQuestion} of {attempt.totalQuestions} · {attempt.answeredCount} answered</small>
@@ -500,7 +500,7 @@ export default function AdminDashboard() {
               <div className="admd-live__outcomes">
                 {latestOutcomes.map((item) => (
                   <div className="admd-outcome" key={`${item.id}-${item.student}`}>
-                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#c63c28' : '#9a887b'} size="xs" />
+                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#013F48' : '#7B908F'} size="xs" />
                     <div>
                       <strong>{item.student}</strong>
                       <small>{item.batch || 'Live cohort'}</small>
@@ -596,7 +596,7 @@ export default function AdminDashboard() {
           <div className="admd-integrity__body">
             <div
               className="admd-donut"
-              style={{ background: `conic-gradient(#c63c28 0 ${clearRate}%, #d9952b ${clearRate}% ${clearRate + flaggedRate}%, #c0392b ${clearRate + flaggedRate}% 100%)` }}
+              style={{ background: `conic-gradient(#013F48 0 ${clearRate}%, #C9A227 ${clearRate}% ${clearRate + flaggedRate}%, #C0392B ${clearRate + flaggedRate}% 100%)` }}
               role="img"
               aria-label={`${clearRate}% clear, ${flaggedRate}% flagged, ${criticalRate}% critical`}
             >
@@ -634,15 +634,15 @@ export default function AdminDashboard() {
                 <AreaChart data={scoreTrend} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
                   <defs>
                     <linearGradient id="admdArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#c63c28" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#c63c28" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#013F48" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#013F48" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="#eadfcc" strokeDasharray="3 5" vertical={false} />
-                  <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} dy={6} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#9a887b' }} domain={[40, 100]} tickFormatter={(value) => `${value}%`} />
-                  <Tooltip content={<ChartTooltip />} cursor={{ stroke: '#ddccb6', strokeDasharray: '3 3' }} />
-                  <Area type="monotone" dataKey={dataKey} name={chartMode === 'average' ? 'Average score' : 'Pass rate'} stroke="#c63c28" strokeWidth={2.4} fill="url(#admdArea)" activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
+                  <CartesianGrid stroke="#E2EAE7" strokeDasharray="3 5" vertical={false} />
+                  <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} dy={6} />
+                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#7B908F' }} domain={[40, 100]} tickFormatter={(value) => `${value}%`} />
+                  <Tooltip content={<ChartTooltip />} cursor={{ stroke: '#D5E0DC', strokeDasharray: '3 3' }} />
+                  <Area type="monotone" dataKey={dataKey} name={chartMode === 'average' ? 'Average score' : 'Pass rate'} stroke="#013F48" strokeWidth={2.4} fill="url(#admdArea)" activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -708,7 +708,7 @@ export default function AdminDashboard() {
               <tr key={item.id}>
                 <td className="mobile-stack-table__primary">
                   <div className="admd-person">
-                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#c63c28' : '#9a887b'} size="sm" />
+                    <Avatar name={item.student} initials={item.initials} color={item.percent >= 80 ? '#013F48' : '#7B908F'} size="sm" />
                     <div><strong>{item.student}</strong><small>{item.batch}</small></div>
                   </div>
                 </td>

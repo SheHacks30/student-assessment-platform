@@ -11,27 +11,27 @@ const labDocument = ({ title, testId, environment }) => `<!doctype html>
     margin: 0;
     min-height: 100vh;
     padding: 32px;
-    background: #faf4e9;
-    color: #2b1b14;
+    background: #F6F9F8;
+    color: #0C3037;
     font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  .frame { max-width: 980px; margin: 0 auto; border: 1px solid #eadfcc; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 1px 2px rgba(12, 48, 55, .04); }
-  header { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid #eadfcc; background: #ffffff; }
-  header strong { color: #a62f1e; letter-spacing: .04em; }
-  header span { color: #9a887b; font-size: 12px; }
+  .frame { max-width: 980px; margin: 0 auto; border: 1px solid #E2EAE7; border-radius: 14px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 2px rgba(12, 48, 55, .04); }
+  header { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid #E2EAE7; background: #FFFFFF; }
+  header strong { color: #002F36; letter-spacing: .04em; }
+  header span { color: #7B908F; font-size: 12px; }
   .body { padding: 24px; }
-  h1 { margin: 0 0 8px; font: 600 28px/1.2 'Manrope', 'Inter', system-ui, sans-serif; letter-spacing: -.02em; color: #2b1b14; }
-  p { margin: 0 0 20px; color: #77655a; }
-  .terminal { border: 1px solid #ddccb6; border-radius: 10px; background: #2b1b14; overflow: hidden; }
-  .terminal-bar { padding: 9px 12px; border-bottom: 1px solid #55433a; background: #55433a; color: #ddccb6; font-size: 11px; }
-  .terminal-body { min-height: 260px; padding: 18px; color: #d8c6b1; }
-  .prompt { color: #d9952b; }
-  .muted { color: #c9beb2; }
-  input { width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid #77655a; border-radius: 7px; background: #2b1b14; color: #ffffff; font: inherit; }
-  input::placeholder { color: #9a887b; }
+  h1 { margin: 0 0 8px; font: 600 28px/1.2 'Manrope', 'Inter', system-ui, sans-serif; letter-spacing: -.02em; color: #0C3037; }
+  p { margin: 0 0 20px; color: #52696B; }
+  .terminal { border: 1px solid #D5E0DC; border-radius: 10px; background: #0C3037; overflow: hidden; }
+  .terminal-bar { padding: 9px 12px; border-bottom: 1px solid #2E3A47; background: #2E3A47; color: #D5E0DC; font-size: 11px; }
+  .terminal-body { min-height: 260px; padding: 18px; color: #A9E6C9; }
+  .prompt { color: #C9A227; }
+  .muted { color: #AEB7C2; }
+  input { width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid #52696B; border-radius: 7px; background: #0C3037; color: #FFFFFF; font: inherit; }
+  input::placeholder { color: #7B908F; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .chips span { padding: 5px 8px; border: 1px solid #eadfcc; border-radius: 5px; background: #faf4e9; color: #77655a; font-size: 11px; }
-  .note { margin-top: 18px; padding: 12px 14px; border: 1px solid #f2d8aa; border-radius: 8px; background: #fbf2de; color: #8a5a12; font-size: 12px; }
+  .chips span { padding: 5px 8px; border: 1px solid #E2EAE7; border-radius: 5px; background: #F6F9F8; color: #52696B; font-size: 11px; }
+  .note { margin-top: 18px; padding: 12px 14px; border: 1px solid #E8D9AF; border-radius: 8px; background: #FAF5E6; color: #7C5D0E; font-size: 12px; }
 </style>
 </head>
 <body>

@@ -1509,7 +1509,7 @@ export default function AttemptReviewDrawer({ attempt, onClose, onBack, backLabe
               <Avatar
                 name={attempt.student}
                 initials={attempt.initials}
-                color={attempt.color || '#c63c28'}
+                color={attempt.color || '#0E5745'}
                 size="lg"
               />
               <div className="atr-hero__copy">

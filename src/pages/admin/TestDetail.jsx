@@ -541,7 +541,7 @@ export default function TestDetail() {
               <strong>{completion}%</strong>
               <span>{submittedCount} of {test.assigned} submitted</span>
             </div>
-            <ProgressBar value={completion} color="#c63c28" height={6} />
+            <ProgressBar value={completion} color="#013F48" height={6} />
             {liveClock.label && (
               <div className={`record-live-clock is-${liveClock.state}`}>
                 <span>
@@ -572,7 +572,7 @@ export default function TestDetail() {
                   const timing = liveAttemptTiming(attempt, test, nowMs)
                   return (
                     <div className="record-live-writer" key={attempt.id}>
-                      <Avatar name={attempt.student} initials={attempt.initials} color="#c63c28" size="xs" />
+                      <Avatar name={attempt.student} initials={attempt.initials} color="#013F48" size="xs" />
                       <div className="record-live-writer__copy">
                         <strong>{attempt.student}</strong>
                         <small>Q{attempt.currentQuestion} of {attempt.totalQuestions} · {attempt.answeredCount} answered</small>

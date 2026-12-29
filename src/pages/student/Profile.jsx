@@ -48,7 +48,7 @@ export default function Profile() {
             <AvatarUpload
               name={session?.name}
               initials={session?.initials}
-              color="#c63c28"
+              color="#013F48"
               size="xl"
               src={session?.avatar}
               showMeta={false}

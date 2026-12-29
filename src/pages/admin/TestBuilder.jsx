@@ -597,7 +597,7 @@ export default function TestBuilder() {
     latePolicy: assignment.latePolicy,
     createdBy: existingTest?.createdBy || 'Priya Nair',
     updated: 'Just now',
-    accent: existingTest?.accent || '#c63c28',
+    accent: existingTest?.accent || '#013F48',
     questionIds: selectedQuestions.map((question) => question.id),
   })
 
@@ -800,7 +800,7 @@ export default function TestBuilder() {
               </div>
               <span className="builder-progress-label">{Math.round((step / 5) * 100)}% complete</span>
             </div>
-            <ProgressBar value={(step / 5) * 100} color="#c63c28" height={4} />
+            <ProgressBar value={(step / 5) * 100} color="#013F48" height={4} />
 
             <div className="builder-card__body">
               {step === 1 && (
@@ -1524,7 +1524,7 @@ export default function TestBuilder() {
             </div>
             <div className="summary-progress">
               <div className="row-between"><span>Builder progress</span><strong>{step} / 5</strong></div>
-              <ProgressBar value={(step / 5) * 100} color="#c63c28" height={5} />
+              <ProgressBar value={(step / 5) * 100} color="#013F48" height={5} />
             </div>
             <div className="summary-list">
               <div><span><Clock3 size={12} /> Window</span><strong>{formatDate(assignment.startDate)}</strong></div>

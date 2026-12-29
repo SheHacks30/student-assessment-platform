@@ -210,14 +210,14 @@
     gap: 10px 12px;
     width: 100%;
     padding: 13px;
-    border: 1px solid #eadfcc;
+    border: 1px solid #e2eae7;
     border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 1px 2px rgba(43, 27, 20, 0.025);
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(12, 48, 55, 0.025);
   }
 
   .adm-v2 .mobile-stack-table tbody tr:hover {
-    background: #ffffff !important;
+    background: #FFFFFF !important;
   }
 
   .adm-v2 .mobile-stack-table td {
@@ -225,7 +225,7 @@
     min-width: 0;
     padding: 0 !important;
     border: 0 !important;
-    color: #77655a;
+    color: #52696b;
     font-size: 11.5px;
     line-height: 1.45;
     overflow-wrap: anywhere;
@@ -235,7 +235,7 @@
   .adm-v2 .mobile-stack-table td[data-label]::before {
     display: block;
     margin-bottom: 3px;
-    color: #9a887b;
+    color: #7b908f;
     font-size: 7.5px;
     font-weight: 700;
     letter-spacing: 0.09em;
@@ -251,7 +251,7 @@
   .adm-v2 .mobile-stack-table td.mobile-stack-table__actions {
     grid-column: 1 / -1;
     padding-top: 9px !important;
-    border-top: 1px solid #f4ebdd !important;
+    border-top: 1px solid #eef3f1 !important;
   }
 
   .adm-v2 .mobile-stack-table td.cell-check {
@@ -434,9 +434,9 @@
     min-width: 0;
     width: auto;
     padding: 10px;
-    border: 1px solid #edebe9;
+    border: 1px solid #e7efeb;
     border-radius: 10px;
-    background: #fffcf6;
+    background: #f9fbfa;
   }
 
   .student-progress-step__line {
